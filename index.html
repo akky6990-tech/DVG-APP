@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="gu"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b7a3d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>DVG Chemicals</title>
+<style>
+:root{--g:#1b7a3d;--gd:#14592c;--gl:#e8f5ec;--r:#c0392b;--o:#d98200;--t:#1d2b22;--m:#6b7a70;--b:#d5e2d9}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Gujarati",Roboto,sans-serif;background:#f6faf7;color:var(--t)}
+header{background:var(--g);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header b{font-size:17px}header small{opacity:.85;display:block;font-size:12px}
+header button{background:#fff2;color:#fff;border:1px solid #fff6;border-radius:8px;padding:6px 10px;margin-left:4px}
+main{padding:12px;max-width:900px;margin:auto;padding-bottom:40px}
+.card{background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hb{background:#fff;border:1px solid var(--b);border-radius:14px;padding:16px 8px;text-align:center;font-weight:600;color:var(--gd);font-size:14px;cursor:pointer;position:relative}
+.hb span{display:block;font-size:30px;margin-bottom:4px}.hb.in{background:var(--g);color:#fff}.hb.out{background:var(--o);color:#fff}
+.hb i{position:absolute;top:6px;right:8px;background:var(--r);color:#fff;border-radius:20px;font-style:normal;font-size:12px;padding:1px 8px}
+.alert{background:#fde4e1;border:1px solid #f3b6af;color:var(--r);border-radius:12px;padding:12px;margin-bottom:12px;font-weight:700;cursor:pointer}
+.ok{background:var(--gl);border-color:#b7dcc3;color:var(--gd)}
+label{display:block;font-size:12px;color:var(--m);margin:10px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--b);border-radius:8px;font-size:15px;background:#fff}
+input[type=checkbox]{width:22px;height:22px;vertical-align:middle}
+button{font-size:15px;cursor:pointer}.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:600}
+.btn.s{background:#fff;color:var(--g);border:1px solid var(--g)}.btn.d{background:var(--r)}.btn.o{background:var(--o)}.btn.w{width:100%;margin-top:12px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.item{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #eef3ef;cursor:pointer}
+.item:last-child{border:0}.item small{color:var(--m);display:block}
+.tag{font-size:11px;border-radius:20px;padding:2px 8px;background:var(--gl);color:var(--gd);font-weight:600;margin-left:3px}
+.tag.p{background:#fde4e1;color:var(--r)}.tag.i{background:#fff1da;color:#8a5600}
+h3{margin:4px 0 8px;color:var(--gd)}
+.ph{width:100%;max-height:240px;object-fit:contain;background:#111;border-radius:8px;margin-top:6px}
+.th{height:70px;border-radius:8px;margin-top:6px}
+.modal{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.modal>div{background:#fff;width:100%;max-width:700px;max-height:94vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px}
+.auto{background:var(--gl);border-radius:8px;padding:8px 10px;font-weight:600;color:var(--gd)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #eef3ef;text-align:left;vertical-align:top}
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:30}
+.miss{color:var(--r);font-size:12px}
+</style></head><body>
+<header><div><b>DVG CHEMICALS</b><small id="who"></small></div><div><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
+<main id="app"></main>
+<datalist id="dl_party"></datalist>
+<script>
+"use strict";
+/* ===== storage (IndexedDB) ===== */
+let _db;
+const idb=()=>_db?Promise.resolve(_db):new Promise((res,rej)=>{const r=indexedDB.open('dvg2',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('ph')};r.onsuccess=()=>{_db=r.result;res(_db)};r.onerror=()=>rej(r.error)});
+const kvGet=(s,k)=>idb().then(d=>new Promise(r=>{const q=d.transaction(s).objectStore(s).get(k);q.onsuccess=()=>r(q.result)}));
+const kvSet=(s,k,v)=>idb().then(d=>new Promise(r=>{const t=d.transaction(s,'readwrite');t.objectStore(s).put(v,k);t.oncomplete=r}));
+const kvDel=(s,k)=>idb().then(d=>new Promise(r=>{const t=d.transaction(s,'readwrite');t.objectStore(s).delete(k);t.oncomplete=r}));
+/* ===== helpers ===== */
+let DB,ME=null,SCR='home',ARG=null,TMP={},PH={};
+const save=()=>kvSet('kv','db',DB);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>{d=new Date(d);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const tstr=d=>{if(!d)return'-';d=new Date(d);return pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2000)};
+const log=(a,r,d='')=>{DB.audit.unshift({ts:Date.now(),user:ME?.name||'-',action:a,ref:r,detail:d});DB.audit=DB.audit.slice(0,3000)};
+/* ===== config: forms per module ===== */
+const ACID_MAT='Spent Sulphuric Acid';
+const CFG={
+ IN:{p:'IN',title:'Vehicle Inward',ic:'⬇️',f:[
+  {k:'veh',l:'Vehicle No.',t:'veh',req:1},{k:'party',l:'Supplier Name',t:'party',req:1},{k:'bill',l:'Bill No.',t:'text',req:1},
+  {k:'mat',l:'Raw Material',t:'mat',dir:'IN',req:1},{k:'pwt',l:'Party Weight (kg)',t:'num',req:1},{k:'cwt',l:'Company Weight (kg) – can be filled later',t:'num',req:1},
+  {k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},{k:'ph_bill',l:'Bill Photo',t:'photo',req:1}]},
+ OUT:{p:'OUT',title:'Vehicle Outward',ic:'⬆️',f:[
+  {k:'veh',l:'Vehicle No.',t:'veh',req:1},{k:'party',l:'Party Name',t:'party',req:1},{k:'mat',l:'Dispatch Material',t:'mat',dir:'OUT',req:1},
+  {k:'wt',l:'Dispatch Weight (kg)',t:'num',req:1},{k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},
+  {k:'ph_drv',l:'Driver Photo',t:'photo',req:1,user:1},{k:'bill',l:'Bill / Invoice No. – later',t:'text',req:1},{k:'ph_inv',l:'Invoice Photo – later',t:'photo',req:1}]},
+ ACID:{p:'AC',title:'Acid Entry',ic:'🧪',f:[
+  {k:'veh',l:'Vehicle No.',t:'veh',req:1},{k:'party',l:'Party Name',t:'party',req:1},{k:'mat',l:'Material',t:'fixed',v:ACID_MAT},
+  {k:'wt',l:'Weight (kg)',t:'num',req:1},{k:'manifest',l:'Manifest No.',t:'text',req:1},{k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},
+  {k:'ph_bill',l:'Bill / Manifest Photo',t:'photo',req:1},{k:'gpcb',l:'Material received – entry done on GPCB site (compulsory)',t:'chk',req:1}]},
+ REP:{p:'RM',title:'Repair & Maintenance',ic:'🔧',f:[
+  {k:'item',l:'Item Name',t:'text',req:1},{k:'qty',l:'Quantity',t:'text',req:1},{k:'purpose',l:'Repair purpose / problem',t:'text',req:1},
+  {k:'party',l:'Sent to (Party)',t:'party',req:1},{k:'ph_item',l:'Item Photo (optional)',t:'photo'}]},
+ VIS:{p:'VS',title:'Visitor',ic:'👤',f:[
+  {k:'name',l:'Visitor Name',t:'text',req:1},{k:'mob',l:'Mobile',t:'tel',req:1},{k:'meet',l:'Whom to meet',t:'text',req:1},
+  {k:'purpose',l:'Purpose of visit',t:'text',req:1},{k:'ph_vis',l:'Visitor Photo',t:'photo',req:1,user:1}]},
+ TST:{p:'TR',title:'Testing Report',ic:'📋',f:[
+  {k:'mat',l:'Material',t:'mat',dir:'TEST',req:1},{k:'zinc',l:'Zinc %',t:'num',req:1},{k:'copper',l:'Copper %',t:'num',req:1},{k:'moist',l:'Moisture %',t:'num',req:1}]}
+};
+const VEH=['IN','OUT','ACID'];
+const noOf=e=>CFG[e.type].p+'-'+String(e.no).padStart(4,'0');
+const filled=(e,f)=>f.t==='photo'?!!(e.ph&&e.ph[f.k]):f.t==='chk'?!!e[f.k]:f.t==='fixed'?true:String(e[f.k]??'').trim()!=='';
+const missing=e=>CFG[e.type].f.filter(f=>f.req&&!filled(e,f)).map(f=>f.l.split(' – ')[0].replace(/ \(.*\)/,''));
+const isPending=e=>missing(e).length>0||(e.type==='REP'&&!e.retTs);
+const inside=e=>(VEH.includes(e.type)||e.type==='VIS')&&!e.outTs;
+const title=e=>{switch(e.type){case'VIS':return e.name||'(no name)';case'REP':return e.item||'(no item)';case'TST':return e.mat||'(no material)';default:return e.veh||'(no vehicle)'}};
+const sub=e=>{switch(e.type){case'VIS':return[e.meet&&'→ '+e.meet,e.purpose].filter(Boolean).join(' · ');case'REP':return[e.qty&&'Qty '+e.qty,e.party,e.purpose].filter(Boolean).join(' · ');
+ case'TST':return['Zn '+(e.zinc||'-')+'%','Cu '+(e.copper||'-')+'%','Moist '+(e.moist||'-')+'%',e.veh&&'Veh '+e.veh].join(' · ');
+ default:return[e.party,e.mat,(e.pwt||e.wt)&&((e.wt||e.pwt)+' kg')].filter(Boolean).join(' · ')}};
+function rowHtml(e){
+  const m=missing(e);
+  return `<div class="item" onclick="detail('${e.id}')"><div><b>${esc(title(e))}</b> <span class="tag">${esc(CFG[e.type].title)}</span>${inside(e)?'<span class="tag i">Inside</span>':''}${isPending(e)?'<span class="tag p">Pending</span>':''}
+  <small>${esc(sub(e))}</small><small>${noOf(e)} · ${tstr(e.inTs||e.ts)}</small>${m.length&&e.type!=='TST'?`<small class="miss">Missing: ${esc(m.join(', '))}</small>`:''}</div></div>`;
+}
+/* ===== init / seed ===== */
+function seed(){
+  const m=(name,dir,test)=>({id:uid(),name,dir,test:!!test});
+  return{seq:{},parties:[],entries:[],audit:[],
+   materials:[m('Brass Ash','IN',1),m('Iron Powder','IN'),m('98% Acid','IN'),m('Firewood','IN'),m('Packaging Bag','IN'),m('Rock Phosphate','IN'),m('Calcite Limestone Powder','IN'),m('Hydrated Lime','IN'),m('SS 100','IN'),m('Repair & Maintenance Material','IN'),
+    m('Zinc Sulphate','OUT',1),m('DCP','OUT'),m('Sludge','OUT',1),m('Gypsum','OUT'),m('Copper','OUT',1)],
+   users:[{name:'Admin',role:'admin',pin:'1234'},{name:'Guard 1',role:'guard'},{name:'Guard 2',role:'guard'},{name:'Office 1',role:'office',pin:'1111'},{name:'Office 2',role:'office',pin:'2222'}]};
+}
+async function init(){
+  DB=(await kvGet('kv','db'))||seed();await save();
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  renderLogin();
+}
+const can=a=>ME.role==='admin'||(ME.role==='office'&&a!=='admin');
+function renderLogin(){
+  $('#lo').style.display=$('#hm').style.display='none';$('#who').textContent='Gate Register';
+  $('#app').innerHTML=`<div class="card"><h3>Login</h3><label>User</label><select id="lu">${DB.users.map((u,i)=>`<option value="${i}">${esc(u.name)} (${u.role})</option>`).join('')}</select>
+  <div id="pinw"><label>PIN</label><input id="lp" type="password" inputmode="numeric"></div><button class="btn w" onclick="doLogin()">Login</button>
+  <p style="color:var(--m);font-size:12px">Guard: PIN not needed – select your name.</p></div>`;
+  const f=()=>{$('#pinw').style.display=DB.users[$('#lu').value].pin?'':'none'};$('#lu').onchange=f;f();
+}
+function doLogin(){const u=DB.users[$('#lu').value];if(u.pin&&$('#lp').value!==u.pin)return toast('Wrong PIN');
+  ME=u;log('LOGIN','-');save();$('#lo').style.display=$('#hm').style.display='';$('#who').textContent=u.name+' · '+u.role;go('home')}
+const logout=()=>{ME=null;renderLogin()};
+const go=(s,a)=>{SCR=s;ARG=a||null;render();scrollTo(0,0)};
+function render(){
+  $('#dl_party').innerHTML=DB.parties.map(p=>`<option value="${esc(p)}">`).join('');
+  ({home:vHome,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
+}
+/* ===== home ===== */
+function vHome(){
+  const pend=DB.entries.filter(isPending),ins=DB.entries.filter(inside);
+  const tp=pend.filter(e=>e.type==='TST').length,td=dstr(Date.now());
+  const cnt=t=>DB.entries.filter(e=>e.type===t&&dstr(e.inTs||e.ts)===td).length;
+  $('#app').innerHTML=`
+  <div class="alert ${pend.length?'':'ok'}" onclick="go('pending')">${pend.length?`⚠️ Pending Entries: ${pend.length}`+(tp?` (Reports pending: ${tp})`:''):'✅ No pending entries'}</div>
+  <div class="grid">
+   <div class="hb in" onclick="openForm('IN')"><span>⬇️</span>Vehicle IN<br>(Inward)</div>
+   <div class="hb out" onclick="openForm('OUT')"><span>⬆️</span>Vehicle IN<br>(Outward)</div>
+   <div class="hb" onclick="go('update')"><span>✏️</span>Update Vehicle Entry</div>
+   <div class="hb" onclick="openForm('ACID')"><span>🧪</span>Acid Entry</div>
+   <div class="hb" onclick="go('list','REP')"><span>🔧</span>Repair & Maintenance${DB.entries.filter(e=>e.type==='REP'&&!e.retTs).length?`<i>${DB.entries.filter(e=>e.type==='REP'&&!e.retTs).length}</i>`:''}</div>
+   <div class="hb" onclick="go('list','VIS')"><span>👤</span>Visitor${DB.entries.filter(e=>e.type==='VIS'&&!e.outTs).length?`<i>${DB.entries.filter(e=>e.type==='VIS'&&!e.outTs).length}</i>`:''}</div>
+   <div class="hb" onclick="go('list','TST')"><span>📋</span>Testing Reports${tp?`<i>${tp}</i>`:''}</div>
+   ${ME.role!=='guard'?`<div class="hb" onclick="go('export')"><span>📤</span>Export / Reports</div><div class="hb" onclick="go('masters')"><span>🗂️</span>Masters</div>`:''}
+   ${ME.role==='admin'?`<div class="hb" onclick="go('audit')"><span>🕘</span>Audit History</div>`:''}
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Today: Inward ${cnt('IN')} · Outward ${cnt('OUT')} · Acid ${cnt('ACID')} · Visitors ${cnt('VIS')}</h3></div>
+  <div class="card"><h3>Inside factory now (${ins.length})</h3>${ins.map(rowHtml).join('')||'<small>None</small>'}</div>`;
+}
+/* ===== pending ===== */
+function vPending(){
+  const L=DB.entries.filter(isPending).sort((a,b)=>(b.inTs||b.ts)-(a.inTs||a.ts));
+  $('#app').innerHTML=`<h3>Pending Entries (${L.length})</h3>`+Object.keys(CFG).map(t=>{const x=L.filter(e=>e.type===t);
+   return x.length?`<div class="card"><h3>${CFG[t].ic} ${CFG[t].title} (${x.length})</h3>${x.map(e=>`<div class="item" onclick="${t==='TST'||t==='REP'||t==='VIS'?`detail('${e.id}')`:`openForm('${e.type}','${e.id}')`}"><div><b>${esc(title(e))}</b><small>${noOf(e)} · ${tstr(e.inTs||e.ts)}</small><small class="miss">${e.type==='REP'&&!e.retTs?'Not returned yet. ':''}${missing(e).length?'Missing: '+esc(missing(e).join(', ')):''}</small></div></div>`).join('')}</div>`:''}).join('')||'<div class="card">✅ Nothing pending</div>';
+}
+/* ===== update vehicle entry ===== */
+function vUpdate(){
+  const d=ARG||dstr(Date.now());
+  const L=DB.entries.filter(e=>VEH.includes(e.type)&&dstr(e.inTs)===d).sort((a,b)=>b.inTs-a.inTs);
+  $('#app').innerHTML=`<h3>Update Vehicle Entry</h3><div class="card"><label>Search by date</label><input type="date" id="ud" value="${d}" onchange="go('update',this.value)">
+  <label>Vehicle no. filter</label><input id="uq" oninput="filt()" placeholder="GJ05..."></div><div class="card" id="ul">${L.map(rowHtml).join('')||'<small>No entries on this date</small>'}</div>`;
+  window.filt=()=>{const q=$('#uq').value.toUpperCase().replace(/\s/g,'');$('#ul').innerHTML=L.filter(e=>(e.veh||'').includes(q)).map(rowHtml).join('')||'<small>No match</small>'};
+}
+/* ===== generic list screens (REP / VIS / TST) ===== */
+function vList(){
+  const t=ARG,c=CFG[t];let L=DB.entries.filter(e=>e.type===t).sort((a,b)=>(b.inTs||b.ts)-(a.inTs||a.ts));
+  const open=L.filter(e=>t==='REP'?!e.retTs:t==='VIS'?!e.outTs:isPending(e)),done=L.filter(e=>!open.includes(e)).slice(0,60);
+  const lbl={REP:'Item OUT (for repair)',VIS:'New Visitor IN',TST:'New test entry'}[t];
+  $('#app').innerHTML=`<div class="row" style="margin-bottom:10px"><h3 style="flex:2;align-self:center">${c.ic} ${c.title}</h3><button class="btn" onclick="openForm('${t}')">+ ${lbl}</button></div>
+  <div class="card"><h3>${t==='REP'?'Open (not returned)':t==='VIS'?'Inside':'Reports pending'} (${open.length})</h3>${open.map(rowHtml).join('')||'<small>None</small>'}</div>
+  <div class="card"><h3>${t==='TST'?'Completed':'Closed'} (latest 60)</h3>${done.map(rowHtml).join('')||'<small>None</small>'}</div>`;
+}
+/* ===== form ===== */
+function openForm(type,id){
+  const c=CFG[type];let e=id?DB.entries.find(x=>x.id===id):null;
+  if(!e){e={id:uid(),type,ph:{},isNew:1};if(type==='TST')e.ts=Date.now();else e.inTs=Date.now();if(type==='ACID')e.mat=ACID_MAT}
+  PH={};TMP=e;
+  const mats=dir=>DB.materials.filter(m=>dir==='TEST'?m.test:m.dir===dir).map(m=>m.name).sort((a,b)=>a.localeCompare(b));
+  const h=c.f.map(f=>{const v=e[f.k]??'';const L=`<label>${esc(f.l)}${f.req?' *':''}</label>`;
+   if(f.t==='fixed')return L+`<div class="auto">${esc(f.v)}</div>`;
+   if(f.t==='mat')return L+`<select id="f_${f.k}"><option value="">-- select --</option>${mats(f.dir).map(n=>`<option ${n===v?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
+   if(f.t==='photo')return L+`<input type="file" id="f_${f.k}" accept="image/*" capture="${f.user?'user':'environment'}"><img id="pv_${f.k}" class="ph" style="display:none">`;
+   if(f.t==='chk')return `<label style="color:var(--t);font-size:14px;margin-top:14px"><input type="checkbox" id="f_${f.k}" ${v?'checked':''}> ${esc(f.l)} *</label>`;
+   const attr=f.t==='num'?'type="number" inputmode="decimal"':f.t==='tel'?'type="tel" inputmode="tel"':f.t==='party'?'list="dl_party"':f.t==='veh'?'style="text-transform:uppercase" placeholder="GJ05XX1234"':'';
+   return L+`<input id="f_${f.k}" ${attr} value="${esc(v)}">`}).join('');
+  const when=type==='TST'?'':`<div class="auto">${type==='REP'?'OUT':'IN'} time (auto): ${tstr(e.inTs)}</div>`;
+  modal(`<h3>${c.ic} ${e.isNew?'New':'Update'} ${c.title}</h3>${when}${e.type==='TST'&&e.veh?`<div class="auto" style="margin-top:6px">Vehicle: ${esc(e.veh)} (${tstr(e.ts)})</div>`:''}${h}
+  <p style="color:var(--m);font-size:12px">You can save with blank fields; the entry will stay in <b>Pending</b> until all * fields and photos are filled.</p>
+  <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveForm()">Save</button></div>`);
+  c.f.filter(f=>f.t==='photo').forEach(f=>{
+    if(e.ph?.[f.k])kvGet('ph',e.id+':'+f.k).then(p=>{if(p){const i=$('#pv_'+f.k);i.src=p;i.style.display=''}});
+    $('#f_'+f.k).onchange=async ev=>{const fl=ev.target.files[0];if(!fl)return;PH[f.k]=await shrink(fl);const i=$('#pv_'+f.k);i.src=PH[f.k];i.style.display=''};
+  });
+}
+function shrink(file){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.65))};im.src=URL.createObjectURL(file)})}
+async function saveForm(){
+  const e=TMP,c=CFG[e.type],before=JSON.stringify(e);
+  for(const f of c.f){if(f.t==='photo'||f.t==='fixed')continue;const el=$('#f_'+f.k);e[f.k]=f.t==='chk'?el.checked:f.t==='veh'?el.value.toUpperCase().replace(/\s+/g,''):el.value.trim()}
+  const key=e.type==='VIS'?'name':e.type==='REP'?'item':e.type==='TST'?'mat':'veh';
+  if(!e[key])return toast('Please fill '+c.f.find(f=>f.k===key).l.split(' – ')[0]);
+  for(const k in PH){await kvSet('ph',e.id+':'+k,PH[k]);e.ph[k]=1}
+  if(c.f.some(f=>f.k==='party')&&e.party&&!DB.parties.some(p=>p.toLowerCase()===e.party.toLowerCase())){DB.parties.push(e.party);DB.parties.sort((a,b)=>a.localeCompare(b))}
+  if(e.isNew){delete e.isNew;e.no=DB.seq[e.type]=(DB.seq[e.type]||0)+1;e.by=ME.name;DB.entries.unshift(e);log('ADD',noOf(e),title(e))}else log('EDIT',noOf(e),'before: '+before.slice(0,400));
+  /* auto-create testing entry for test materials */
+  if(VEH.includes(e.type)&&!e.testId){const m=DB.materials.find(x=>x.name===e.mat&&x.test);if(m){const t={id:uid(),type:'TST',ts:e.inTs,mat:m.name,veh:e.veh,ref:e.id,zinc:'',copper:'',moist:'',ph:{}};t.no=DB.seq.TST=(DB.seq.TST||0)+1;t.by=ME.name;DB.entries.unshift(t);e.testId=t.id;log('ADD',noOf(t),'auto test entry')}}
+  await save();closeM();toast(isPending(e)?'Saved – pending':'Saved ✔');render();
+}
+/* ===== detail ===== */
+async function detail(id){
+  const e=DB.entries.find(x=>x.id===id),c=CFG[e.type];
+  const rows=c.f.filter(f=>f.t!=='photo').map(f=>`<tr><th>${esc(f.l.split(' – ')[0])}</th><td>${f.t==='chk'?(e[f.k]?'✔ Yes':'<span class="miss">No</span>'):f.t==='fixed'?esc(f.v):e[f.k]?esc(e[f.k]):'<span class="miss">—</span>'}</td></tr>`).join('');
+  const phs=await Promise.all(c.f.filter(f=>f.t==='photo').map(async f=>({f,p:e.ph?.[f.k]?await kvGet('ph',e.id+':'+f.k):null})));
+  const outLbl=e.type==='REP'?'Machinery / Item Received':e.type==='VIS'?'Visitor Exit':'Vehicle OUT';
+  const done=e.type==='REP'?e.retTs:e.outTs;
+  modal(`<h3>${c.ic} ${noOf(e)}</h3><table>
+   <tr><th>${e.type==='REP'?'Item OUT':'IN'} time</th><td>${tstr(e.inTs||e.ts)}</td></tr>
+   ${e.type==='TST'?'':`<tr><th>${e.type==='REP'?'Received back':e.type==='VIS'?'Exit':'Vehicle OUT'}</th><td>${done?tstr(done):'<span class="miss">not yet</span>'}</td></tr>`}
+   ${rows}<tr><th>Entered by</th><td>${esc(e.by)}</td></tr></table>
+   ${missing(e).length?`<p class="miss">Pending: ${esc(missing(e).join(', '))}</p>`:''}
+   ${phs.map(x=>`<label>${esc(x.f.l.split(' – ')[0])}</label>${x.p?`<img class="ph" src="${x.p}">`:'<div class="miss">not uploaded</div>'}`).join('')}
+   ${e.type!=='TST'&&!done?`<button class="btn o w" onclick="markOut('${e.id}')">${outLbl}</button>`:''}
+   <div class="row"><button class="btn s w" onclick="closeM();openForm('${e.type}','${e.id}')">Edit / Fill</button>${can('admin')&&ME.role==='admin'?`<button class="btn d w" onclick="delEntry('${e.id}')">Delete</button>`:''}<button class="btn w" onclick="closeM()">Close</button></div>`);
+}
+async function markOut(id){
+  const e=DB.entries.find(x=>x.id===id);
+  if(!confirm(e.type==='REP'?'Mark as received back?':e.type==='VIS'?'Mark visitor exit now?':'Mark vehicle OUT now?'))return;
+  if(e.type==='REP')e.retTs=Date.now();else e.outTs=Date.now();
+  log('OUT',noOf(e),title(e));await save();closeM();render();
+  if(isPending(e)&&e.type!=='REP')toast('Out marked – entry still has pending fields');
+}
+async function delEntry(id){
+  if(!confirm('Delete this entry?'))return;const e=DB.entries.find(x=>x.id===id);log('DELETE',noOf(e),JSON.stringify({...e,ph:undefined}));
+  for(const k in e.ph||{})await kvDel('ph',id+':'+k);DB.entries=DB.entries.filter(x=>x.id!==id);await save();closeM();render();
+}
+/* ===== masters ===== */
+function vMasters(){
+  const ml=d=>DB.materials.filter(m=>m.dir===d).sort((a,b)=>a.name.localeCompare(b.name));
+  const mrow=m=>`<div class="item" onclick="matForm('${m.id}')"><span>${esc(m.name)}</span>${m.test?'<span class="tag">Test report</span>':''}</div>`;
+  $('#app').innerHTML=`<div class="card"><div class="row"><h3 style="align-self:center">Inward materials</h3><button class="btn" onclick="matForm('','IN')">+ Add</button></div>${ml('IN').map(mrow).join('')}</div>
+  <div class="card"><div class="row"><h3 style="align-self:center">Outward materials</h3><button class="btn" onclick="matForm('','OUT')">+ Add</button></div>${ml('OUT').map(mrow).join('')}</div>
+  <div class="card"><h3>Parties / Suppliers (${DB.parties.length})</h3><small>Added automatically when you type a new name in an entry.</small>${DB.parties.map((p,i)=>`<div class="item" onclick="partyEdit(${i})"><span>${esc(p)}</span></div>`).join('')}</div>
+  ${ME.role==='admin'?`<div class="card"><h3>Users & PIN</h3>${DB.users.map((u,i)=>`<div class="item" onclick="pinForm(${i})"><span>${esc(u.name)} (${u.role})</span><small>${u.pin?'PIN set':'no PIN'}</small></div>`).join('')}</div>
+  <div class="card"><h3>Backup</h3><button class="btn s w" onclick="backup()">Download backup (JSON)</button><label>Restore backup</label><input type="file" accept=".json" onchange="restore(event)"></div>`:''}`;
+}
+function matForm(id,dir){const m=DB.materials.find(x=>x.id===id)||{name:'',dir,test:false};
+  modal(`<h3>${id?'Edit':'Add'} Material (${m.dir})</h3><label>Name</label><input id="m_n" value="${esc(m.name)}"><label style="color:var(--t);font-size:14px"><input type="checkbox" id="m_t" ${m.test?'checked':''}> Testing report required (Zinc / Copper / Moisture)</label>
+  <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveMat('${id}','${m.dir}')">Save</button></div>`)}
+async function saveMat(id,dir){const n=$('#m_n').value.trim();if(!n)return toast('Name required');
+  if(id){const m=DB.materials.find(x=>x.id===id);m.name=n;m.test=$('#m_t').checked}else DB.materials.push({id:uid(),name:n,dir,test:$('#m_t').checked});
+  log('MATERIAL',n);await save();closeM();vMasters()}
+function partyEdit(i){const n=prompt('Edit party name (empty = remove from list):',DB.parties[i]);if(n===null)return;if(n.trim())DB.parties[i]=n.trim();else DB.parties.splice(i,1);DB.parties.sort((a,b)=>a.localeCompare(b));save();vMasters()}
+function pinForm(i){const u=DB.users[i];modal(`<h3>${esc(u.name)}</h3><label>New PIN (blank = no PIN, guards only)</label><input id="u_p" value="${esc(u.pin||'')}" inputmode="numeric"><div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="savePin(${i})">Save</button></div>`)}
+async function savePin(i){const p=$('#u_p').value.trim();if(DB.users[i].role!=='guard'&&!p)return toast('PIN required');if(p)DB.users[i].pin=p;else delete DB.users[i].pin;log('PIN',DB.users[i].name);await save();closeM();vMasters()}
+async function backup(){const ph={};for(const e of DB.entries)for(const k in e.ph||{})ph[e.id+':'+k]=await kvGet('ph',e.id+':'+k);dl('DVG_backup_'+dstr(Date.now())+'.json',JSON.stringify({DB,ph}),'application/json')}
+async function restore(ev){const f=ev.target.files[0];if(!f||!confirm('Replace ALL current data with this backup?'))return;const o=JSON.parse(await f.text());DB=o.DB;for(const k in o.ph)if(o.ph[k])await kvSet('ph',k,o.ph[k]);await save();toast('Restored');ME=null;renderLogin()}
+/* ===== export ===== */
+function vExport(){
+  const m=dstr(Date.now()).slice(0,8)+'01';
+  $('#app').innerHTML=`<div class="card"><h3>Export to Excel (CSV)</h3><label>Register</label><select id="e_ty">${Object.keys(CFG).map(t=>`<option value="${t}">${CFG[t].title}</option>`).join('')}<option value="PEND">Pending entries (all)</option></select>
+  <div class="row"><div><label>From</label><input type="date" id="e_f" value="${m}"></div><div><label>To</label><input type="date" id="e_t" value="${dstr(Date.now())}"></div></div>
+  <button class="btn w" onclick="doExport()">Download</button></div>`;
+}
+function doExport(){
+  const ty=$('#e_ty').value,f=$('#e_f').value,t=$('#e_t').value;
+  const L=DB.entries.filter(e=>(ty==='PEND'?isPending(e):e.type===ty)&&dstr(e.inTs||e.ts)>=f&&dstr(e.inTs||e.ts)<=t).sort((a,b)=>(a.inTs||a.ts)-(b.inTs||b.ts));
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  let H,R;
+  if(ty==='PEND'){H=['No','Type','Date','Title','Missing'];R=L.map(e=>[noOf(e),CFG[e.type].title,tstr(e.inTs||e.ts),title(e),missing(e).join('; ')+(e.type==='REP'&&!e.retTs?'; not returned':'')])}
+  else{const fs=CFG[ty].f.filter(x=>x.t!=='photo'&&x.t!=='fixed');const hasMat=CFG[ty].f.some(x=>x.t==='fixed');
+   H=['No','IN/Date-Time',...(ty==='TST'?[]:[ty==='REP'?'Received back':'OUT/Exit time']),...(hasMat?['Material']:[]),...fs.map(x=>x.l.split(' – ')[0]),'Photos','Status','Entered by'];
+   R=L.map(e=>[noOf(e),tstr(e.inTs||e.ts),...(ty==='TST'?[]:[tstr(ty==='REP'?e.retTs:e.outTs).replace('-','')]),...(hasMat?[ACID_MAT]:[]),...fs.map(x=>x.t==='chk'?(e[x.k]?'Yes':'No'):e[x.k]),Object.keys(e.ph||{}).length,isPending(e)?'Pending':'Complete',e.by])}
+  dl('DVG_'+ty+'_'+f+'_to_'+t+'.csv','﻿'+[H,...R].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');log('EXPORT',ty,f+' to '+t);save();
+}
+const dl=(n,c,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=n;a.click()};
+function vAudit(){$('#app').innerHTML=`<h3>Audit History</h3><div class="card"><table>${DB.audit.slice(0,300).map(a=>`<tr><td>${tstr(a.ts)}</td><td><b>${esc(a.user)}</b></td><td>${esc(a.action)} ${esc(a.ref)}</td></tr>`).join('')}</table></div>`}
+function modal(h){closeM();const d=document.createElement('div');d.className='modal';d.id='modal';d.innerHTML='<div>'+h+'</div>';document.body.appendChild(d)}
+function closeM(){$('#modal')?.remove()}
+init();
+</script></body></html>
