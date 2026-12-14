@@ -41,7 +41,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;borde
 .toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:30}
 .miss{color:var(--r);font-size:12px}
 </style></head><body>
-<header><div><b>DVG CHEMICALS</b><small id="who"></small></div><div><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
+<header><div><b>DVG CHEMICALS</b><small id="who"></small></div><div><span id="sy" style="font-size:11px;opacity:.85"></span><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
 <main id="app"></main>
 <datalist id="dl_party"></datalist>
 <script>
@@ -62,7 +62,10 @@ const pad=n=>String(n).padStart(2,'0');
 const dstr=d=>{d=new Date(d);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const tstr=d=>{if(!d)return'-';d=new Date(d);return pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2000)};
-const log=(a,r,d='')=>{DB.audit.unshift({ts:Date.now(),user:ME?.name||'-',action:a,ref:r,detail:d});DB.audit=DB.audit.slice(0,3000)};
+const mark=k=>{DB.dirty[k]=Date.now()};
+const log=(a,r,d='')=>{const x={id:uid(),ts:Date.now(),user:ME?.name||'-',action:a,ref:r,detail:d};DB.audit.unshift(x);DB.audit=DB.audit.slice(0,3000);mark('a:'+x.id)};
+const ents=()=>DB.entries.filter(e=>!e.del);
+const mChanged=()=>{DB.mU=Date.now();mark('m')};
 /* ===== config: forms per module ===== */
 const ACID_MAT='Spent Sulphuric Acid';
 const CFG={
@@ -88,7 +91,7 @@ const CFG={
   {k:'mat',l:'Material',t:'mat',dir:'TEST',req:1},{k:'zinc',l:'Zinc %',t:'num',req:1},{k:'copper',l:'Copper %',t:'num',req:1},{k:'moist',l:'Moisture %',t:'num',req:1}]}
 };
 const VEH=['IN','OUT','ACID'];
-const noOf=e=>CFG[e.type].p+'-'+String(e.no).padStart(4,'0');
+const noOf=e=>CFG[e.type].p+'-'+(typeof e.no==='number'?String(e.no).padStart(4,'0'):e.no);
 const filled=(e,f)=>f.t==='photo'?!!(e.ph&&e.ph[f.k]):f.t==='chk'?!!e[f.k]:f.t==='fixed'?true:String(e[f.k]??'').trim()!=='';
 const missing=e=>CFG[e.type].f.filter(f=>f.req&&!filled(e,f)).map(f=>f.l.split(' – ')[0].replace(/ \(.*\)/,''));
 const isPending=e=>missing(e).length>0||(e.type==='REP'&&!e.retTs);
@@ -111,7 +114,7 @@ function seed(){
    users:[{name:'Admin',role:'admin',pin:'1234'},{name:'Guard 1',role:'guard'},{name:'Guard 2',role:'guard'},{name:'Office 1',role:'office',pin:'1111'},{name:'Office 2',role:'office',pin:'2222'}]};
 }
 async function init(){
-  DB=(await kvGet('kv','db'))||seed();await save();
+  DB=(await kvGet('kv','db'))||seed();DB.dirty=DB.dirty||{};DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});await save();
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   renderLogin();
 }
@@ -120,11 +123,11 @@ function renderLogin(){
   $('#lo').style.display=$('#hm').style.display='none';$('#who').textContent='Gate Register';
   $('#app').innerHTML=`<div class="card"><h3>Login</h3><label>User</label><select id="lu">${DB.users.map((u,i)=>`<option value="${i}">${esc(u.name)} (${u.role})</option>`).join('')}</select>
   <div id="pinw"><label>PIN</label><input id="lp" type="password" inputmode="numeric"></div><button class="btn w" onclick="doLogin()">Login</button>
-  <p style="color:var(--m);font-size:12px">Guard: PIN not needed – select your name.</p></div>`;
+  <p style="color:var(--m);font-size:12px">Guard: PIN not needed – select your name.</p><button class="btn s w" onclick="syncSetup()">☁ Sync setup (share data between phones)</button></div>`;
   const f=()=>{$('#pinw').style.display=DB.users[$('#lu').value].pin?'':'none'};$('#lu').onchange=f;f();
 }
 function doLogin(){const u=DB.users[$('#lu').value];if(u.pin&&$('#lp').value!==u.pin)return toast('Wrong PIN');
-  ME=u;log('LOGIN','-');save();$('#lo').style.display=$('#hm').style.display='';$('#who').textContent=u.name+' · '+u.role;go('home')}
+  ME=u;log('LOGIN','-');save();$('#lo').style.display=$('#hm').style.display='';$('#who').textContent=u.name+' · '+u.role;go('home');sync()}
 const logout=()=>{ME=null;renderLogin()};
 const go=(s,a)=>{SCR=s;ARG=a||null;render();scrollTo(0,0)};
 function render(){
@@ -133,9 +136,9 @@ function render(){
 }
 /* ===== home ===== */
 function vHome(){
-  const pend=DB.entries.filter(isPending),ins=DB.entries.filter(inside);
+  const pend=ents().filter(isPending),ins=ents().filter(inside);
   const tp=pend.filter(e=>e.type==='TST').length,td=dstr(Date.now());
-  const cnt=t=>DB.entries.filter(e=>e.type===t&&dstr(e.inTs||e.ts)===td).length;
+  const cnt=t=>ents().filter(e=>e.type===t&&dstr(e.inTs||e.ts)===td).length;
   $('#app').innerHTML=`
   <div class="alert ${pend.length?'':'ok'}" onclick="go('pending')">${pend.length?`⚠️ Pending Entries: ${pend.length}`+(tp?` (Reports pending: ${tp})`:''):'✅ No pending entries'}</div>
   <div class="grid">
@@ -143,8 +146,8 @@ function vHome(){
    <div class="hb out" onclick="openForm('OUT')"><span>⬆️</span>Vehicle IN<br>(Outward)</div>
    <div class="hb" onclick="go('update')"><span>✏️</span>Update Vehicle Entry</div>
    <div class="hb" onclick="openForm('ACID')"><span>🧪</span>Acid Entry</div>
-   <div class="hb" onclick="go('list','REP')"><span>🔧</span>Repair & Maintenance${DB.entries.filter(e=>e.type==='REP'&&!e.retTs).length?`<i>${DB.entries.filter(e=>e.type==='REP'&&!e.retTs).length}</i>`:''}</div>
-   <div class="hb" onclick="go('list','VIS')"><span>👤</span>Visitor${DB.entries.filter(e=>e.type==='VIS'&&!e.outTs).length?`<i>${DB.entries.filter(e=>e.type==='VIS'&&!e.outTs).length}</i>`:''}</div>
+   <div class="hb" onclick="go('list','REP')"><span>🔧</span>Repair & Maintenance${ents().filter(e=>e.type==='REP'&&!e.retTs).length?`<i>${ents().filter(e=>e.type==='REP'&&!e.retTs).length}</i>`:''}</div>
+   <div class="hb" onclick="go('list','VIS')"><span>👤</span>Visitor${ents().filter(e=>e.type==='VIS'&&!e.outTs).length?`<i>${ents().filter(e=>e.type==='VIS'&&!e.outTs).length}</i>`:''}</div>
    <div class="hb" onclick="go('list','TST')"><span>📋</span>Testing Reports${tp?`<i>${tp}</i>`:''}</div>
    ${ME.role!=='guard'?`<div class="hb" onclick="go('export')"><span>📤</span>Export / Reports</div><div class="hb" onclick="go('masters')"><span>🗂️</span>Masters</div>`:''}
    ${ME.role==='admin'?`<div class="hb" onclick="go('audit')"><span>🕘</span>Audit History</div>`:''}
@@ -154,21 +157,21 @@ function vHome(){
 }
 /* ===== pending ===== */
 function vPending(){
-  const L=DB.entries.filter(isPending).sort((a,b)=>(b.inTs||b.ts)-(a.inTs||a.ts));
+  const L=ents().filter(isPending).sort((a,b)=>(b.inTs||b.ts)-(a.inTs||a.ts));
   $('#app').innerHTML=`<h3>Pending Entries (${L.length})</h3>`+Object.keys(CFG).map(t=>{const x=L.filter(e=>e.type===t);
    return x.length?`<div class="card"><h3>${CFG[t].ic} ${CFG[t].title} (${x.length})</h3>${x.map(e=>`<div class="item" onclick="${t==='TST'||t==='REP'||t==='VIS'?`detail('${e.id}')`:`openForm('${e.type}','${e.id}')`}"><div><b>${esc(title(e))}</b><small>${noOf(e)} · ${tstr(e.inTs||e.ts)}</small><small class="miss">${e.type==='REP'&&!e.retTs?'Not returned yet. ':''}${missing(e).length?'Missing: '+esc(missing(e).join(', ')):''}</small></div></div>`).join('')}</div>`:''}).join('')||'<div class="card">✅ Nothing pending</div>';
 }
 /* ===== update vehicle entry ===== */
 function vUpdate(){
   const d=ARG||dstr(Date.now());
-  const L=DB.entries.filter(e=>VEH.includes(e.type)&&dstr(e.inTs)===d).sort((a,b)=>b.inTs-a.inTs);
+  const L=ents().filter(e=>VEH.includes(e.type)&&dstr(e.inTs)===d).sort((a,b)=>b.inTs-a.inTs);
   $('#app').innerHTML=`<h3>Update Vehicle Entry</h3><div class="card"><label>Search by date</label><input type="date" id="ud" value="${d}" onchange="go('update',this.value)">
   <label>Vehicle no. filter</label><input id="uq" oninput="filt()" placeholder="GJ05..."></div><div class="card" id="ul">${L.map(rowHtml).join('')||'<small>No entries on this date</small>'}</div>`;
   window.filt=()=>{const q=$('#uq').value.toUpperCase().replace(/\s/g,'');$('#ul').innerHTML=L.filter(e=>(e.veh||'').includes(q)).map(rowHtml).join('')||'<small>No match</small>'};
 }
 /* ===== generic list screens (REP / VIS / TST) ===== */
 function vList(){
-  const t=ARG,c=CFG[t];let L=DB.entries.filter(e=>e.type===t).sort((a,b)=>(b.inTs||b.ts)-(a.inTs||a.ts));
+  const t=ARG,c=CFG[t];let L=ents().filter(e=>e.type===t).sort((a,b)=>(b.inTs||b.ts)-(a.inTs||a.ts));
   const open=L.filter(e=>t==='REP'?!e.retTs:t==='VIS'?!e.outTs:isPending(e)),done=L.filter(e=>!open.includes(e)).slice(0,60);
   const lbl={REP:'Item OUT (for repair)',VIS:'New Visitor IN',TST:'New test entry'}[t];
   $('#app').innerHTML=`<div class="row" style="margin-bottom:10px"><h3 style="flex:2;align-self:center">${c.ic} ${c.title}</h3><button class="btn" onclick="openForm('${t}')">+ ${lbl}</button></div>
@@ -193,7 +196,7 @@ function openForm(type,id){
   <p style="color:var(--m);font-size:12px">You can save with blank fields; the entry will stay in <b>Pending</b> until all * fields and photos are filled.</p>
   <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveForm()">Save</button></div>`);
   c.f.filter(f=>f.t==='photo').forEach(f=>{
-    if(e.ph?.[f.k])kvGet('ph',e.id+':'+f.k).then(p=>{if(p){const i=$('#pv_'+f.k);i.src=p;i.style.display=''}});
+    if(e.ph?.[f.k])getPhoto(e.id,f.k).then(p=>{if(p){const i=$('#pv_'+f.k);i.src=p;i.style.display=''}});
     $('#f_'+f.k).onchange=async ev=>{const fl=ev.target.files[0];if(!fl)return;PH[f.k]=await shrink(fl);const i=$('#pv_'+f.k);i.src=PH[f.k];i.style.display=''};
   });
 }
@@ -203,18 +206,19 @@ async function saveForm(){
   for(const f of c.f){if(f.t==='photo'||f.t==='fixed')continue;const el=$('#f_'+f.k);e[f.k]=f.t==='chk'?el.checked:f.t==='veh'?el.value.toUpperCase().replace(/\s+/g,''):el.value.trim()}
   const key=e.type==='VIS'?'name':e.type==='REP'?'item':e.type==='TST'?'mat':'veh';
   if(!e[key])return toast('Please fill '+c.f.find(f=>f.k===key).l.split(' – ')[0]);
-  for(const k in PH){await kvSet('ph',e.id+':'+k,PH[k]);e.ph[k]=1}
-  if(c.f.some(f=>f.k==='party')&&e.party&&!DB.parties.some(p=>p.toLowerCase()===e.party.toLowerCase())){DB.parties.push(e.party);DB.parties.sort((a,b)=>a.localeCompare(b))}
-  if(e.isNew){delete e.isNew;e.no=DB.seq[e.type]=(DB.seq[e.type]||0)+1;e.by=ME.name;DB.entries.unshift(e);log('ADD',noOf(e),title(e))}else log('EDIT',noOf(e),'before: '+before.slice(0,400));
-  /* auto-create testing entry for test materials */
-  if(VEH.includes(e.type)&&!e.testId){const m=DB.materials.find(x=>x.name===e.mat&&x.test);if(m){const t={id:uid(),type:'TST',ts:e.inTs,mat:m.name,veh:e.veh,ref:e.id,zinc:'',copper:'',moist:'',ph:{}};t.no=DB.seq.TST=(DB.seq.TST||0)+1;t.by=ME.name;DB.entries.unshift(t);e.testId=t.id;log('ADD',noOf(t),'auto test entry')}}
-  await save();closeM();toast(isPending(e)?'Saved – pending':'Saved ✔');render();
+  for(const k in PH){await kvSet('ph',e.id+':'+k,PH[k]);e.ph[k]=1;mark('p:'+e.id+':'+k)}
+  if(c.f.some(f=>f.k==='party')&&e.party&&!DB.parties.some(p=>p.toLowerCase()===e.party.toLowerCase())){DB.parties.push(e.party);DB.parties.sort((a,b)=>a.localeCompare(b));mChanged()}
+  if(e.isNew){delete e.isNew;e.no=newNo(e);e.by=ME.name;DB.entries.unshift(e);log('ADD',noOf(e),title(e))}else log('EDIT',noOf(e),'before: '+before.slice(0,400));
+  if(VEH.includes(e.type)&&!e.testId){const m=DB.materials.find(x=>x.name===e.mat&&x.test);if(m){const t={id:uid(),type:'TST',ts:e.inTs,mat:m.name,veh:e.veh,ref:e.id,zinc:'',copper:'',moist:'',ph:{}};t.no=newNo(t);t.by=ME.name;t.u=Date.now();DB.entries.unshift(t);mark('e:'+t.id);e.testId=t.id;log('ADD',noOf(t),'auto test entry')}}
+  e.u=Date.now();mark('e:'+e.id);
+  await save();closeM();toast(isPending(e)?'Saved – pending':'Saved ✔');render();sync();
 }
+function newNo(e){const d=dstr(e.inTs||e.ts),n=DB.entries.filter(x=>x.type===e.type&&dstr(x.inTs||x.ts)===d).length+1;return d.slice(2).replace(/-/g,'')+'-'+String(n).padStart(2,'0')}
 /* ===== detail ===== */
 async function detail(id){
   const e=DB.entries.find(x=>x.id===id),c=CFG[e.type];
   const rows=c.f.filter(f=>f.t!=='photo').map(f=>`<tr><th>${esc(f.l.split(' – ')[0])}</th><td>${f.t==='chk'?(e[f.k]?'✔ Yes':'<span class="miss">No</span>'):f.t==='fixed'?esc(f.v):e[f.k]?esc(e[f.k]):'<span class="miss">—</span>'}</td></tr>`).join('');
-  const phs=await Promise.all(c.f.filter(f=>f.t==='photo').map(async f=>({f,p:e.ph?.[f.k]?await kvGet('ph',e.id+':'+f.k):null})));
+  const phs=await Promise.all(c.f.filter(f=>f.t==='photo').map(async f=>({f,p:e.ph?.[f.k]?await getPhoto(e.id,f.k):null})));
   const outLbl=e.type==='REP'?'Machinery / Item Received':e.type==='VIS'?'Visitor Exit':'Vehicle OUT';
   const done=e.type==='REP'?e.retTs:e.outTs;
   modal(`<h3>${c.ic} ${noOf(e)}</h3><table>
@@ -230,12 +234,12 @@ async function markOut(id){
   const e=DB.entries.find(x=>x.id===id);
   if(!confirm(e.type==='REP'?'Mark as received back?':e.type==='VIS'?'Mark visitor exit now?':'Mark vehicle OUT now?'))return;
   if(e.type==='REP')e.retTs=Date.now();else e.outTs=Date.now();
-  log('OUT',noOf(e),title(e));await save();closeM();render();
+  e.u=Date.now();mark('e:'+e.id);log('OUT',noOf(e),title(e));await save();closeM();render();sync();
   if(isPending(e)&&e.type!=='REP')toast('Out marked – entry still has pending fields');
 }
 async function delEntry(id){
-  if(!confirm('Delete this entry?'))return;const e=DB.entries.find(x=>x.id===id);log('DELETE',noOf(e),JSON.stringify({...e,ph:undefined}));
-  for(const k in e.ph||{})await kvDel('ph',id+':'+k);DB.entries=DB.entries.filter(x=>x.id!==id);await save();closeM();render();
+  if(!confirm('Delete this entry?'))return;const e=DB.entries.find(x=>x.id===id);log('DELETE',noOf(e),title(e));
+  e.del=1;e.u=Date.now();mark('e:'+e.id);await save();closeM();render();sync();
 }
 /* ===== masters ===== */
 function vMasters(){
@@ -244,7 +248,7 @@ function vMasters(){
   $('#app').innerHTML=`<div class="card"><div class="row"><h3 style="align-self:center">Inward materials</h3><button class="btn" onclick="matForm('','IN')">+ Add</button></div>${ml('IN').map(mrow).join('')}</div>
   <div class="card"><div class="row"><h3 style="align-self:center">Outward materials</h3><button class="btn" onclick="matForm('','OUT')">+ Add</button></div>${ml('OUT').map(mrow).join('')}</div>
   <div class="card"><h3>Parties / Suppliers (${DB.parties.length})</h3><small>Added automatically when you type a new name in an entry.</small>${DB.parties.map((p,i)=>`<div class="item" onclick="partyEdit(${i})"><span>${esc(p)}</span></div>`).join('')}</div>
-  ${ME.role==='admin'?`<div class="card"><h3>Users & PIN</h3>${DB.users.map((u,i)=>`<div class="item" onclick="pinForm(${i})"><span>${esc(u.name)} (${u.role})</span><small>${u.pin?'PIN set':'no PIN'}</small></div>`).join('')}</div>
+  ${ME.role==='admin'?`<div class="card"><h3>☁ Sync</h3><small>${SC()?'Connected to cloud database':'Not connected – data stays only on this phone'}</small><button class="btn s w" onclick="syncSetup()">Sync settings / share setup code</button></div><div class="card"><h3>Users & PIN</h3>${DB.users.map((u,i)=>`<div class="item" onclick="pinForm(${i})"><span>${esc(u.name)} (${u.role})</span><small>${u.pin?'PIN set':'no PIN'}</small></div>`).join('')}</div>
   <div class="card"><h3>Backup</h3><button class="btn s w" onclick="backup()">Download backup (JSON)</button><label>Restore backup</label><input type="file" accept=".json" onchange="restore(event)"></div>`:''}`;
 }
 function matForm(id,dir){const m=DB.materials.find(x=>x.id===id)||{name:'',dir,test:false};
@@ -252,12 +256,12 @@ function matForm(id,dir){const m=DB.materials.find(x=>x.id===id)||{name:'',dir,t
   <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveMat('${id}','${m.dir}')">Save</button></div>`)}
 async function saveMat(id,dir){const n=$('#m_n').value.trim();if(!n)return toast('Name required');
   if(id){const m=DB.materials.find(x=>x.id===id);m.name=n;m.test=$('#m_t').checked}else DB.materials.push({id:uid(),name:n,dir,test:$('#m_t').checked});
-  log('MATERIAL',n);await save();closeM();vMasters()}
-function partyEdit(i){const n=prompt('Edit party name (empty = remove from list):',DB.parties[i]);if(n===null)return;if(n.trim())DB.parties[i]=n.trim();else DB.parties.splice(i,1);DB.parties.sort((a,b)=>a.localeCompare(b));save();vMasters()}
+  log('MATERIAL',n);mChanged();await save();sync();closeM();vMasters()}
+function partyEdit(i){const n=prompt('Edit party name (empty = remove from list):',DB.parties[i]);if(n===null)return;if(n.trim())DB.parties[i]=n.trim();else DB.parties.splice(i,1);DB.parties.sort((a,b)=>a.localeCompare(b));mChanged();save();sync();vMasters()}
 function pinForm(i){const u=DB.users[i];modal(`<h3>${esc(u.name)}</h3><label>New PIN (blank = no PIN, guards only)</label><input id="u_p" value="${esc(u.pin||'')}" inputmode="numeric"><div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="savePin(${i})">Save</button></div>`)}
-async function savePin(i){const p=$('#u_p').value.trim();if(DB.users[i].role!=='guard'&&!p)return toast('PIN required');if(p)DB.users[i].pin=p;else delete DB.users[i].pin;log('PIN',DB.users[i].name);await save();closeM();vMasters()}
+async function savePin(i){const p=$('#u_p').value.trim();if(DB.users[i].role!=='guard'&&!p)return toast('PIN required');if(p)DB.users[i].pin=p;else delete DB.users[i].pin;log('PIN',DB.users[i].name);mChanged();await save();sync();closeM();vMasters()}
 async function backup(){const ph={};for(const e of DB.entries)for(const k in e.ph||{})ph[e.id+':'+k]=await kvGet('ph',e.id+':'+k);dl('DVG_backup_'+dstr(Date.now())+'.json',JSON.stringify({DB,ph}),'application/json')}
-async function restore(ev){const f=ev.target.files[0];if(!f||!confirm('Replace ALL current data with this backup?'))return;const o=JSON.parse(await f.text());DB=o.DB;for(const k in o.ph)if(o.ph[k])await kvSet('ph',k,o.ph[k]);await save();toast('Restored');ME=null;renderLogin()}
+async function restore(ev){const f=ev.target.files[0];if(!f||!confirm('Replace ALL current data with this backup?'))return;const o=JSON.parse(await f.text());DB=o.DB;for(const k in o.ph)if(o.ph[k])await kvSet('ph',k,o.ph[k]);DB.dirty=DB.dirty||{};markAll();await save();toast('Restored');ME=null;renderLogin();sync()}
 /* ===== export ===== */
 function vExport(){
   const m=dstr(Date.now()).slice(0,8)+'01';
@@ -267,7 +271,7 @@ function vExport(){
 }
 function doExport(){
   const ty=$('#e_ty').value,f=$('#e_f').value,t=$('#e_t').value;
-  const L=DB.entries.filter(e=>(ty==='PEND'?isPending(e):e.type===ty)&&dstr(e.inTs||e.ts)>=f&&dstr(e.inTs||e.ts)<=t).sort((a,b)=>(a.inTs||a.ts)-(b.inTs||b.ts));
+  const L=ents().filter(e=>(ty==='PEND'?isPending(e):e.type===ty)&&dstr(e.inTs||e.ts)>=f&&dstr(e.inTs||e.ts)<=t).sort((a,b)=>(a.inTs||a.ts)-(b.inTs||b.ts));
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   let H,R;
   if(ty==='PEND'){H=['No','Type','Date','Title','Missing'];R=L.map(e=>[noOf(e),CFG[e.type].title,tstr(e.inTs||e.ts),title(e),missing(e).join('; ')+(e.type==='REP'&&!e.retTs?'; not returned':'')])}
@@ -280,5 +284,71 @@ const dl=(n,c,t)=>{const a=document.createElement('a');a.href=URL.createObjectUR
 function vAudit(){$('#app').innerHTML=`<h3>Audit History</h3><div class="card"><table>${DB.audit.slice(0,300).map(a=>`<tr><td>${tstr(a.ts)}</td><td><b>${esc(a.user)}</b></td><td>${esc(a.action)} ${esc(a.ref)}</td></tr>`).join('')}</table></div>`}
 function modal(h){closeM();const d=document.createElement('div');d.className='modal';d.id='modal';d.innerHTML='<div>'+h+'</div>';document.body.appendChild(d)}
 function closeM(){$('#modal')?.remove()}
+
+/* ===== cloud sync (Supabase REST, free tier) ===== */
+const SKEY='dvg_sync';
+const SC=()=>{try{return JSON.parse(localStorage.getItem(SKEY))}catch{return null}};
+const HD=c=>({apikey:c.key,Authorization:'Bearer '+c.key,'Content-Type':'application/json'});
+let syncing=false;
+const setSy=t=>{const el=$('#sy');if(el)el.textContent=t};
+async function getPhoto(id,k){
+  let p=await kvGet('ph',id+':'+k);if(p)return p;const c=SC();if(!c||!navigator.onLine)return null;
+  try{const r=await fetch(c.url+'/rest/v1/kv?select=data&key=eq.'+encodeURIComponent('p:'+id+':'+k),{headers:HD(c)});const j=await r.json();p=j[0]?.data?.d;if(p){await kvSet('ph',id+':'+k,p);return p}}catch(e){}
+  return null;
+}
+function markAll(){DB.entries.forEach(e=>{if(!e.u)e.u=e.inTs||e.ts||Date.now();mark('e:'+e.id);for(const k in e.ph||{})mark('p:'+e.id+':'+k)});DB.audit.forEach(a=>mark('a:'+a.id));if(DB.mU)mark('m')}
+async function sync(){
+  const c=SC();if(!c||syncing||!ME||!navigator.onLine)return;syncing=true;setSy('☁ syncing…');
+  try{
+    const snap={...DB.dirty},keys=Object.keys(snap),rows=[];
+    for(const k of keys){
+      if(k[0]==='e'){const e=DB.entries.find(x=>'e:'+x.id===k);if(e)rows.push({key:k,data:e,updated_at:e.u||Date.now()})}
+      else if(k[0]==='a'){const a=DB.audit.find(x=>'a:'+x.id===k);if(a)rows.push({key:k,data:a,updated_at:a.ts})}
+      else if(k==='m')rows.push({key:'m',data:{materials:DB.materials,parties:DB.parties,users:DB.users},updated_at:DB.mU||Date.now()});
+      else if(k[0]==='p'){const p=await kvGet('ph',k.slice(2));if(p)rows.push({key:k,data:{d:p},updated_at:snap[k]})}
+    }
+    for(let i=0;i<rows.length;i+=5){
+      const r=await fetch(c.url+'/rest/v1/kv?on_conflict=key',{method:'POST',headers:{...HD(c),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows.slice(i,i+5))});
+      if(!r.ok)throw new Error(await r.text());
+    }
+    keys.forEach(k=>{if(DB.dirty[k]===snap[k])delete DB.dirty[k]});
+    let changed=false,since=Math.max(0,(DB.lastPull||0)-120000),startedAt=Date.now();
+    for(;;){
+      const r=await fetch(c.url+'/rest/v1/kv?select=*&key=not.like.p:*&updated_at=gt.'+since+'&order=updated_at.asc&limit=500',{headers:HD(c)});
+      if(!r.ok)throw new Error(await r.text());
+      const L=await r.json();
+      for(const row of L){const d=row.data;
+        if(row.key[0]==='e'){const i=DB.entries.findIndex(x=>x.id===d.id);if(i<0){DB.entries.push(d);changed=true}else if((d.u||0)>(DB.entries[i].u||0)){DB.entries[i]=d;changed=true}}
+        else if(row.key[0]==='a'){if(!DB.audit.some(x=>x.id===d.id)){DB.audit.push(d);changed=true}}
+        else if(row.key==='m'&&row.updated_at>(DB.mU||0)){DB.materials=d.materials;DB.users=d.users;const u=[...new Set([...d.parties,...DB.parties])].sort((a,b)=>a.localeCompare(b));if(u.length>d.parties.length)mark('m');DB.parties=u;DB.mU=row.updated_at;changed=true}
+      }
+      if(L.length<500)break;since=L[L.length-1].updated_at;
+    }
+    DB.lastPull=startedAt;
+    if(changed){DB.entries.sort((a,b)=>(b.inTs||b.ts||0)-(a.inTs||a.ts||0));DB.audit.sort((a,b)=>b.ts-a.ts);DB.audit=DB.audit.slice(0,3000)}
+    await save();setSy('☁ '+pad(new Date().getHours())+':'+pad(new Date().getMinutes()));
+    if(changed&&!$('#modal'))render();
+  }catch(err){console.error(err);setSy('☁ offline')}
+  syncing=false;
+}
+function syncSetup(){
+  const c=SC()||{url:'',key:''};
+  const code=c.url?btoa(JSON.stringify(c)):'';
+  modal(`<h3>☁ Sync setup</h3><p style="font-size:13px;color:var(--m)">Paste the Supabase Project URL and anon key – or paste the setup code made on the admin phone.</p>
+  <label>Setup code (from admin phone)</label><input id="sc_code" placeholder="paste code here">
+  <label>Project URL</label><input id="sc_url" value="${esc(c.url)}" placeholder="https://xxxx.supabase.co">
+  <label>Anon public key</label><input id="sc_key" value="${esc(c.key)}">
+  ${code?`<label>Setup code to share with other phones</label><textarea rows="3" readonly onclick="this.select()">${code}</textarea>`:''}
+  <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveSync()">Test & Save</button></div>
+  ${c.url?'<button class="btn d w" onclick="localStorage.removeItem(SKEY);closeM();toast(\'Sync off\');setSy(\'\')">Disconnect</button>':''}`);
+}
+async function saveSync(){
+  let url=$('#sc_url').value.trim(),key=$('#sc_key').value.trim();const code=$('#sc_code').value.trim();
+  if(code){try{const o=JSON.parse(atob(code));url=o.url;key=o.key}catch(e){return toast('Bad setup code')}}
+  url=url.replace(/\/+$/,'');if(!/^https:\/\//.test(url)||!key)return toast('Enter URL and key');
+  try{const r=await fetch(url+'/rest/v1/kv?select=key&limit=1',{headers:HD({key})});if(!r.ok){const t=await r.text();return alert('Connection failed:\n'+t)}}catch(e){return alert('No internet / wrong URL')}
+  localStorage.setItem(SKEY,JSON.stringify({url,key}));DB.lastPull=0;markAll();await save();closeM();toast('Sync connected ✔');if(ME)sync();
+}
+setInterval(sync,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);
 init();
 </script></body></html>
