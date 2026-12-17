@@ -41,7 +41,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;borde
 .toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:30}
 .miss{color:var(--r);font-size:12px}
 </style></head><body>
-<header><div><b>DVG CHEMICALS</b><small id="who"></small></div><div><span id="sy" style="font-size:11px;opacity:.85"></span><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
+<header><div><b>DVG CHEMICALS</b><small id="who"></small></div><div><span id="sy" onclick="if(LASTERR)alert(LASTERR);else sync()" style="font-size:11px;opacity:.9;cursor:pointer"></span><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
 <main id="app"></main>
 <datalist id="dl_party"></datalist>
 <script>
@@ -140,6 +140,7 @@ function vHome(){
   const tp=pend.filter(e=>e.type==='TST').length,td=dstr(Date.now());
   const cnt=t=>ents().filter(e=>e.type===t&&dstr(e.inTs||e.ts)===td).length;
   $('#app').innerHTML=`
+  ${SC()?(LASTERR?`<div class="alert" onclick="alert(LASTERR)">☁ Sync error – tap to see. Entries are safe on this phone.</div>`:''):`<div class="alert" style="background:#fff1da;border-color:#f0cf93;color:#8a5600" onclick="syncSetup()">☁ Sync NOT connected – entries stay only on this phone. Tap to connect.</div>`}
   <div class="alert ${pend.length?'':'ok'}" onclick="go('pending')">${pend.length?`⚠️ Pending Entries: ${pend.length}`+(tp?` (Reports pending: ${tp})`:''):'✅ No pending entries'}</div>
   <div class="grid">
    <div class="hb in" onclick="openForm('IN')"><span>⬇️</span>Vehicle IN<br>(Inward)</div>
@@ -288,7 +289,8 @@ function closeM(){$('#modal')?.remove()}
 /* ===== cloud sync (Supabase REST, free tier) ===== */
 const SKEY='dvg_sync';
 const SC=()=>{try{return JSON.parse(localStorage.getItem(SKEY))}catch{return null}};
-const HD=c=>({apikey:c.key,Authorization:'Bearer '+c.key,'Content-Type':'application/json'});
+const HD=c=>{const h={apikey:c.key,'Content-Type':'application/json'};if(c.key.startsWith('eyJ'))h.Authorization='Bearer '+c.key;return h};
+let LASTERR='';
 let syncing=false;
 const setSy=t=>{const el=$('#sy');if(el)el.textContent=t};
 async function getPhoto(id,k){
@@ -326,9 +328,9 @@ async function sync(){
     }
     DB.lastPull=startedAt;
     if(changed){DB.entries.sort((a,b)=>(b.inTs||b.ts||0)-(a.inTs||a.ts||0));DB.audit.sort((a,b)=>b.ts-a.ts);DB.audit=DB.audit.slice(0,3000)}
-    await save();setSy('☁ '+pad(new Date().getHours())+':'+pad(new Date().getMinutes()));
+    await save();LASTERR='';setSy('☁ '+pad(new Date().getHours())+':'+pad(new Date().getMinutes()));
     if(changed&&!$('#modal'))render();
-  }catch(err){console.error(err);setSy('☁ offline')}
+  }catch(err){console.error(err);LASTERR=String(err.message||err).slice(0,400);setSy('☁ offline ⚠')}
   syncing=false;
 }
 function syncSetup(){
