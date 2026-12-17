@@ -88,17 +88,22 @@ const CFG={
   {k:'name',l:'Visitor Name',t:'text',req:1},{k:'mob',l:'Mobile',t:'tel',req:1},{k:'meet',l:'Whom to meet',t:'text',req:1},
   {k:'purpose',l:'Purpose of visit',t:'text',req:1},{k:'ph_vis',l:'Visitor Photo',t:'photo',req:1,user:1}]},
  TST:{p:'TR',title:'Testing Report',ic:'📋',f:[
-  {k:'mat',l:'Material',t:'mat',dir:'TEST',req:1},{k:'zinc',l:'Zinc %',t:'num',req:1},{k:'copper',l:'Copper %',t:'num',req:1},{k:'moist',l:'Moisture %',t:'num',req:1}]}
+  {k:'mat',l:'Material',t:'mat',dir:'TEST',req:1},{k:'party',l:'Party',t:'party'},{k:'veh',l:'Vehicle No.',t:'veh'},{k:'zinc',l:'Zinc %',t:'num',req:1},{k:'copper',l:'Copper %',t:'num',req:1},{k:'moist',l:'Moisture %',t:'num',req:1}]}
 };
 const VEH=['IN','OUT','ACID'];
+const DEF_TESTS={'Brass Ash':['zinc','copper','moist'],'Zinc Sulphate':['zinc'],'Copper':['copper'],'Sludge':['copper'],'Low Copper':['copper']};
+const TLBL={zinc:'Zinc %',copper:'Copper %',moist:'Moisture %'};
+const testsOf=name=>{const m=DB.materials.find(x=>x.name===name);if(m&&m.tests)return m.tests;if(DEF_TESTS[name])return DEF_TESTS[name];return m&&m.test?['zinc','copper','moist']:[]};
+const FL=e=>{const c=CFG[e.type].f;if(e.type!=='TST')return c;const t=testsOf(e.mat);return c.filter(f=>!TLBL[f.k]||t.includes(f.k))};
+function ensureMats(){if(DB.materials.some(m=>m.name==='Low Copper'))return false;DB.materials.push({id:uid(),name:'Low Copper',dir:'OUT',test:true,tests:['copper']});return true}
 const noOf=e=>CFG[e.type].p+'-'+(typeof e.no==='number'?String(e.no).padStart(4,'0'):e.no);
 const filled=(e,f)=>f.t==='photo'?!!(e.ph&&e.ph[f.k]):f.t==='chk'?!!e[f.k]:f.t==='fixed'?true:String(e[f.k]??'').trim()!=='';
-const missing=e=>CFG[e.type].f.filter(f=>f.req&&!filled(e,f)).map(f=>f.l.split(' – ')[0].replace(/ \(.*\)/,''));
+const missing=e=>FL(e).filter(f=>f.req&&!filled(e,f)).map(f=>f.l.split(' – ')[0].replace(/ \(.*\)/,''));
 const isPending=e=>missing(e).length>0||(e.type==='REP'&&!e.retTs);
 const inside=e=>(VEH.includes(e.type)||e.type==='VIS')&&!e.outTs;
-const title=e=>{switch(e.type){case'VIS':return e.name||'(no name)';case'REP':return e.item||'(no item)';case'TST':return e.mat||'(no material)';default:return e.veh||'(no vehicle)'}};
+const title=e=>{switch(e.type){case'VIS':return e.name||'(no name)';case'REP':return e.item||'(no item)';case'TST':return (e.party?e.party+' – ':'')+(e.mat||'(no material)');default:return e.veh||'(no vehicle)'}};
 const sub=e=>{switch(e.type){case'VIS':return[e.meet&&'→ '+e.meet,e.purpose].filter(Boolean).join(' · ');case'REP':return[e.qty&&'Qty '+e.qty,e.party,e.purpose].filter(Boolean).join(' · ');
- case'TST':return['Zn '+(e.zinc||'-')+'%','Cu '+(e.copper||'-')+'%','Moist '+(e.moist||'-')+'%',e.veh&&'Veh '+e.veh].join(' · ');
+ case'TST':return[e.veh&&'Veh '+e.veh,...testsOf(e.mat).map(k=>({zinc:'Zn',copper:'Cu',moist:'Moist'}[k])+' '+((e[k]===''||e[k]==null)?'-':e[k])+'%')].filter(Boolean).join(' · ');
  default:return[e.party,e.mat,(e.pwt||e.wt)&&((e.wt||e.pwt)+' kg')].filter(Boolean).join(' · ')}};
 function rowHtml(e){
   const m=missing(e);
@@ -110,11 +115,11 @@ function seed(){
   const m=(name,dir,test)=>({id:uid(),name,dir,test:!!test});
   return{seq:{},parties:[],entries:[],audit:[],
    materials:[m('Brass Ash','IN',1),m('Iron Powder','IN'),m('98% Acid','IN'),m('Firewood','IN'),m('Packaging Bag','IN'),m('Rock Phosphate','IN'),m('Calcite Limestone Powder','IN'),m('Hydrated Lime','IN'),m('SS 100','IN'),m('Repair & Maintenance Material','IN'),
-    m('Zinc Sulphate','OUT',1),m('DCP','OUT'),m('Sludge','OUT',1),m('Gypsum','OUT'),m('Copper','OUT',1)],
+    m('Zinc Sulphate','OUT',1),m('DCP','OUT'),m('Sludge','OUT',1),m('Gypsum','OUT'),m('Copper','OUT',1),m('Low Copper','OUT',1)],
    users:[{name:'Admin',role:'admin',pin:'1234'},{name:'Guard 1',role:'guard'},{name:'Guard 2',role:'guard'},{name:'Office 1',role:'office',pin:'1111'},{name:'Office 2',role:'office',pin:'2222'}]};
 }
 async function init(){
-  DB=(await kvGet('kv','db'))||seed();DB.dirty=DB.dirty||{};DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});await save();
+  DB=(await kvGet('kv','db'))||seed();DB.dirty=DB.dirty||{};DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});if(ensureMats())mChanged();await save();
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   renderLogin();
 }
@@ -129,10 +134,10 @@ function renderLogin(){
 function doLogin(){const u=DB.users[$('#lu').value];if(u.pin&&$('#lp').value!==u.pin)return toast('Wrong PIN');
   ME=u;log('LOGIN','-');save();$('#lo').style.display=$('#hm').style.display='';$('#who').textContent=u.name+' · '+u.role;go('home');sync()}
 const logout=()=>{ME=null;renderLogin()};
-const go=(s,a)=>{SCR=s;ARG=a||null;render();scrollTo(0,0)};
+const go=(s,a)=>{if(s!==SCR||s!=='list')window.TQ='';SCR=s;ARG=a||null;render();scrollTo(0,0)};
 function render(){
   $('#dl_party').innerHTML=DB.parties.map(p=>`<option value="${esc(p)}">`).join('');
-  ({home:vHome,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
+  ({home:vHome,report:vReport,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
 }
 /* ===== home ===== */
 function vHome(){
@@ -150,7 +155,7 @@ function vHome(){
    <div class="hb" onclick="go('list','REP')"><span>🔧</span>Repair & Maintenance${ents().filter(e=>e.type==='REP'&&!e.retTs).length?`<i>${ents().filter(e=>e.type==='REP'&&!e.retTs).length}</i>`:''}</div>
    <div class="hb" onclick="go('list','VIS')"><span>👤</span>Visitor${ents().filter(e=>e.type==='VIS'&&!e.outTs).length?`<i>${ents().filter(e=>e.type==='VIS'&&!e.outTs).length}</i>`:''}</div>
    <div class="hb" onclick="go('list','TST')"><span>📋</span>Testing Reports${tp?`<i>${tp}</i>`:''}</div>
-   ${ME.role!=='guard'?`<div class="hb" onclick="go('export')"><span>📤</span>Export / Reports</div><div class="hb" onclick="go('masters')"><span>🗂️</span>Masters</div>`:''}
+   ${ME.role!=='guard'?`<div class="hb" onclick="go('report')"><span>📨</span>Daily Report (WhatsApp)</div><div class="hb" onclick="go('export')"><span>📤</span>Export / Reports</div><div class="hb" onclick="go('masters')"><span>🗂️</span>Masters</div>`:''}
    ${ME.role==='admin'?`<div class="hb" onclick="go('audit')"><span>🕘</span>Audit History</div>`:''}
   </div>
   <div class="card" style="margin-top:12px"><h3>Today: Inward ${cnt('IN')} · Outward ${cnt('OUT')} · Acid ${cnt('ACID')} · Visitors ${cnt('VIS')}</h3></div>
@@ -175,7 +180,9 @@ function vList(){
   const t=ARG,c=CFG[t];let L=ents().filter(e=>e.type===t).sort((a,b)=>(b.inTs||b.ts)-(a.inTs||a.ts));
   const open=L.filter(e=>t==='REP'?!e.retTs:t==='VIS'?!e.outTs:isPending(e)),done=L.filter(e=>!open.includes(e)).slice(0,60);
   const lbl={REP:'Item OUT (for repair)',VIS:'New Visitor IN',TST:'New test entry'}[t];
+  const q=(window.TQ||'').toLowerCase();if(q){const f=e=>(title(e)+' '+sub(e)).toLowerCase().includes(q);open.splice(0,open.length,...open.filter(f));done.splice(0,done.length,...done.filter(f))}
   $('#app').innerHTML=`<div class="row" style="margin-bottom:10px"><h3 style="flex:2;align-self:center">${c.ic} ${c.title}</h3><button class="btn" onclick="openForm('${t}')">+ ${lbl}</button></div>
+  <input id="tq" placeholder="Search party / vehicle / material" value="${esc(window.TQ||'')}" onchange="window.TQ=this.value;vList()" style="margin-bottom:10px">
   <div class="card"><h3>${t==='REP'?'Open (not returned)':t==='VIS'?'Inside':'Reports pending'} (${open.length})</h3>${open.map(rowHtml).join('')||'<small>None</small>'}</div>
   <div class="card"><h3>${t==='TST'?'Completed':'Closed'} (latest 60)</h3>${done.map(rowHtml).join('')||'<small>None</small>'}</div>`;
 }
@@ -184,18 +191,21 @@ function openForm(type,id){
   const c=CFG[type];let e=id?DB.entries.find(x=>x.id===id):null;
   if(!e){e={id:uid(),type,ph:{},isNew:1};if(type==='TST')e.ts=Date.now();else e.inTs=Date.now();if(type==='ACID')e.mat=ACID_MAT}
   PH={};TMP=e;
-  const mats=dir=>DB.materials.filter(m=>dir==='TEST'?m.test:m.dir===dir).map(m=>m.name).sort((a,b)=>a.localeCompare(b));
+  const mats=dir=>DB.materials.filter(m=>dir==='TEST'?testsOf(m.name).length>0:m.dir===dir).map(m=>m.name).sort((a,b)=>a.localeCompare(b));
+  const lk=e.type==='TST'&&e.ref?'disabled':'';
   const h=c.f.map(f=>{const v=e[f.k]??'';const L=`<label>${esc(f.l)}${f.req?' *':''}</label>`;
+   const W=x=>`<div id="w_${f.k}" ${e.type==='TST'&&TLBL[f.k]&&!testsOf(e.mat).includes(f.k)?'style="display:none"':''}>${x}</div>`;
    if(f.t==='fixed')return L+`<div class="auto">${esc(f.v)}</div>`;
-   if(f.t==='mat')return L+`<select id="f_${f.k}"><option value="">-- select --</option>${mats(f.dir).map(n=>`<option ${n===v?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
+   if(f.t==='mat')return L+`<select id="f_${f.k}" ${lk}><option value="">-- select --</option>${mats(f.dir).map(n=>`<option ${n===v?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
    if(f.t==='photo')return L+`<input type="file" id="f_${f.k}" accept="image/*" capture="${f.user?'user':'environment'}"><img id="pv_${f.k}" class="ph" style="display:none">`;
    if(f.t==='chk')return `<label style="color:var(--t);font-size:14px;margin-top:14px"><input type="checkbox" id="f_${f.k}" ${v?'checked':''}> ${esc(f.l)} *</label>`;
    const attr=f.t==='num'?'type="number" inputmode="decimal"':f.t==='tel'?'type="tel" inputmode="tel"':f.t==='party'?'list="dl_party"':f.t==='veh'?'style="text-transform:uppercase" placeholder="GJ05XX1234"':'';
-   return L+`<input id="f_${f.k}" ${attr} value="${esc(v)}">`}).join('');
+   return W(L+`<input id="f_${f.k}" ${attr} ${e.type==='TST'&&(f.k==='party'||f.k==='veh')?lk:''} value="${esc(v)}">`)}).join('');
   const when=type==='TST'?'':`<div class="auto">${type==='REP'?'OUT':'IN'} time (auto): ${tstr(e.inTs)}</div>`;
-  modal(`<h3>${c.ic} ${e.isNew?'New':'Update'} ${c.title}</h3>${when}${e.type==='TST'&&e.veh?`<div class="auto" style="margin-top:6px">Vehicle: ${esc(e.veh)} (${tstr(e.ts)})</div>`:''}${h}
+  modal(`<h3>${c.ic} ${e.isNew?'New':'Update'} ${c.title}</h3>${when}${e.type==='TST'&&e.ref?`<div class="auto" style="margin-top:6px">${esc(e.party||'')} · ${esc(e.veh||'')} · ${tstr(e.ts)}</div>`:''}${h}
   <p style="color:var(--m);font-size:12px">You can save with blank fields; the entry will stay in <b>Pending</b> until all * fields and photos are filled.</p>
   <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveForm()">Save</button></div>`);
+  if(type==='TST'){const tg=()=>{const t=testsOf($('#f_mat').value);['zinc','copper','moist'].forEach(k=>{$('#w_'+k).style.display=t.includes(k)?'':'none'})};$('#f_mat').onchange=tg}
   c.f.filter(f=>f.t==='photo').forEach(f=>{
     if(e.ph?.[f.k])getPhoto(e.id,f.k).then(p=>{if(p){const i=$('#pv_'+f.k);i.src=p;i.style.display=''}});
     $('#f_'+f.k).onchange=async ev=>{const fl=ev.target.files[0];if(!fl)return;PH[f.k]=await shrink(fl);const i=$('#pv_'+f.k);i.src=PH[f.k];i.style.display=''};
@@ -205,12 +215,17 @@ function shrink(file){return new Promise(res=>{const im=new Image();im.onload=()
 async function saveForm(){
   const e=TMP,c=CFG[e.type],before=JSON.stringify(e);
   for(const f of c.f){if(f.t==='photo'||f.t==='fixed')continue;const el=$('#f_'+f.k);e[f.k]=f.t==='chk'?el.checked:f.t==='veh'?el.value.toUpperCase().replace(/\s+/g,''):el.value.trim()}
+  if(e.type==='TST'){const t=testsOf(e.mat);['zinc','copper','moist'].forEach(k=>{if(!t.includes(k))e[k]=''})}
   const key=e.type==='VIS'?'name':e.type==='REP'?'item':e.type==='TST'?'mat':'veh';
   if(!e[key])return toast('Please fill '+c.f.find(f=>f.k===key).l.split(' – ')[0]);
   for(const k in PH){await kvSet('ph',e.id+':'+k,PH[k]);e.ph[k]=1;mark('p:'+e.id+':'+k)}
   if(c.f.some(f=>f.k==='party')&&e.party&&!DB.parties.some(p=>p.toLowerCase()===e.party.toLowerCase())){DB.parties.push(e.party);DB.parties.sort((a,b)=>a.localeCompare(b));mChanged()}
   if(e.isNew){delete e.isNew;e.no=newNo(e);e.by=ME.name;DB.entries.unshift(e);log('ADD',noOf(e),title(e))}else log('EDIT',noOf(e),'before: '+before.slice(0,400));
-  if(VEH.includes(e.type)&&!e.testId){const m=DB.materials.find(x=>x.name===e.mat&&x.test);if(m){const t={id:uid(),type:'TST',ts:e.inTs,mat:m.name,veh:e.veh,ref:e.id,zinc:'',copper:'',moist:'',ph:{}};t.no=newNo(t);t.by=ME.name;t.u=Date.now();DB.entries.unshift(t);mark('e:'+t.id);e.testId=t.id;log('ADD',noOf(t),'auto test entry')}}
+  if(VEH.includes(e.type)){
+    const has=testsOf(e.mat).length>0,t=e.testId&&DB.entries.find(x=>x.id===e.testId);
+    if(has&&!t){const n={id:uid(),type:'TST',ts:e.inTs,mat:e.mat,party:e.party,veh:e.veh,ref:e.id,zinc:'',copper:'',moist:'',ph:{}};n.no=newNo(n);n.by=ME.name;n.u=Date.now();DB.entries.unshift(n);mark('e:'+n.id);e.testId=n.id;log('ADD',noOf(n),'auto test entry')}
+    else if(t){if(has){Object.assign(t,{mat:e.mat,party:e.party,veh:e.veh,ts:e.inTs,u:Date.now()});mark('e:'+t.id)}else if(!t.zinc&&!t.copper&&!t.moist){t.del=1;t.u=Date.now();mark('e:'+t.id)}}
+  }
   e.u=Date.now();mark('e:'+e.id);
   await save();closeM();toast(isPending(e)?'Saved – pending':'Saved ✔');render();sync();
 }
@@ -218,7 +233,7 @@ function newNo(e){const d=dstr(e.inTs||e.ts),n=DB.entries.filter(x=>x.type===e.t
 /* ===== detail ===== */
 async function detail(id){
   const e=DB.entries.find(x=>x.id===id),c=CFG[e.type];
-  const rows=c.f.filter(f=>f.t!=='photo').map(f=>`<tr><th>${esc(f.l.split(' – ')[0])}</th><td>${f.t==='chk'?(e[f.k]?'✔ Yes':'<span class="miss">No</span>'):f.t==='fixed'?esc(f.v):e[f.k]?esc(e[f.k]):'<span class="miss">—</span>'}</td></tr>`).join('');
+  const rows=FL(e).filter(f=>f.t!=='photo').map(f=>`<tr><th>${esc(f.l.split(' – ')[0])}</th><td>${f.t==='chk'?(e[f.k]?'✔ Yes':'<span class="miss">No</span>'):f.t==='fixed'?esc(f.v):e[f.k]?esc(e[f.k]):'<span class="miss">—</span>'}</td></tr>`).join('');
   const phs=await Promise.all(c.f.filter(f=>f.t==='photo').map(async f=>({f,p:e.ph?.[f.k]?await getPhoto(e.id,f.k):null})));
   const outLbl=e.type==='REP'?'Machinery / Item Received':e.type==='VIS'?'Visitor Exit':'Vehicle OUT';
   const done=e.type==='REP'?e.retTs:e.outTs;
@@ -239,30 +254,55 @@ async function markOut(id){
   if(isPending(e)&&e.type!=='REP')toast('Out marked – entry still has pending fields');
 }
 async function delEntry(id){
+  if(ME.role!=='admin')return toast('Only Admin can delete');
   if(!confirm('Delete this entry?'))return;const e=DB.entries.find(x=>x.id===id);log('DELETE',noOf(e),title(e));
   e.del=1;e.u=Date.now();mark('e:'+e.id);await save();closeM();render();sync();
 }
 /* ===== masters ===== */
 function vMasters(){
   const ml=d=>DB.materials.filter(m=>m.dir===d).sort((a,b)=>a.name.localeCompare(b.name));
-  const mrow=m=>`<div class="item" onclick="matForm('${m.id}')"><span>${esc(m.name)}</span>${m.test?'<span class="tag">Test report</span>':''}</div>`;
+  const mrow=m=>{const t=testsOf(m.name);return `<div class="item" onclick="matForm('${m.id}')"><span>${esc(m.name)}</span>${t.length?`<span class="tag">Test: ${t.map(k=>({zinc:'Zn',copper:'Cu',moist:'Moist'}[k])).join(', ')}</span>`:''}</div>`};
   $('#app').innerHTML=`<div class="card"><div class="row"><h3 style="align-self:center">Inward materials</h3><button class="btn" onclick="matForm('','IN')">+ Add</button></div>${ml('IN').map(mrow).join('')}</div>
   <div class="card"><div class="row"><h3 style="align-self:center">Outward materials</h3><button class="btn" onclick="matForm('','OUT')">+ Add</button></div>${ml('OUT').map(mrow).join('')}</div>
   <div class="card"><h3>Parties / Suppliers (${DB.parties.length})</h3><small>Added automatically when you type a new name in an entry.</small>${DB.parties.map((p,i)=>`<div class="item" onclick="partyEdit(${i})"><span>${esc(p)}</span></div>`).join('')}</div>
-  ${ME.role==='admin'?`<div class="card"><h3>☁ Sync</h3><small>${SC()?'Connected to cloud database':'Not connected – data stays only on this phone'}</small><button class="btn s w" onclick="syncSetup()">Sync settings / share setup code</button></div><div class="card"><h3>Users & PIN</h3>${DB.users.map((u,i)=>`<div class="item" onclick="pinForm(${i})"><span>${esc(u.name)} (${u.role})</span><small>${u.pin?'PIN set':'no PIN'}</small></div>`).join('')}</div>
+  ${ME.role==='admin'?`<div class="card"><h3>☁ Sync</h3><small>${SC()?'Connected to cloud database':'Not connected – data stays only on this phone'}</small><button class="btn s w" onclick="syncSetup()">Sync settings / share setup code</button></div><div class="card"><h3>Users & PIN</h3><div class="row" style="margin-bottom:6px"><small style="align-self:center">Tap a user to rename / change PIN / remove</small><button class="btn" style="flex:0 0 auto" onclick="userForm(-1)">+ Add user</button></div>${DB.users.map((u,i)=>`<div class="item" onclick="userForm(${i})"><span>${esc(u.name)} (${u.role})</span><small>${u.pin?'PIN set':'no PIN'}</small></div>`).join('')}</div>
   <div class="card"><h3>Backup</h3><button class="btn s w" onclick="backup()">Download backup (JSON)</button><label>Restore backup</label><input type="file" accept=".json" onchange="restore(event)"></div>`:''}`;
 }
-function matForm(id,dir){const m=DB.materials.find(x=>x.id===id)||{name:'',dir,test:false};
-  modal(`<h3>${id?'Edit':'Add'} Material (${m.dir})</h3><label>Name</label><input id="m_n" value="${esc(m.name)}"><label style="color:var(--t);font-size:14px"><input type="checkbox" id="m_t" ${m.test?'checked':''}> Testing report required (Zinc / Copper / Moisture)</label>
+function matForm(id,dir){const m=DB.materials.find(x=>x.id===id)||{name:'',dir,test:false};const t=id?testsOf(m.name):[];
+  modal(`<h3>${id?'Edit':'Add'} Material (${m.dir})</h3><label>Name</label><input id="m_n" value="${esc(m.name)}">
+  <label>Tests required in Testing Report</label>${['zinc','copper','moist'].map(k=>`<label style="color:var(--t);font-size:14px;margin:6px 0"><input type="checkbox" id="m_t_${k}" ${t.includes(k)?'checked':''}> ${TLBL[k]}</label>`).join('')}
   <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveMat('${id}','${m.dir}')">Save</button></div>`)}
 async function saveMat(id,dir){const n=$('#m_n').value.trim();if(!n)return toast('Name required');
-  if(id){const m=DB.materials.find(x=>x.id===id);m.name=n;m.test=$('#m_t').checked}else DB.materials.push({id:uid(),name:n,dir,test:$('#m_t').checked});
-  log('MATERIAL',n);mChanged();await save();sync();closeM();vMasters()}
-function partyEdit(i){const n=prompt('Edit party name (empty = remove from list):',DB.parties[i]);if(n===null)return;if(n.trim())DB.parties[i]=n.trim();else DB.parties.splice(i,1);DB.parties.sort((a,b)=>a.localeCompare(b));mChanged();save();sync();vMasters()}
-function pinForm(i){const u=DB.users[i];modal(`<h3>${esc(u.name)}</h3><label>New PIN (blank = no PIN, guards only)</label><input id="u_p" value="${esc(u.pin||'')}" inputmode="numeric"><div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="savePin(${i})">Save</button></div>`)}
-async function savePin(i){const p=$('#u_p').value.trim();if(DB.users[i].role!=='guard'&&!p)return toast('PIN required');if(p)DB.users[i].pin=p;else delete DB.users[i].pin;log('PIN',DB.users[i].name);mChanged();await save();sync();closeM();vMasters()}
+  const tests=['zinc','copper','moist'].filter(k=>$('#m_t_'+k).checked);
+  if(id){const m=DB.materials.find(x=>x.id===id);m.name=n;m.tests=tests;m.test=tests.length>0}else DB.materials.push({id:uid(),name:n,dir,test:tests.length>0,tests});
+  log('MATERIAL',n);mChanged();await save();closeM();vMasters();sync()}
+function partyEdit(i){const n=prompt(ME.role==='admin'?'Edit party name (empty = remove from list):':'Edit party name:',DB.parties[i]);if(n===null)return;if(!n.trim()&&ME.role!=='admin')return toast('Only Admin can remove');if(0)prompt('Edit party name (empty = remove from list):',DB.parties[i]);if(n===null)return;if(n.trim())DB.parties[i]=n.trim();else DB.parties.splice(i,1);DB.parties.sort((a,b)=>a.localeCompare(b));mChanged();save();sync();vMasters()}
+function userForm(i){
+  const u=i>=0?DB.users[i]:{name:'',role:'guard'};
+  modal(`<h3>${i>=0?'Edit user':'Add user'}</h3><label>User name (shown on login)</label><input id="u_n" value="${esc(u.name)}">
+  <label>Role</label><select id="u_r" ${i>=0?'disabled':''}>${['guard','office','admin'].map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select>
+  <label>PIN (guard: blank = no PIN)</label><input id="u_p" value="${esc(u.pin||'')}" inputmode="numeric">
+  <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveUser(${i})">Save</button></div>
+  ${i>=0?`<button class="btn d w" onclick="delUser(${i})">Remove this user</button>`:''}`);
+}
+async function saveUser(i){
+  const n=$('#u_n').value.trim(),p=$('#u_p').value.trim(),r=$('#u_r').value;
+  if(!n)return toast('Name required');
+  if(DB.users.some((x,k)=>k!==i&&x.name.toLowerCase()===n.toLowerCase()))return toast('This name already exists');
+  if(r!=='guard'&&!p)return toast('PIN required for '+r);
+  if(i>=0){const u=DB.users[i];log('USER EDIT',u.name+(u.name!==n?' → '+n:''));u.name=n;if(p)u.pin=p;else delete u.pin;if(u===ME||u.name===ME.name)ME.name=n}
+  else{const u={name:n,role:r};if(p)u.pin=p;DB.users.push(u);log('USER ADD',n+' ('+r+')')}
+  mChanged();await save();closeM();$('#who').textContent=ME.name+' · '+ME.role;vMasters();sync();
+}
+async function delUser(i){
+  const u=DB.users[i];
+  if(u.name===ME.name)return toast('You cannot remove yourself');
+  if(u.role==='admin'&&DB.users.filter(x=>x.role==='admin').length<2)return toast('At least one admin is needed');
+  if(!confirm('Remove user '+u.name+'?'))return;
+  DB.users.splice(i,1);log('USER REMOVE',u.name);mChanged();await save();closeM();vMasters();sync();
+}
 async function backup(){const ph={};for(const e of DB.entries)for(const k in e.ph||{})ph[e.id+':'+k]=await kvGet('ph',e.id+':'+k);dl('DVG_backup_'+dstr(Date.now())+'.json',JSON.stringify({DB,ph}),'application/json')}
-async function restore(ev){const f=ev.target.files[0];if(!f||!confirm('Replace ALL current data with this backup?'))return;const o=JSON.parse(await f.text());DB=o.DB;for(const k in o.ph)if(o.ph[k])await kvSet('ph',k,o.ph[k]);DB.dirty=DB.dirty||{};markAll();await save();toast('Restored');ME=null;renderLogin();sync()}
+async function restore(ev){const f=ev.target.files[0];if(!f||!confirm('Replace ALL current data with this backup?'))return;const o=JSON.parse(await f.text()),cur=DB;DB=o.DB;if(!DB.users||!DB.users.length)DB.users=cur.users;if(!DB.materials||!DB.materials.length)DB.materials=cur.materials;DB.parties=DB.parties||[];DB.audit=DB.audit||[];DB.entries=DB.entries||[];DB.seq=DB.seq||{};DB.dirty={};DB.lastPull=0;DB.mU=DB.mU||0;for(const k in (o.ph||{}))if(o.ph[k])await kvSet('ph',k,o.ph[k]);markAll();await save();toast('Restored');ME=null;renderLogin();sync()}
 /* ===== export ===== */
 function vExport(){
   const m=dstr(Date.now()).slice(0,8)+'01';
@@ -286,6 +326,39 @@ function vAudit(){$('#app').innerHTML=`<h3>Audit History</h3><div class="card"><
 function modal(h){closeM();const d=document.createElement('div');d.className='modal';d.id='modal';d.innerHTML='<div>'+h+'</div>';document.body.appendChild(d)}
 function closeM(){$('#modal')?.remove()}
 
+
+/* ===== daily report ===== */
+const WA=()=>localStorage.getItem('dvg_wa')||'919735135135';
+function buildReport(d){
+  const day=e=>dstr(e.inTs||e.ts)===d,L=t=>ents().filter(e=>e.type===t&&day(e));
+  const w=e=>+(e.cwt||e.pwt||e.wt)||0,mt3=a=>(a.reduce((s,e)=>s+w(e),0)/1000).toFixed(3);
+  const [y,m,dd]=d.split('-'),T=[];
+  const inw=L('IN'),out=L('OUT'),ac=L('ACID'),vis=L('VIS');
+  const rep=ents().filter(e=>e.type==='REP');
+  const repOut=rep.filter(e=>dstr(e.inTs)===d),repBack=rep.filter(e=>e.retTs&&dstr(e.retTs)===d),repOpen=rep.filter(e=>!e.retTs);
+  const insideV=ents().filter(e=>VEH.includes(e.type)&&!e.outTs),insideP=ents().filter(e=>e.type==='VIS'&&!e.outTs);
+  const pend=ents().filter(isPending),tp=pend.filter(e=>e.type==='TST').length;
+  T.push('*DVG CHEMICALS – Daily Report*','Date: '+dd+'-'+m+'-'+y,'');
+  T.push('⬇️ *Inward:* '+inw.length+' vehicle(s), '+mt3(inw)+' MT');inw.forEach(e=>T.push(' • '+e.veh+' | '+(e.party||'-')+' | '+(e.mat||'-')+' | '+(w(e)/1000).toFixed(3)+' MT'));
+  T.push('','⬆️ *Outward:* '+out.length+' vehicle(s), '+mt3(out)+' MT');out.forEach(e=>T.push(' • '+e.veh+' | '+(e.party||'-')+' | '+(e.mat||'-')+' | '+(w(e)/1000).toFixed(3)+' MT'));
+  T.push('','🧪 *Acid:* '+ac.length+' vehicle(s), '+mt3(ac)+' MT');ac.forEach(e=>T.push(' • '+e.veh+' | '+(e.party||'-')+' | '+(w(e)/1000).toFixed(3)+' MT'+(e.gpcb?'':' (GPCB pending)')));
+  T.push('','🔧 *Repair & Maintenance:* sent out '+repOut.length+', received back '+repBack.length+', still open '+repOpen.length);
+  repOut.forEach(e=>T.push(' • OUT: '+e.item+' ×'+e.qty+' → '+(e.party||'-')+' ('+(e.purpose||'-')+')'));
+  repBack.forEach(e=>T.push(' • BACK: '+e.item+' ×'+e.qty+' ← '+(e.party||'-')));
+  T.push('','👤 *Visitors:* '+vis.length+(vis.length?' ('+vis.map(e=>e.name).join(', ')+')':'')+' | still inside: '+insideP.length);
+  T.push('','🚚 *Vehicles inside factory now:* '+insideV.length);insideV.forEach(e=>T.push(' • '+e.veh+' ('+CFG[e.type].title.replace('Vehicle ','')+', '+(e.party||'-')+') since '+tstr(e.inTs)));
+  T.push('','⚠️ *Pending entries:* '+pend.length+(tp?' (test reports pending: '+tp+')':''));
+  return T.join('\n');
+}
+function vReport(){
+  const d=ARG||dstr(Date.now());
+  $('#app').innerHTML=`<h3>📨 Daily Report</h3><div class="card"><label>Date</label><input type="date" id="rd" value="${d}" onchange="go('report',this.value)">
+  <pre id="rt" style="white-space:pre-wrap;font-family:inherit;font-size:13px;background:var(--gl);border-radius:8px;padding:10px;margin-top:10px">${esc(buildReport(d))}</pre>
+  <button class="btn w" onclick="sendWA()">Send on WhatsApp (${esc(WA())})</button>
+  <button class="btn s w" onclick="navigator.clipboard.writeText($('#rt').textContent).then(()=>toast('Copied'))">Copy text</button>
+  <button class="btn s w" onclick="const n=prompt('WhatsApp number with country code (91...)',WA());if(n){localStorage.setItem('dvg_wa',n.replace(/\\D/g,''));vReport()}">Change WhatsApp number</button></div>`;
+}
+function sendWA(){window.open('https://wa.me/'+WA()+'?text='+encodeURIComponent($('#rt').textContent),'_blank')}
 /* ===== cloud sync (Supabase REST, free tier) ===== */
 const SKEY='dvg_sync';
 const SC=()=>{try{return JSON.parse(localStorage.getItem(SKEY))}catch{return null}};
@@ -322,7 +395,7 @@ async function sync(){
       for(const row of L){const d=row.data;
         if(row.key[0]==='e'){const i=DB.entries.findIndex(x=>x.id===d.id);if(i<0){DB.entries.push(d);changed=true}else if((d.u||0)>(DB.entries[i].u||0)){DB.entries[i]=d;changed=true}}
         else if(row.key[0]==='a'){if(!DB.audit.some(x=>x.id===d.id)){DB.audit.push(d);changed=true}}
-        else if(row.key==='m'&&row.updated_at>(DB.mU||0)){DB.materials=d.materials;DB.users=d.users;const u=[...new Set([...d.parties,...DB.parties])].sort((a,b)=>a.localeCompare(b));if(u.length>d.parties.length)mark('m');DB.parties=u;DB.mU=row.updated_at;changed=true}
+        else if(row.key==='m'&&row.updated_at>(DB.mU||0)){DB.materials=d.materials;DB.users=d.users;const u=[...new Set([...d.parties,...DB.parties])].sort((a,b)=>a.localeCompare(b));if(u.length>d.parties.length)mark('m');DB.parties=u;DB.mU=row.updated_at;if(ensureMats())mChanged();changed=true}
       }
       if(L.length<500)break;since=L[L.length-1].updated_at;
     }
