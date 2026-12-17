@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#1b7a3d">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>DVG Chemicals</title>
 <style>
@@ -41,7 +42,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;borde
 .toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:30}
 .miss{color:var(--r);font-size:12px}
 </style></head><body>
-<header><div><b>DVG CHEMICALS</b><small id="who"></small></div><div><span id="sy" onclick="if(LASTERR)alert(LASTERR);else sync()" style="font-size:11px;opacity:.9;cursor:pointer"></span><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
+<header><div style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="DVG" style="height:38px;width:auto;background:#fff;border-radius:8px;padding:3px 6px"><div><b>DVG CHEMICALS</b><small id="who"></small></div></div><div><span id="sy" onclick="if(LASTERR)alert(LASTERR);else sync()" style="font-size:11px;opacity:.9;cursor:pointer"></span><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
 <main id="app"></main>
 <datalist id="dl_party"></datalist>
 <script>
@@ -126,7 +127,7 @@ async function init(){
 const can=a=>ME.role==='admin'||(ME.role==='office'&&a!=='admin');
 function renderLogin(){
   $('#lo').style.display=$('#hm').style.display='none';$('#who').textContent='Gate Register';
-  $('#app').innerHTML=`<div class="card"><h3>Login</h3><label>User</label><select id="lu">${DB.users.map((u,i)=>`<option value="${i}">${esc(u.name)} (${u.role})</option>`).join('')}</select>
+  $('#app').innerHTML=`<div style="text-align:center;margin:6px 0 14px"><img src="logo.png" alt="DVG Chemicals" style="max-width:240px;width:70%;mix-blend-mode:multiply"></div><div class="card"><h3>Login</h3><label>User</label><select id="lu">${DB.users.map((u,i)=>`<option value="${i}">${esc(u.name)} (${u.role})</option>`).join('')}</select>
   <div id="pinw"><label>PIN</label><input id="lp" type="password" inputmode="numeric"></div><button class="btn w" onclick="doLogin()">Login</button>
   <p style="color:var(--m);font-size:12px">Guard: PIN not needed – select your name.</p><button class="btn s w" onclick="syncSetup()">☁ Sync setup (share data between phones)</button></div>`;
   const f=()=>{$('#pinw').style.display=DB.users[$('#lu').value].pin?'':'none'};$('#lu').onchange=f;f();
