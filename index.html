@@ -37,6 +37,7 @@ h3{margin:4px 0 8px;color:var(--gd)}
 .th{height:70px;border-radius:8px;margin-top:6px}
 .modal{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .modal>div{background:#fff;width:100%;max-width:700px;max-height:94vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px}
+input,textarea,.item,td,pre{text-transform:uppercase}[data-raw]{text-transform:none!important}.sg span{display:inline-block;background:var(--gl);border:1px solid #b7dcc3;border-radius:20px;padding:6px 12px;margin:6px 6px 0 0;font-size:13px;font-weight:700;color:var(--gd);cursor:pointer}
 .auto{background:var(--gl);border-radius:8px;padding:8px 10px;font-weight:600;color:var(--gd)}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #eef3ef;text-align:left;vertical-align:top}
 .toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:30}
@@ -68,23 +69,24 @@ const log=(a,r,d='')=>{const x={id:uid(),ts:Date.now(),user:ME?.name||'-',action
 const ents=()=>DB.entries.filter(e=>!e.del);
 const mChanged=()=>{DB.mU=Date.now();mark('m')};
 /* ===== config: forms per module ===== */
-const ACID_MAT='Spent Sulphuric Acid';
+const ACID_MAT='SPENT SULPHURIC ACID';
+const U=s=>String(s??'').toUpperCase();
 const CFG={
  IN:{p:'IN',title:'Vehicle Inward',ic:'⬇️',f:[
   {k:'veh',l:'Vehicle No.',t:'veh',req:1},{k:'party',l:'Supplier Name',t:'party',req:1},{k:'bill',l:'Bill No.',t:'text',req:1},
-  {k:'mat',l:'Raw Material',t:'mat',dir:'IN',req:1},{k:'pwt',l:'Party Weight (kg)',t:'num',req:1},{k:'cwt',l:'Company Weight (kg) – can be filled later',t:'num',req:1},
+  {k:'mat',l:'Raw Material',t:'mat',dir:'IN',req:1},{k:'pwt',l:'Party Weight (MT)',t:'num',req:1},{k:'cwt',l:'Company Weight (MT) – can be filled later',t:'num',req:1},
   {k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},{k:'ph_bill',l:'Bill Photo',t:'photo',req:1}]},
  OUT:{p:'OUT',title:'Vehicle Outward',ic:'⬆️',f:[
   {k:'veh',l:'Vehicle No.',t:'veh',req:1},{k:'party',l:'Party Name',t:'party',req:1},{k:'mat',l:'Dispatch Material',t:'mat',dir:'OUT',req:1},
-  {k:'wt',l:'Dispatch Weight (kg)',t:'num',req:1},{k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},
+  {k:'wt',l:'Dispatch Weight (MT)',t:'num',req:1},{k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},
   {k:'ph_drv',l:'Driver Photo',t:'photo',req:1,user:1},{k:'bill',l:'Bill / Invoice No. – later',t:'text',req:1},{k:'ph_inv',l:'Invoice Photo – later',t:'photo',req:1}]},
  ACID:{p:'AC',title:'Acid Entry',ic:'🧪',f:[
   {k:'veh',l:'Vehicle No.',t:'veh',req:1},{k:'party',l:'Party Name',t:'party',req:1},{k:'mat',l:'Material',t:'fixed',v:ACID_MAT},
-  {k:'wt',l:'Weight (kg)',t:'num',req:1},{k:'manifest',l:'Manifest No.',t:'text',req:1},{k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},
+  {k:'wt',l:'Weight (MT)',t:'num',req:1},{k:'manifest',l:'Manifest No.',t:'text',req:1},{k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},
   {k:'ph_bill',l:'Bill / Manifest Photo',t:'photo',req:1},{k:'gpcb',l:'Material received – entry done on GPCB site (compulsory)',t:'chk',req:1}]},
  REP:{p:'RM',title:'Repair & Maintenance',ic:'🔧',f:[
   {k:'item',l:'Item Name',t:'text',req:1},{k:'qty',l:'Quantity',t:'text',req:1},{k:'purpose',l:'Repair purpose / problem',t:'text',req:1},
-  {k:'party',l:'Sent to (Party)',t:'party',req:1},{k:'ph_item',l:'Item Photo (optional)',t:'photo'}]},
+  {k:'party',l:'Sent to (Party)',t:'party',req:1},{k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},{k:'ph_drv',l:'Driver Photo',t:'photo',req:1,user:1},{k:'ph_item',l:'Item Photo (optional)',t:'photo'}]},
  VIS:{p:'VS',title:'Visitor',ic:'👤',f:[
   {k:'name',l:'Visitor Name',t:'text',req:1},{k:'mob',l:'Mobile',t:'tel',req:1},{k:'meet',l:'Whom to meet',t:'text',req:1},
   {k:'purpose',l:'Purpose of visit',t:'text',req:1},{k:'ph_vis',l:'Visitor Photo',t:'photo',req:1,user:1}]},
@@ -92,11 +94,14 @@ const CFG={
   {k:'mat',l:'Material',t:'mat',dir:'TEST',req:1},{k:'party',l:'Party',t:'party'},{k:'veh',l:'Vehicle No.',t:'veh'},{k:'zinc',l:'Zinc %',t:'num',req:1},{k:'copper',l:'Copper %',t:'num',req:1},{k:'moist',l:'Moisture %',t:'num',req:1}]}
 };
 const VEH=['IN','OUT','ACID'];
-const DEF_TESTS={'Brass Ash':['zinc','copper','moist'],'Zinc Sulphate':['zinc'],'Copper':['copper'],'Sludge':['copper'],'Low Copper':['copper']};
+const DEF_TESTS={'BRASS ASH':['zinc','copper','moist'],'ZINC SULPHATE':['zinc'],'COPPER':['copper'],'SLUDGE':['copper'],'LOW COPPER':['copper']};
 const TLBL={zinc:'Zinc %',copper:'Copper %',moist:'Moisture %'};
-const testsOf=name=>{const m=DB.materials.find(x=>x.name===name);if(m&&m.tests)return m.tests;if(DEF_TESTS[name])return DEF_TESTS[name];return m&&m.test?['zinc','copper','moist']:[]};
+const testsOf=name=>{const n=U(name).trim(),m=DB.materials.find(x=>U(x.name)===n);if(m&&m.tests)return m.tests;if(DEF_TESTS[n])return DEF_TESTS[n];return m&&m.test?['zinc','copper','moist']:[]};
 const FL=e=>{const c=CFG[e.type].f;if(e.type!=='TST')return c;const t=testsOf(e.mat);return c.filter(f=>!TLBL[f.k]||t.includes(f.k))};
-function ensureMats(){if(DB.materials.some(m=>m.name==='Low Copper'))return false;DB.materials.push({id:uid(),name:'Low Copper',dir:'OUT',test:true,tests:['copper']});return true}
+function ensureMats(){let ch=false;DB.materials.forEach(m=>{const n=U(m.name);if(n!==m.name){m.name=n;ch=true}});
+  const np=[...new Set(DB.parties.map(U))].sort((a,b)=>a.localeCompare(b));if(JSON.stringify(np)!==JSON.stringify(DB.parties)){DB.parties=np;ch=true}return ch}
+const CAPF=['veh','party','mat','bill','drv','name','meet','purpose','item','qty','manifest'];
+function capAll(){let n=0;DB.entries.forEach(e=>{let c=0;CAPF.forEach(k=>{if(typeof e[k]==='string'&&e[k]!==U(e[k])){e[k]=U(e[k]);c=1}});if(c){e.u=Date.now();mark('e:'+e.id);n++}});return n}
 const noOf=e=>CFG[e.type].p+'-'+(typeof e.no==='number'?String(e.no).padStart(4,'0'):e.no);
 const filled=(e,f)=>f.t==='photo'?!!(e.ph&&e.ph[f.k]):f.t==='chk'?!!e[f.k]:f.t==='fixed'?true:String(e[f.k]??'').trim()!=='';
 const missing=e=>FL(e).filter(f=>f.req&&!filled(e,f)).map(f=>f.l.split(' – ')[0].replace(/ \(.*\)/,''));
@@ -105,22 +110,22 @@ const inside=e=>(VEH.includes(e.type)||e.type==='VIS')&&!e.outTs;
 const title=e=>{switch(e.type){case'VIS':return e.name||'(no name)';case'REP':return e.item||'(no item)';case'TST':return (e.party?e.party+' – ':'')+(e.mat||'(no material)');default:return e.veh||'(no vehicle)'}};
 const sub=e=>{switch(e.type){case'VIS':return[e.meet&&'→ '+e.meet,e.purpose].filter(Boolean).join(' · ');case'REP':return[e.qty&&'Qty '+e.qty,e.party,e.purpose].filter(Boolean).join(' · ');
  case'TST':return[e.veh&&'Veh '+e.veh,...testsOf(e.mat).map(k=>({zinc:'Zn',copper:'Cu',moist:'Moist'}[k])+' '+((e[k]===''||e[k]==null)?'-':e[k])+'%')].filter(Boolean).join(' · ');
- default:return[e.party,e.mat,(e.pwt||e.wt)&&((e.wt||e.pwt)+' kg')].filter(Boolean).join(' · ')}};
+ default:return[e.party,e.mat,(e.pwt||e.wt)&&((e.wt||e.pwt)+' MT')].filter(Boolean).join(' · ')}};
 function rowHtml(e){
   const m=missing(e);
   return `<div class="item" onclick="detail('${e.id}')"><div><b>${esc(title(e))}</b> <span class="tag">${esc(CFG[e.type].title)}</span>${inside(e)?'<span class="tag i">Inside</span>':''}${isPending(e)?'<span class="tag p">Pending</span>':''}
-  <small>${esc(sub(e))}</small><small>${noOf(e)} · ${tstr(e.inTs||e.ts)}</small>${m.length&&e.type!=='TST'?`<small class="miss">Missing: ${esc(m.join(', '))}</small>`:''}</div></div>`;
+  <small>${esc(sub(e))}</small><small>${noOf(e)} · ${tstr(e.inTs||e.ts)}${VEH.includes(e.type)&&e.outTs?' → OUT '+tstr(e.outTs):''}</small>${m.length&&e.type!=='TST'?`<small class="miss">Missing: ${esc(m.join(', '))}</small>`:''}</div></div>`;
 }
 /* ===== init / seed ===== */
 function seed(){
-  const m=(name,dir,test)=>({id:uid(),name,dir,test:!!test});
+  const m=(name,dir,test)=>({id:uid(),name:name.toUpperCase(),dir,test:!!test});
   return{seq:{},parties:[],entries:[],audit:[],
    materials:[m('Brass Ash','IN',1),m('Iron Powder','IN'),m('98% Acid','IN'),m('Firewood','IN'),m('Packaging Bag','IN'),m('Rock Phosphate','IN'),m('Calcite Limestone Powder','IN'),m('Hydrated Lime','IN'),m('SS 100','IN'),m('Repair & Maintenance Material','IN'),
     m('Zinc Sulphate','OUT',1),m('DCP','OUT'),m('Sludge','OUT',1),m('Gypsum','OUT'),m('Copper','OUT',1),m('Low Copper','OUT',1)],
    users:[{name:'Admin',role:'admin',pin:'1234'},{name:'Guard 1',role:'guard'},{name:'Guard 2',role:'guard'},{name:'Office 1',role:'office',pin:'1111'},{name:'Office 2',role:'office',pin:'2222'}]};
 }
 async function init(){
-  DB=(await kvGet('kv','db'))||seed();DB.dirty=DB.dirty||{};DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});if(ensureMats())mChanged();await save();
+  DB=(await kvGet('kv','db'))||seed();DB.dirty=DB.dirty||{};DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});if(ensureMats())mChanged();capAll();await save();
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   renderLogin();
 }
@@ -137,8 +142,7 @@ function doLogin(){const u=DB.users[$('#lu').value];if(u.pin&&$('#lp').value!==u
 const logout=()=>{ME=null;renderLogin()};
 const go=(s,a)=>{if(s!==SCR||s!=='list')window.TQ='';SCR=s;ARG=a||null;render();scrollTo(0,0)};
 function render(){
-  $('#dl_party').innerHTML=DB.parties.map(p=>`<option value="${esc(p)}">`).join('');
-  ({home:vHome,report:vReport,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
+  ({home:vHome,today:vToday,report:vReport,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
 }
 /* ===== home ===== */
 function vHome(){
@@ -151,6 +155,7 @@ function vHome(){
   <div class="grid">
    <div class="hb in" onclick="openForm('IN')"><span>⬇️</span>Vehicle IN<br>(Inward)</div>
    <div class="hb out" onclick="openForm('OUT')"><span>⬆️</span>Vehicle IN<br>(Outward)</div>
+   <div class="hb" onclick="go('today')"><span>📅</span>Day-wise Vehicles</div>
    <div class="hb" onclick="go('update')"><span>✏️</span>Update Vehicle Entry</div>
    <div class="hb" onclick="openForm('ACID')"><span>🧪</span>Acid Entry</div>
    <div class="hb" onclick="go('list','REP')"><span>🔧</span>Repair & Maintenance${ents().filter(e=>e.type==='REP'&&!e.retTs).length?`<i>${ents().filter(e=>e.type==='REP'&&!e.retTs).length}</i>`:''}</div>
@@ -161,6 +166,14 @@ function vHome(){
   </div>
   <div class="card" style="margin-top:12px"><h3>Today: Inward ${cnt('IN')} · Outward ${cnt('OUT')} · Acid ${cnt('ACID')} · Visitors ${cnt('VIS')}</h3></div>
   <div class="card"><h3>Inside factory now (${ins.length})</h3>${ins.map(rowHtml).join('')||'<small>None</small>'}</div>`;
+}
+/* ===== day-wise vehicles ===== */
+const dshift=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return dstr(x)};
+function vToday(){
+  const d=ARG||dstr(Date.now());
+  const sec=(t,ttl)=>{const L=ents().filter(e=>e.type===t&&dstr(e.inTs)===d).sort((a,b)=>a.inTs-b.inTs);const w=L.reduce((a,e)=>a+(+(e.cwt||e.pwt||e.wt)||0),0);
+   return `<div class="card"><h3>${CFG[t].ic} ${ttl}: ${L.length} vehicle(s) · ${w.toFixed(3)} MT</h3>${L.map(rowHtml).join('')||'<small>None</small>'}</div>`};
+  $('#app').innerHTML=`<h3>📅 Day-wise Vehicles</h3><div class="card"><label>Date</label><div class="row"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,-1)}')">◀</button><input type="date" value="${d}" onchange="go('today',this.value)"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,1)}')">▶</button></div><button class="btn s w" onclick="go('today')">Today</button></div>`+sec('IN','Inward')+sec('OUT','Outward')+sec('ACID','Acid');
 }
 /* ===== pending ===== */
 function vPending(){
@@ -197,11 +210,11 @@ function openForm(type,id){
   const h=c.f.map(f=>{const v=e[f.k]??'';const L=`<label>${esc(f.l)}${f.req?' *':''}</label>`;
    const W=x=>`<div id="w_${f.k}" ${e.type==='TST'&&TLBL[f.k]&&!testsOf(e.mat).includes(f.k)?'style="display:none"':''}>${x}</div>`;
    if(f.t==='fixed')return L+`<div class="auto">${esc(f.v)}</div>`;
-   if(f.t==='mat')return L+`<select id="f_${f.k}" ${lk}><option value="">-- select --</option>${mats(f.dir).map(n=>`<option ${n===v?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
+   if(f.t==='mat')return L+`<select id="f_${f.k}" ${lk}><option value="">-- select --</option>${mats(f.dir).map(n=>`<option ${n===U(v)?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
    if(f.t==='photo')return L+`<input type="file" id="f_${f.k}" accept="image/*" capture="${f.user?'user':'environment'}"><img id="pv_${f.k}" class="ph" style="display:none">`;
    if(f.t==='chk')return `<label style="color:var(--t);font-size:14px;margin-top:14px"><input type="checkbox" id="f_${f.k}" ${v?'checked':''}> ${esc(f.l)} *</label>`;
-   const attr=f.t==='num'?'type="number" inputmode="decimal"':f.t==='tel'?'type="tel" inputmode="tel"':f.t==='party'?'list="dl_party"':f.t==='veh'?'style="text-transform:uppercase" placeholder="GJ05XX1234"':'';
-   return W(L+`<input id="f_${f.k}" ${attr} ${e.type==='TST'&&(f.k==='party'||f.k==='veh')?lk:''} value="${esc(v)}">`)}).join('');
+   const attr=f.t==='num'?'type="number" inputmode="decimal" step="any"':f.t==='tel'?'type="tel" inputmode="numeric" maxlength="10" data-mob placeholder="10 DIGIT MOBILE"':f.t==='party'?'data-party autocomplete="off" autocapitalize="characters"':f.t==='veh'?'data-veh autocomplete="off" autocapitalize="characters" maxlength="11" inputmode="'+vehMode(U(v))+'" placeholder="GJ05AB1234"':'autocomplete="off" autocapitalize="characters"';
+   return W(L+`<input id="f_${f.k}" ${attr} ${e.type==='TST'&&(f.k==='party'||f.k==='veh')?lk:''} value="${esc(U(v))}">`+(f.t==='party'?`<div class="sg" id="sg_${f.k}"></div>`:''))}).join('');
   const when=type==='TST'?'':`<div class="auto">${type==='REP'?'OUT':'IN'} time (auto): ${tstr(e.inTs)}</div>`;
   modal(`<h3>${c.ic} ${e.isNew?'New':'Update'} ${c.title}</h3>${when}${e.type==='TST'&&e.ref?`<div class="auto" style="margin-top:6px">${esc(e.party||'')} · ${esc(e.veh||'')} · ${tstr(e.ts)}</div>`:''}${h}
   <p style="color:var(--m);font-size:12px">You can save with blank fields; the entry will stay in <b>Pending</b> until all * fields and photos are filled.</p>
@@ -215,7 +228,7 @@ function openForm(type,id){
 function shrink(file){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.65))};im.src=URL.createObjectURL(file)})}
 async function saveForm(){
   const e=TMP,c=CFG[e.type],before=JSON.stringify(e);
-  for(const f of c.f){if(f.t==='photo'||f.t==='fixed')continue;const el=$('#f_'+f.k);e[f.k]=f.t==='chk'?el.checked:f.t==='veh'?el.value.toUpperCase().replace(/\s+/g,''):el.value.trim()}
+  for(const f of c.f){if(f.t==='photo'||f.t==='fixed')continue;const el=$('#f_'+f.k);e[f.k]=f.t==='chk'?el.checked:f.t==='veh'?U(el.value).replace(/\s+/g,''):f.t==='tel'?el.value.replace(/\D/g,''):f.t==='num'?el.value.trim():U(el.value.trim())}
   if(e.type==='TST'){const t=testsOf(e.mat);['zinc','copper','moist'].forEach(k=>{if(!t.includes(k))e[k]=''})}
   const key=e.type==='VIS'?'name':e.type==='REP'?'item':e.type==='TST'?'mat':'veh';
   if(!e[key])return toast('Please fill '+c.f.find(f=>f.k===key).l.split(' – ')[0]);
@@ -230,6 +243,26 @@ async function saveForm(){
   e.u=Date.now();mark('e:'+e.id);
   await save();closeM();toast(isPending(e)?'Saved – pending':'Saved ✔');render();sync();
 }
+/* ===== input helpers: capital letters, vehicle no. format, numeric mobile, party suggestions ===== */
+function fmtVeh(s){s=U(s).replace(/[^A-Z0-9]/g,'');let o='',st=0,c=0;
+  for(const ch of s){const L=/[A-Z]/.test(ch);
+    if(st===0){if(L){o+=ch;if(++c===2){st=1;c=0}}}
+    else if(st===1){if(!L){o+=ch;if(++c===2){st=2;c=0}}}
+    else if(st===2){if(L){if(c<3){o+=ch;c++}}else{st=3;c=1;o+=ch}}
+    else{if(!L&&c<4){o+=ch;c++}}}
+  return o}
+function vehMode(o){if(o.length<2)return'text';if(o.length<4)return'numeric';const m=o.match(/^[A-Z]{2}\d{2}([A-Z]*)(\d*)$/)||[];return((m[2]||'').length||(m[1]||'').length>=2)?'numeric':'text'}
+function partyList(){const a=[...DB.parties,...ents().map(e=>e.party).filter(Boolean)].map(x=>U(x).trim()).filter(Boolean);return [...new Set(a)].sort((x,y)=>x.localeCompare(y))}
+function showSg(el){const box=$('#sg_'+el.id.slice(2));if(!box)return;const q=U(el.value).trim();
+  const L=partyList().filter(p=>p!==q&&(!q||p.includes(q))).slice(0,8);
+  box.innerHTML=L.map(p=>`<span data-v="${esc(p)}">${esc(p)}</span>`).join('')}
+document.addEventListener('input',ev=>{const el=ev.target;if(!el||!el.tagName||el.dataset.raw!==undefined)return;
+  if(el.dataset.veh!==undefined){const o=fmtVeh(el.value);if(o!==el.value)el.value=o;const m=vehMode(o);if(el.inputMode!==m){el.inputMode=m;if(document.activeElement===el){el.blur();el.focus();try{el.setSelectionRange(o.length,o.length)}catch{}}}return}
+  if(el.dataset.mob!==undefined){const v=el.value.replace(/\D/g,'').slice(0,10);if(v!==el.value)el.value=v;return}
+  if((el.tagName==='INPUT'&&(el.type==='text'||el.type==='search'))||el.tagName==='TEXTAREA'){const u=el.value.toUpperCase();if(u!==el.value){const a=el.selectionStart,b=el.selectionEnd;el.value=u;try{el.setSelectionRange(a,b)}catch{}}}
+  if(el.dataset.party!==undefined)showSg(el)});
+document.addEventListener('focusin',ev=>{const el=ev.target;if(el&&el.tagName==='INPUT'&&el.type==='text'&&el.dataset.raw===undefined&&!el.hasAttribute('autocapitalize'))el.setAttribute('autocapitalize','characters');if(el&&el.dataset&&el.dataset.party!==undefined)showSg(el)});
+document.addEventListener('click',ev=>{const sp=ev.target.closest&&ev.target.closest('.sg span');if(!sp)return;const box=sp.parentNode,inp=$('#f_'+box.id.slice(3));inp.value=sp.dataset.v;box.innerHTML=''});
 function newNo(e){const d=dstr(e.inTs||e.ts),n=DB.entries.filter(x=>x.type===e.type&&dstr(x.inTs||x.ts)===d).length+1;return d.slice(2).replace(/-/g,'')+'-'+String(n).padStart(2,'0')}
 /* ===== detail ===== */
 async function detail(id){
@@ -272,12 +305,13 @@ function vMasters(){
 function matForm(id,dir){const m=DB.materials.find(x=>x.id===id)||{name:'',dir,test:false};const t=id?testsOf(m.name):[];
   modal(`<h3>${id?'Edit':'Add'} Material (${m.dir})</h3><label>Name</label><input id="m_n" value="${esc(m.name)}">
   <label>Tests required in Testing Report</label>${['zinc','copper','moist'].map(k=>`<label style="color:var(--t);font-size:14px;margin:6px 0"><input type="checkbox" id="m_t_${k}" ${t.includes(k)?'checked':''}> ${TLBL[k]}</label>`).join('')}
-  <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveMat('${id}','${m.dir}')">Save</button></div>`)}
-async function saveMat(id,dir){const n=$('#m_n').value.trim();if(!n)return toast('Name required');
+  <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveMat('${id}','${m.dir}')">Save</button></div>${id&&ME.role==='admin'?`<button class="btn d w" onclick="delMat('${id}')">Delete this product</button>`:''}`)}
+async function delMat(id){if(ME.role!=='admin')return toast('Only Admin can delete');const m=DB.materials.find(x=>x.id===id);if(!m||!confirm('Delete product '+m.name+'? Old entries keep their name.'))return;DB.materials=DB.materials.filter(x=>x.id!==id);log('MATERIAL DELETE',m.name);mChanged();await save();closeM();vMasters();sync()}
+async function saveMat(id,dir){const n=U($('#m_n').value.trim());if(!n)return toast('Name required');if(DB.materials.some(x=>x.id!==id&&x.dir===dir&&U(x.name)===n))return toast('Already exists');
   const tests=['zinc','copper','moist'].filter(k=>$('#m_t_'+k).checked);
   if(id){const m=DB.materials.find(x=>x.id===id);m.name=n;m.tests=tests;m.test=tests.length>0}else DB.materials.push({id:uid(),name:n,dir,test:tests.length>0,tests});
   log('MATERIAL',n);mChanged();await save();closeM();vMasters();sync()}
-function partyEdit(i){const n=prompt(ME.role==='admin'?'Edit party name (empty = remove from list):':'Edit party name:',DB.parties[i]);if(n===null)return;if(!n.trim()&&ME.role!=='admin')return toast('Only Admin can remove');if(0)prompt('Edit party name (empty = remove from list):',DB.parties[i]);if(n===null)return;if(n.trim())DB.parties[i]=n.trim();else DB.parties.splice(i,1);DB.parties.sort((a,b)=>a.localeCompare(b));mChanged();save();sync();vMasters()}
+function partyEdit(i){const n=prompt(ME.role==='admin'?'Edit party name (empty = remove from list):':'Edit party name:',DB.parties[i]);if(n===null)return;if(!n.trim()&&ME.role!=='admin')return toast('Only Admin can remove');if(0)prompt('Edit party name (empty = remove from list):',DB.parties[i]);if(n===null)return;if(n.trim())DB.parties[i]=U(n.trim());else DB.parties.splice(i,1);DB.parties.sort((a,b)=>a.localeCompare(b));mChanged();save();sync();vMasters()}
 function userForm(i){
   const u=i>=0?DB.users[i]:{name:'',role:'guard'};
   modal(`<h3>${i>=0?'Edit user':'Add user'}</h3><label>User name (shown on login)</label><input id="u_n" value="${esc(u.name)}">
@@ -287,7 +321,7 @@ function userForm(i){
   ${i>=0?`<button class="btn d w" onclick="delUser(${i})">Remove this user</button>`:''}`);
 }
 async function saveUser(i){
-  const n=$('#u_n').value.trim(),p=$('#u_p').value.trim(),r=$('#u_r').value;
+  const n=U($('#u_n').value.trim()),p=$('#u_p').value.trim(),r=$('#u_r').value;
   if(!n)return toast('Name required');
   if(DB.users.some((x,k)=>k!==i&&x.name.toLowerCase()===n.toLowerCase()))return toast('This name already exists');
   if(r!=='guard'&&!p)return toast('PIN required for '+r);
@@ -332,7 +366,7 @@ function closeM(){$('#modal')?.remove()}
 const WA=()=>localStorage.getItem('dvg_wa')||'919735135135';
 function buildReport(d){
   const day=e=>dstr(e.inTs||e.ts)===d,L=t=>ents().filter(e=>e.type===t&&day(e));
-  const w=e=>+(e.cwt||e.pwt||e.wt)||0,mt3=a=>(a.reduce((s,e)=>s+w(e),0)/1000).toFixed(3);
+  const w=e=>+(e.cwt||e.pwt||e.wt)||0,mt3=a=>a.reduce((s,e)=>s+w(e),0).toFixed(3);
   const [y,m,dd]=d.split('-'),T=[];
   const inw=L('IN'),out=L('OUT'),ac=L('ACID'),vis=L('VIS');
   const rep=ents().filter(e=>e.type==='REP');
@@ -340,9 +374,9 @@ function buildReport(d){
   const insideV=ents().filter(e=>VEH.includes(e.type)&&!e.outTs),insideP=ents().filter(e=>e.type==='VIS'&&!e.outTs);
   const pend=ents().filter(isPending),tp=pend.filter(e=>e.type==='TST').length;
   T.push('*DVG CHEMICALS – Daily Report*','Date: '+dd+'-'+m+'-'+y,'');
-  T.push('⬇️ *Inward:* '+inw.length+' vehicle(s), '+mt3(inw)+' MT');inw.forEach(e=>T.push(' • '+e.veh+' | '+(e.party||'-')+' | '+(e.mat||'-')+' | '+(w(e)/1000).toFixed(3)+' MT'));
-  T.push('','⬆️ *Outward:* '+out.length+' vehicle(s), '+mt3(out)+' MT');out.forEach(e=>T.push(' • '+e.veh+' | '+(e.party||'-')+' | '+(e.mat||'-')+' | '+(w(e)/1000).toFixed(3)+' MT'));
-  T.push('','🧪 *Acid:* '+ac.length+' vehicle(s), '+mt3(ac)+' MT');ac.forEach(e=>T.push(' • '+e.veh+' | '+(e.party||'-')+' | '+(w(e)/1000).toFixed(3)+' MT'+(e.gpcb?'':' (GPCB pending)')));
+  T.push('⬇️ *Inward:* '+inw.length+' vehicle(s), '+mt3(inw)+' MT');inw.forEach(e=>T.push(' • '+e.veh+' | '+(e.party||'-')+' | '+(e.mat||'-')+' | '+w(e).toFixed(3)+' MT'));
+  T.push('','⬆️ *Outward:* '+out.length+' vehicle(s), '+mt3(out)+' MT');out.forEach(e=>T.push(' • '+e.veh+' | '+(e.party||'-')+' | '+(e.mat||'-')+' | '+w(e).toFixed(3)+' MT'));
+  T.push('','🧪 *Acid:* '+ac.length+' vehicle(s), '+mt3(ac)+' MT');ac.forEach(e=>T.push(' • '+e.veh+' | '+(e.party||'-')+' | '+w(e).toFixed(3)+' MT'+(e.gpcb?'':' (GPCB pending)')));
   T.push('','🔧 *Repair & Maintenance:* sent out '+repOut.length+', received back '+repBack.length+', still open '+repOpen.length);
   repOut.forEach(e=>T.push(' • OUT: '+e.item+' ×'+e.qty+' → '+(e.party||'-')+' ('+(e.purpose||'-')+')'));
   repBack.forEach(e=>T.push(' • BACK: '+e.item+' ×'+e.qty+' ← '+(e.party||'-')));
@@ -401,7 +435,7 @@ async function sync(){
       if(L.length<500)break;since=L[L.length-1].updated_at;
     }
     DB.lastPull=startedAt;
-    if(changed){DB.entries.sort((a,b)=>(b.inTs||b.ts||0)-(a.inTs||a.ts||0));DB.audit.sort((a,b)=>b.ts-a.ts);DB.audit=DB.audit.slice(0,3000)}
+    if(changed){if(ensureMats())mChanged();capAll();DB.entries.sort((a,b)=>(b.inTs||b.ts||0)-(a.inTs||a.ts||0));DB.audit.sort((a,b)=>b.ts-a.ts);DB.audit=DB.audit.slice(0,3000)}
     await save();LASTERR='';setSy('☁ '+pad(new Date().getHours())+':'+pad(new Date().getMinutes()));
     if(changed&&!$('#modal'))render();
   }catch(err){console.error(err);LASTERR=String(err.message||err).slice(0,400);setSy('☁ offline ⚠')}
@@ -411,10 +445,10 @@ function syncSetup(){
   const c=SC()||{url:'',key:''};
   const code=c.url?btoa(JSON.stringify(c)):'';
   modal(`<h3>☁ Sync setup</h3><p style="font-size:13px;color:var(--m)">Paste the Supabase Project URL and anon key – or paste the setup code made on the admin phone.</p>
-  <label>Setup code (from admin phone)</label><input id="sc_code" placeholder="paste code here">
-  <label>Project URL</label><input id="sc_url" value="${esc(c.url)}" placeholder="https://xxxx.supabase.co">
-  <label>Anon public key</label><input id="sc_key" value="${esc(c.key)}">
-  ${code?`<label>Setup code to share with other phones</label><textarea rows="3" readonly onclick="this.select()">${code}</textarea>`:''}
+  <label>Setup code (from admin phone)</label><input data-raw id="sc_code" placeholder="paste code here">
+  <label>Project URL</label><input data-raw id="sc_url" value="${esc(c.url)}" placeholder="https://xxxx.supabase.co">
+  <label>Anon public key</label><input data-raw id="sc_key" value="${esc(c.key)}">
+  ${code?`<label>Setup code to share with other phones</label><textarea data-raw rows="3" readonly onclick="this.select()">${code}</textarea>`:''}
   <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveSync()">Test & Save</button></div>
   ${c.url?'<button class="btn d w" onclick="localStorage.removeItem(SKEY);closeM();toast(\'Sync off\');setSy(\'\')">Disconnect</button>':''}`);
 }
