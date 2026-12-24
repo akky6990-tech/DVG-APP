@@ -43,21 +43,22 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;borde
 .toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:30}
 .miss{color:var(--r);font-size:12px}
 #hm{display:none!important}main{padding-bottom:84px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
-.st{border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:1px solid}
-.st small{font-weight:700;font-size:13px;color:inherit;display:block}.st b{font-size:38px;line-height:1.1;display:block}.st svg{opacity:.55}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.st{border-radius:12px;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:1px solid}
+.st small{font-weight:700;font-size:12px;color:inherit;display:block}.st b{font-size:28px;line-height:1.05;display:block}.st svg{opacity:.55}
 .st.g{background:#e8f5ec;border-color:#b7dcc3;color:#14592c}.st.o{background:#fff1da;border-color:#f0cf93;color:#8a5600}.st.b{background:#e6f0fb;border-color:#b3cdea;color:#18467a}.st.r{background:#fde4e1;border-color:#f3b6af;color:#c0392b}
 .panel{background:#fff;border:1px solid var(--b);border-radius:14px;margin-bottom:12px;overflow:hidden}
 .panel>.ph2{background:linear-gradient(90deg,#14592c,#1b7a3d);color:#fff;padding:10px 14px;font-weight:800;letter-spacing:.5px;display:flex;gap:8px;align-items:center}
-.eb{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
-.ebtn{border-radius:14px;padding:16px 6px;text-align:center;font-weight:800;font-size:16px;cursor:pointer;border:2px solid var(--g);color:var(--gd);background:#fff;display:flex;flex-direction:column;align-items:center;gap:6px}
+.eb{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}
+.ebtn{border-radius:14px;padding:12px 6px;text-align:center;font-weight:800;font-size:16px;cursor:pointer;border:2px solid var(--g);color:var(--gd);background:#fff;display:flex;flex-direction:column;align-items:center;gap:6px}
 .ebtn i{font-style:normal;font-size:12px;font-weight:700;opacity:.9;background:#fff3;border-radius:20px;padding:1px 10px}
-.ebtn.d{background:var(--gd);color:#fff}.ebtn.o{background:var(--o);color:#fff;border-color:var(--o)}.ebtn.l i{background:var(--gl)}
+.ebtn.a{background:#c0392b;color:#fff;border-color:#c0392b}.ebtn.v{background:#2c6fbb;color:#fff;border-color:#2c6fbb}.ebtn.d{background:var(--gd);color:#fff}.ebtn.o{background:var(--o);color:#fff;border-color:var(--o)}.ebtn.l i{background:var(--gl)}
 .act{width:100%;border-collapse:collapse;font-size:12px}.act th{background:var(--gl);color:var(--gd);text-align:left;padding:6px}.act td{padding:6px;border-bottom:1px solid var(--b);vertical-align:middle}
 .dir{font-weight:800;border-radius:20px;padding:2px 9px;font-size:11px;white-space:nowrap}.dir.in{background:#e1f3e7;color:#14592c}.dir.out{background:#fff1da;color:#8a5600}
 #nv{position:fixed;bottom:0;left:0;right:0;background:var(--gd);display:flex;z-index:6;padding:6px 4px;gap:4px}
 #nv button{flex:1;background:none;border:0;color:#cfe9d7;padding:6px 0;border-radius:12px;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
 #nv button.on{background:#d9f0e0;color:var(--gd)}
+@media(max-width:520px){#clk{display:none}header b{font-size:15px}header{padding:8px 10px}.ebtn{padding:9px 6px;font-size:15px}.ebtn svg{width:40px;height:40px}.panel>.ph2{padding:7px 12px}}
 @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.eb{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <header><div style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="DVG" style="height:38px;width:auto;background:#fff;border-radius:8px;padding:3px 6px"><div><b>DVG CHEMICALS</b><small id="who"></small></div></div><div><span id="clk" style="font-size:12px;margin-right:8px"></span><span id="sy" onclick="if(LASTERR)alert(LASTERR);else sync()" style="font-size:11px;opacity:.9;cursor:pointer"></span><button id="bl" onclick="vNotif()" style="display:none;position:relative">🔔<b id="bc" style="display:none;position:absolute;top:-6px;right:-6px;background:#d93025;border-radius:20px;font-size:11px;padding:0 6px"></b></button><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
@@ -187,32 +188,32 @@ function activity(d){const L=[];ents().forEach(e=>{const t=e.type;if(t==='TST')r
 const TIC={IN:'truckin',OUT:'truckin',ACID:'flask',VIS:'person',REP:'wrench'};
 function vHome(){
   const td=dstr(Date.now()),E=ents(),ins=E.filter(inside),pend=E.filter(isPending),tp=pend.filter(e=>e.type==='TST').length;
-  const tin=E.filter(e=>VEH.includes(e.type)&&dstr(e.inTs)===td).length,tout=E.filter(e=>VEH.includes(e.type)&&e.outTs&&dstr(e.outTs)===td).length;
+  const tin=E.filter(e=>(e.type==='IN'||e.type==='ACID')&&dstr(e.inTs)===td).length,tout=E.filter(e=>e.type==='OUT'&&dstr(e.inTs)===td).length;
   const insV=ins.filter(e=>VEH.includes(e.type)).length,insP=ins.length-insV;
   const A=activity(td).slice(0,60);
   $('#app').innerHTML=`
   ${SC()?(LASTERR?`<div class="alert" onclick="alert(LASTERR)">☁ Sync error – tap to see. Entries are safe on this phone.</div>`:''):`<div class="alert" style="background:#fff1da;border-color:#f0cf93;color:#8a5600" onclick="syncSetup()">☁ Sync NOT connected – entries stay only on this phone. Tap to connect.</div>`}
-  <div style="margin:2px 0 12px"><h2 style="margin:0;color:var(--gd)">Gate Register Dashboard</h2><small style="color:var(--m)">DVG Chemicals – Vehicle, Material &amp; Visitor Management</small></div>
+  <div style="margin:0 0 8px"><h2 style="margin:0;font-size:20px;color:var(--gd)">Gate Register Dashboard</h2><small style="color:var(--m)">DVG Chemicals – Vehicle, Material &amp; Visitor Management</small></div>
   <div class="stats">
-   <div class="st g" onclick="go('today')"><div><small>Today's In</small><b>${tin}</b><small style="font-weight:500">vehicles</small></div>${ico('truckin',56)}</div>
-   <div class="st o" onclick="go('today')"><div><small>Today's Out</small><b>${tout}</b><small style="font-weight:500">vehicles</small></div>${ico('truckout',56)}</div>
-   <div class="st b"><div><small>Inside Factory</small><b>${ins.length}</b><small style="font-weight:500">${insV} vehicle · ${insP} visitor</small></div>${ico('home',56)}</div>
-   <div class="st r" onclick="go('pending')"><div><small>Pending</small><b>${pend.length}</b><small style="font-weight:500">entries${tp?' · '+tp+' reports':''}</small></div>${ico('chart',56)}</div>
+   <div class="st g" onclick="TODAYF='IN';go('today')"><div><small>Today's In</small><b>${tin}</b></div>${ico('truckin',40)}</div>
+   <div class="st o" onclick="TODAYF='OUT';go('today')"><div><small>Today's Out</small><b>${tout}</b></div>${ico('truckout',40)}</div>
+   <div class="st b"><div><small>Inside Factory</small><b>${ins.length}</b><small style="font-weight:500;font-size:11px">${insV} veh · ${insP} visitor</small></div>${ico('home',40)}</div>
+   <div class="st r" onclick="go('pending')"><div><small>Pending</small><b>${pend.length}</b>${tp?`<small style="font-weight:500;font-size:11px">${tp} reports</small>`:''}</div>${ico('chart',40)}</div>
   </div>
   <div class="panel"><div class="ph2">${ico('truckin',22)} ENTRY REGISTER</div><div class="eb">
-   <div class="ebtn d" onclick="openForm('IN')">${ico('truckin',52)}Vehicle IN</div>
-   <div class="ebtn o" onclick="openForm('OUT')">${ico('truckout',52)}Vehicle OUT<i>Outward</i></div>
-   <div class="ebtn l" onclick="openForm('ACID')">${ico('flask',52)}Acid Entry<i>Inward</i></div>
-   <div class="ebtn l" onclick="go('list','VIS')">${ico('person',52)}Visitor${E.filter(e=>e.type==='VIS'&&!e.outTs).length?'<i>'+E.filter(e=>e.type==='VIS'&&!e.outTs).length+' inside</i>':''}</div>
+   <div class="ebtn d" onclick="openForm('IN')">${ico('truckin',44)}Vehicle IN</div>
+   <div class="ebtn o" onclick="openForm('OUT')">${ico('truckout',44)}Vehicle OUT</div>
+   <div class="ebtn a" onclick="openForm('ACID')">${ico('flask',44)}Acid Entry<i>Inward</i></div>
+   <div class="ebtn v" onclick="go('list','VIS')">${ico('person',44)}Visitor${E.filter(e=>e.type==='VIS'&&!e.outTs).length?'<i>'+E.filter(e=>e.type==='VIS'&&!e.outTs).length+' inside</i>':''}</div>
   </div></div>
   ${tp?`<div class="alert" onclick="go('list','TST')">📋 Pending Reports: ${tp} – tap to fill</div>`:''}
-  <div class="card"><div class="row" style="margin-bottom:8px"><h3 style="align-self:center;margin:0">🕘 Recent Gate Activity (today)</h3><a style="flex:0 0 auto;align-self:center;color:var(--g);font-weight:700" onclick="go('today')">View all ›</a></div>
+  <div class="card"><div class="row" style="margin-bottom:8px"><h3 style="align-self:center;margin:0">🕘 Recent Gate Activity (today)</h3><a style="flex:0 0 auto;align-self:center;color:var(--g);font-weight:700" onclick="TODAYF='';go('today')">View all ›</a></div>
   <table class="act"><tr><th>Date &amp; Time</th><th>Vehicle / Name</th><th>Type</th><th>Dir.</th><th>Purpose</th></tr>
   ${A.map(a=>`<tr onclick="detail('${a.id}')"><td>${dmy(a.ts)}<br>${hm(new Date(a.ts))}</td><td><b>${esc(a.name||'-')}</b></td><td>${ico(TIC[a.t],16)} ${a.typ}</td><td><span class="dir ${a.dir==='IN'?'in':'out'}">${a.dir} ${a.dir==='IN'?'→':'←'}</span></td><td>${esc(a.pur||'')}</td></tr>`).join('')||'<tr><td colspan="5"><small>No activity today yet</small></td></tr>'}</table></div>`;
 }
 function vReports(){const g=ME.role==='guard',tp=ents().filter(e=>e.type==='TST'&&isPending(e)).length;
   $('#app').innerHTML=`<h3>📊 Reports</h3><div class="grid">
-  <div class="hb" onclick="go('today')"><span>${ico('chart',34)}</span>Day-wise Report</div>
+  <div class="hb" onclick="TODAYF='';go('today')"><span>${ico('chart',34)}</span>Day-wise Report</div>
   <div class="hb" onclick="go('list','TST')"><span>📋</span>Testing Report${tp?`<i>${tp}</i>`:''}</div>
   ${g?'':`<div class="hb" onclick="go('export')"><span>📤</span>Export Report</div><div class="hb" onclick="go('report')"><span>📨</span>Daily Report (WhatsApp)</div>`}</div>`}
 function vMore(){const open=ents().filter(e=>e.type==='REP'&&!e.retTs).length;
@@ -234,11 +235,12 @@ function vNotif(){const L=DB.audit.filter(NA).slice(0,40);
   localStorage.setItem('dvg_seen',Date.now());updBell()}
 /* ===== day-wise vehicles ===== */
 const dshift=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return dstr(x)};
+let TODAYF='';
 function vToday(){
   const d=ARG||dstr(Date.now());
   const sec=(t,ttl)=>{const L=ents().filter(e=>e.type===t&&dstr(e.inTs)===d).sort((a,b)=>a.inTs-b.inTs);const w=L.reduce((a,e)=>a+(+(e.cwt||e.pwt||e.wt)||0),0);
    return `<div class="card"><h3>${CFG[t].ic} ${ttl}: ${L.length} vehicle(s) · ${w.toFixed(3)} MT</h3>${L.map(rowHtml).join('')||'<small>None</small>'}</div>`};
-  $('#app').innerHTML=`<h3>📅 Day-wise Vehicles</h3><div class="card"><label>Date</label><div class="row"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,-1)}')">◀</button><input type="date" value="${d}" onchange="go('today',this.value)"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,1)}')">▶</button></div><button class="btn s w" onclick="go('today')">Today</button></div>`+sec('IN','Inward')+sec('OUT','Outward')+sec('ACID','Acid');
+  $('#app').innerHTML=`<h3>📅 Day-wise Vehicles${TODAYF==='IN'?' – IN (Inward + Acid)':TODAYF==='OUT'?' – OUT (Outward)':''}</h3><div class="card"><label>Date</label><div class="row"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,-1)}')">◀</button><input type="date" value="${d}" onchange="go('today',this.value)"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,1)}')">▶</button></div><button class="btn s w" onclick="go('today')">Today</button></div>`+(TODAYF==='OUT'?'':sec('IN','Inward')+sec('ACID','Acid'))+(TODAYF==='IN'?'':sec('OUT','Outward'));
 }
 /* ===== pending ===== */
 function vPending(){
