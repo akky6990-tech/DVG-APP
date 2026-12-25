@@ -42,7 +42,8 @@ input,textarea,.item,td,pre{text-transform:uppercase}[data-raw]{text-transform:n
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #eef3ef;text-align:left;vertical-align:top}
 .toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:30}
 .miss{color:var(--r);font-size:12px}
-#hm{display:none!important}main{padding-bottom:84px}
+#hm,#bl{display:none!important}.st.p{background:#f0e9fa;border-color:#cdb8ea;color:#5b2d91;grid-column:1/-1}.chips span{display:inline-block;background:var(--gl);border:1px solid #b7dcc3;border-radius:20px;padding:6px 12px;margin:6px 6px 0 0;font-size:13px;font-weight:700;color:var(--gd);cursor:pointer}.cb{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}.cb.c{background:#2c6fbb}.cb.w{background:#25d366}.pill{border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}.pill.g{background:#e1f3e7;color:#14592c}.pill.r{background:#fde4e1;color:#c0392b}.pill.o{background:#fff1da;color:#8a5600}.pill.m{background:#eee;color:#555}
+.ahead{background:linear-gradient(160deg,#14592c,#1fa05a);color:#fff;border-radius:16px;padding:14px;margin-bottom:12px}.tile{background:#fff;border:1px solid var(--b);border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;color:var(--m)}.tile b{display:block;color:var(--t);font-size:15px;margin-top:2px}.pbtn{width:104px;height:104px;border-radius:50%;border:0;background:radial-gradient(circle at 30% 30%,#2fc272,#14803f);color:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:6px auto 12px;box-shadow:0 6px 18px #14803f66}.pbtn.out{background:radial-gradient(circle at 30% 30%,#f0803c,#c8561a);box-shadow:0 6px 18px #c8561a66}main{padding-bottom:84px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
 .st{border-radius:12px;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:1px solid}
 .st small{font-weight:700;font-size:12px;color:inherit;display:block}.st b{font-size:28px;line-height:1.05;display:block}.st svg{opacity:.55}
@@ -61,7 +62,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;borde
 @media(max-width:520px){#clk{display:none}header b{font-size:15px}header{padding:8px 10px}.ebtn{padding:9px 6px;font-size:15px}.ebtn svg{width:40px;height:40px}.panel>.ph2{padding:7px 12px}}
 @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.eb{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
-<header><div style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="DVG" style="height:38px;width:auto;background:#fff;border-radius:8px;padding:3px 6px"><div><b>DVG CHEMICALS</b><small id="who"></small></div></div><div><span id="clk" style="font-size:12px;margin-right:8px"></span><span id="sy" onclick="if(LASTERR)alert(LASTERR);else sync()" style="font-size:11px;opacity:.9;cursor:pointer"></span><button id="bl" onclick="vNotif()" style="display:none;position:relative">🔔<b id="bc" style="display:none;position:absolute;top:-6px;right:-6px;background:#d93025;border-radius:20px;font-size:11px;padding:0 6px"></b></button><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
+<header><div style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="DVG" style="height:38px;width:auto;background:#fff;border-radius:8px;padding:3px 6px"><div><b>DVG CHEMICALS</b><small id="who"></small></div></div><div><img id="av" alt="" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;vertical-align:middle;margin-right:8px"><span id="clk" style="font-size:12px;margin-right:8px"></span><span id="sy" onclick="if(LASTERR)alert(LASTERR);else sync()" style="font-size:11px;opacity:.9;cursor:pointer"></span><button id="bl" onclick="vNotif()" style="display:none;position:relative">🔔<b id="bc" style="display:none;position:absolute;top:-6px;right:-6px;background:#d93025;border-radius:20px;font-size:11px;padding:0 6px"></b></button><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
 <main id="app"></main><nav id="nv" style="display:none"></nav>
 <datalist id="dl_party"></datalist>
 <script>
@@ -140,15 +141,15 @@ function rowHtml(e){
 /* ===== init / seed ===== */
 function seed(){
   const m=(name,dir,test)=>({id:uid(),name:name.toUpperCase(),dir,test:!!test});
-  return{seq:{},parties:[],entries:[],audit:[],
+  return{seq:{},parties:[],entries:[],audit:[],emps:[],att:[],reqs:[],fac:null,
    materials:[m('Brass Ash','IN',1),m('Iron Powder','IN'),m('98% Acid','IN'),m('Firewood','IN'),m('Packaging Bag','IN'),m('Rock Phosphate','IN'),m('Calcite Limestone Powder','IN'),m('Hydrated Lime','IN'),m('SS 100','IN'),m('Repair & Maintenance Material','IN'),
     m('Zinc Sulphate','OUT',1),m('DCP','OUT'),m('Sludge','OUT',1),m('Gypsum','OUT'),m('Copper','OUT',1),m('Low Copper','OUT',1)],
    users:[{name:'Admin',role:'admin',pin:'1234'},{name:'Guard 1',role:'guard'},{name:'Guard 2',role:'guard'},{name:'Office 1',role:'office',pin:'1111'},{name:'Office 2',role:'office',pin:'2222'}]};
 }
 async function init(){
-  DB=(await kvGet('kv','db'))||seed();DB.dirty=DB.dirty||{};DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});if(ensureMats())mChanged();capAll();await save();
+  DB=(await kvGet('kv','db'))||seed();DB.dirty=DB.dirty||{};DB.emps=DB.emps||[];DB.att=DB.att||[];DB.reqs=DB.reqs||[];DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});if(ensureMats())mChanged();capAll();await save();
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-  const sv=localStorage.getItem('dvg_me'),su=sv&&DB.users.find(x=>x.name===sv);
+  const sv=localStorage.getItem('dvg_me');let su=null;if(sv){if(sv.slice(0,2)==='e:'){const e=DB.emps.find(x=>x.id===sv.slice(2));su=e&&empMe(e)}else{const nm=sv.replace(/^u:/,'');su=DB.users.find(x=>x.name===nm)}}
   if(su)startSession(su);else renderLogin();
 }
 const ICO={truckin:'<rect x="3" y="18" width="24" height="14" rx="2"/><path d="M27 22h8l6 6v4H27z"/><circle cx="12" cy="35" r="3.5"/><circle cx="34" cy="35" r="3.5"/><path d="M15 3v10m-5-5l5 5 5-5"/>',
@@ -157,26 +158,31 @@ const ICO={truckin:'<rect x="3" y="18" width="24" height="14" rx="2"/><path d="M
  person:'<circle cx="24" cy="15" r="7"/><path d="M9 41c0-9 6-14 15-14s15 5 15 14z"/>',
  home:'<path d="M6 23L24 8l18 15v17H6z"/><path d="M19 40V28h10v12"/>',chart:'<path d="M8 41V23m10 18V9m10 32V17m10 24V28"/>',
  more:'<circle cx="12" cy="12" r="2.5"/><circle cx="24" cy="12" r="2.5"/><circle cx="36" cy="12" r="2.5"/><circle cx="12" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/><circle cx="36" cy="24" r="2.5"/><circle cx="12" cy="36" r="2.5"/><circle cx="24" cy="36" r="2.5"/><circle cx="36" cy="36" r="2.5"/>',
+ clock:'<circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/>',finger:'<path d="M10 22a14 14 0 0 1 28 0v3"/><path d="M15 40c2-3 3-6 3-10v-6a6 6 0 0 1 12 0v6c0 6-2 10-4 14"/><path d="M10 31c1-3 1-6 1-9"/><path d="M38 29c0 6-1 10-3 14"/><path d="M24 24v7c0 4-1 7-3 11"/>',box:'<path d="M24 6l16 8v20l-16 8-16-8V14z"/><path d="M8 14l16 8 16-8M24 22v20"/>',phone:'<path d="M13 6l6 2-2 7c3 7 9 13 16 16l5-4 5 4-1 6c-1 3-4 5-8 4C20 38 10 28 8 14c-1-4 1-7 5-8z"/>',chat:'<path d="M6 42l3-10A17 17 0 1 1 16 39z"/><path d="M18 17c0 7 7 14 14 14l3-3-5-3-2 2c-3-1-6-4-7-7l2-2-3-5z"/>',
  wrench:'<path d="M32 8a9 9 0 0 0-8 12L8 36l4 4 16-16a9 9 0 0 0 12-8l-6 5-5-1-1-5z"/>'};
 const ico=(n,z=28)=>`<svg viewBox="0 0 48 48" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICO[n]}</svg>`;
-function buildNav(){$('#nv').innerHTML=[['home','Home','home'],['reports','Reports','chart'],['more','More','more']].map(x=>`<button data-t="${x[0]}" onclick="go('${x[0]}')">${ico(x[2],24)}${x[1]}</button>`).join('')}
-const TABOF=()=>({home:'home',pending:'home',update:'home',today:'reports',report:'reports',export:'reports',reports:'reports',masters:'more',audit:'more',more:'more'}[SCR]||(SCR==='list'?(ARG==='TST'?'reports':ARG==='REP'?'more':'home'):'home'));
-function startSession(u){ME=u;$('#lo').style.display=$('#bl').style.display='';$('#nv').style.display='flex';buildNav();$('#who').textContent=u.name+' · '+U(u.role);go('home');updBell();tick();sync()}
+const attOK=()=>ME&&(ME.role==='admin'||(ME.empId&&!ME.partner));
+function buildNav(){$('#nv').innerHTML=[['home','Home','home'],...(attOK()?[['att','Attendance','clock']]:[]),['reports','Reports','chart'],['more','More','more']].map(x=>`<button data-t="${x[0]}" onclick="go('${x[0]}')">${ico(x[2],24)}${x[1]}</button>`).join('')}
+const TABOF=()=>({home:'home',pending:'home',update:'home',today:'reports',report:'reports',export:'reports',reports:'reports',masters:'more',audit:'more',more:'more',att:'att',contacts:'more',emps:'more',req:'home',inside:'home'}[SCR]||(SCR==='list'?(ARG==='TST'?'reports':ARG==='REP'?'more':'home'):'home'));
+const empMe=e=>({name:e.name,role:e.partner?'office':'guard',empId:e.id,partner:!!e.partner,desig:e.desig,pin:e.pin});
+function userOf(v){if(v[0]==='u')return DB.users[+v.slice(2)];const e=DB.emps.find(x=>x.id===v.slice(2));return e?empMe(e):null}
+function startSession(u){ME=u;$('#lo').style.display=$('#bl').style.display='';$('#nv').style.display='flex';buildNav();$('#who').textContent=u.name+' · '+U(u.desig||u.role);
+  const em=u.empId&&DB.emps.find(x=>x.id===u.empId),av=$('#av');if(em&&em.photo){av.src=em.photo;av.style.display=''}else av.style.display='none';go('home');updBell();tick();sync()}
 const tick=()=>{const c=$('#clk');if(c)c.textContent=ME?hm(new Date()):''};setInterval(tick,20000);
 const can=a=>ME.role==='admin'||(ME.role==='office'&&a!=='admin');
 function renderLogin(){
-  $('#lo').style.display=$('#hm').style.display=$('#bl').style.display=$('#nv').style.display='none';$('#clk').textContent='';$('#who').textContent='Gate Register';
-  $('#app').innerHTML=`<div style="text-align:center;margin:6px 0 14px"><img src="logo.png" alt="DVG Chemicals" style="max-width:240px;width:70%;mix-blend-mode:multiply"></div><div class="card"><h3>Login</h3><label>User</label><select id="lu">${DB.users.map((u,i)=>`<option value="${i}">${esc(u.name)} (${U(u.role)})</option>`).join('')}</select>
+  $('#lo').style.display=$('#hm').style.display=$('#bl').style.display=$('#nv').style.display='none';$('#clk').textContent='';$('#av').style.display='none';$('#who').textContent='Gate Register';
+  $('#app').innerHTML=`<div style="text-align:center;margin:6px 0 14px"><img src="logo.png" alt="DVG Chemicals" style="max-width:240px;width:70%;mix-blend-mode:multiply"></div><div class="card"><h3>Login</h3><label>User</label><select id="lu">${DB.users.map((u,i)=>`<option value="u:${i}">${esc(u.name)} (${U(u.role)})</option>`).join('')+DB.emps.map(e=>`<option value="e:${e.id}">${esc(e.name)} (${U(e.desig||(e.partner?'PARTNER':'STAFF'))})</option>`).join('')}</select>
   <div id="pinw"><label>PIN</label><input id="lp" type="password" inputmode="numeric"></div><button class="btn w" onclick="doLogin()">Login</button>
   <p style="color:var(--m);font-size:12px">Guard: PIN not needed – select your name.</p><button class="btn s w" onclick="syncSetup()">☁ Sync setup (share data between phones)</button></div>`;
-  const f=()=>{$('#pinw').style.display=DB.users[$('#lu').value].pin?'':'none'};$('#lu').onchange=f;f();
+  const f=()=>{const u=userOf($('#lu').value);$('#pinw').style.display=u&&u.pin?'':'none'};$('#lu').onchange=f;f();
 }
-function doLogin(){const u=DB.users[$('#lu').value];if(u.pin&&$('#lp').value!==u.pin)return toast('Wrong PIN');
-  ME=u;log('LOGIN','-');save();localStorage.setItem('dvg_me',u.name);try{if('Notification'in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}startSession(u)}
+function doLogin(){const u=userOf($('#lu').value);if(!u)return toast('USER NOT FOUND');if(u.pin&&$('#lp').value!==u.pin)return toast('Wrong PIN');
+  ME=u;log('LOGIN','-');save();localStorage.setItem('dvg_me',u.empId?'e:'+u.empId:'u:'+u.name);try{if('Notification'in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}startSession(u)}
 const logout=()=>{ME=null;localStorage.removeItem('dvg_me');renderLogin()};
 const go=(s,a)=>{if(s!==SCR||s!=='list')window.TQ='';SCR=s;ARG=a||null;render();scrollTo(0,0)};
 function render(){
-  ({home:vHome,reports:vReports,more:vMore,today:vToday,report:vReport,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
+  ({home:vHome,reports:vReports,more:vMore,today:vToday,report:vReport,att:vAtt,contacts:vContacts,emps:vEmps,req:vReq,inside:vInside,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
   document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.t===TABOF()));
 }
 /* ===== home ===== */
@@ -190,23 +196,23 @@ function vHome(){
   const td=dstr(Date.now()),E=ents(),ins=E.filter(inside),pend=E.filter(isPending),tp=pend.filter(e=>e.type==='TST').length;
   const tin=E.filter(e=>(e.type==='IN'||e.type==='ACID')&&dstr(e.inTs)===td).length,tout=E.filter(e=>e.type==='OUT'&&dstr(e.inTs)===td).length;
   const insV=ins.filter(e=>VEH.includes(e.type)).length,insP=ins.length-insV;
-  const A=activity(td).slice(0,60);
+  const A=activity(td).slice(0,60),nReq=DB.reqs.filter(r=>!r.fwd).length;
   $('#app').innerHTML=`
   ${SC()?(LASTERR?`<div class="alert" onclick="alert(LASTERR)">☁ Sync error – tap to see. Entries are safe on this phone.</div>`:''):`<div class="alert" style="background:#fff1da;border-color:#f0cf93;color:#8a5600" onclick="syncSetup()">☁ Sync NOT connected – entries stay only on this phone. Tap to connect.</div>`}
   <div style="margin:0 0 8px"><h2 style="margin:0;font-size:20px;color:var(--gd)">Gate Register Dashboard</h2><small style="color:var(--m)">DVG Chemicals – Vehicle, Material &amp; Visitor Management</small></div>
   <div class="stats">
    <div class="st g" onclick="TODAYF='IN';go('today')"><div><small>Today's In</small><b>${tin}</b></div>${ico('truckin',40)}</div>
    <div class="st o" onclick="TODAYF='OUT';go('today')"><div><small>Today's Out</small><b>${tout}</b></div>${ico('truckout',40)}</div>
-   <div class="st b"><div><small>Inside Factory</small><b>${ins.length}</b><small style="font-weight:500;font-size:11px">${insV} veh · ${insP} visitor</small></div>${ico('home',40)}</div>
+   <div class="st b" onclick="go('inside')"><div><small>Inside Factory</small><b>${ins.length}</b><small style="font-weight:500;font-size:11px">${insV} veh · ${insP} visitor</small></div>${ico('home',40)}</div>
    <div class="st r" onclick="go('pending')"><div><small>Pending</small><b>${pend.length}</b>${tp?`<small style="font-weight:500;font-size:11px">${tp} reports</small>`:''}</div>${ico('chart',40)}</div>
+   <div class="st p" onclick="go('req')"><div><small>Raw Material Request</small><b style="font-size:18px;margin-top:2px">${nReq?nReq+' pending order'+(nReq>1?'s':''):'No pending order'}</b></div>${ico('box',40)}</div>
   </div>
   <div class="panel"><div class="ph2">${ico('truckin',22)} ENTRY REGISTER</div><div class="eb">
    <div class="ebtn d" onclick="openForm('IN')">${ico('truckin',44)}Vehicle IN</div>
    <div class="ebtn o" onclick="openForm('OUT')">${ico('truckout',44)}Vehicle OUT</div>
-   <div class="ebtn a" onclick="openForm('ACID')">${ico('flask',44)}Acid Entry<i>Inward</i></div>
-   <div class="ebtn v" onclick="go('list','VIS')">${ico('person',44)}Visitor${E.filter(e=>e.type==='VIS'&&!e.outTs).length?'<i>'+E.filter(e=>e.type==='VIS'&&!e.outTs).length+' inside</i>':''}</div>
+   <div class="ebtn a" onclick="openForm('ACID')">${ico('flask',44)}Acid Entry</div>
+   <div class="ebtn v" onclick="openForm('VIS')">${ico('person',44)}Visitor</div>
   </div></div>
-  ${tp?`<div class="alert" onclick="go('list','TST')">📋 Pending Reports: ${tp} – tap to fill</div>`:''}
   <div class="card"><div class="row" style="margin-bottom:8px"><h3 style="align-self:center;margin:0">🕘 Recent Gate Activity (today)</h3><a style="flex:0 0 auto;align-self:center;color:var(--g);font-weight:700" onclick="TODAYF='';go('today')">View all ›</a></div>
   <table class="act"><tr><th>Date &amp; Time</th><th>Vehicle / Name</th><th>Type</th><th>Dir.</th><th>Purpose</th></tr>
   ${A.map(a=>`<tr onclick="detail('${a.id}')"><td>${dmy(a.ts)}<br>${hm(new Date(a.ts))}</td><td><b>${esc(a.name||'-')}</b></td><td>${ico(TIC[a.t],16)} ${a.typ}</td><td><span class="dir ${a.dir==='IN'?'in':'out'}">${a.dir} ${a.dir==='IN'?'→':'←'}</span></td><td>${esc(a.pur||'')}</td></tr>`).join('')||'<tr><td colspan="5"><small>No activity today yet</small></td></tr>'}</table></div>`;
@@ -219,12 +225,14 @@ function vReports(){const g=ME.role==='guard',tp=ents().filter(e=>e.type==='TST'
 function vMore(){const open=ents().filter(e=>e.type==='REP'&&!e.retTs).length;
   $('#app').innerHTML=`<h3>⚙️ More</h3><div class="grid">
   <div class="hb" onclick="go('list','REP')"><span>${ico('wrench',34)}</span>Repair &amp; Maintenance${open?`<i>${open}</i>`:''}</div>
+  <div class="hb" onclick="go('contacts')"><span>📇</span>Contact Details</div>
+  ${ME.role==='admin'?`<div class="hb" onclick="go('emps')"><span>👥</span>Employees</div>`:''}
   ${ME.role!=='guard'?`<div class="hb" onclick="go('masters')"><span>🗂️</span>Masters</div>`:''}
   ${ME.role==='admin'?`<div class="hb" onclick="go('audit')"><span>🕘</span>Audit History</div>`:''}</div>`}
 /* ===== notifications (new entries / OUT from other phones) ===== */
-const NA=a=>(a.action==='ADD'||a.action==='OUT'||a.action==='EDIT')&&a.detail!=='auto test entry';
+const NA=a=>(a.action==='ADD'||a.action==='OUT'||a.action==='EDIT'||a.action==='REQUEST')&&a.detail!=='auto test entry';
 const SEEN=()=>+localStorage.getItem('dvg_seen')||0;
-const ntext=a=>(a.action==='ADD'?'🆕 NEW ENTRY':a.action==='EDIT'?'✏️ UPDATED':'🚪 OUT')+' · '+a.ref+(a.action==='EDIT'?'':' · '+(a.detail||''))+' · '+a.user;
+const ntext=a=>(a.action==='ADD'?'🆕 NEW ENTRY':a.action==='EDIT'?'✏️ UPDATED':a.action==='REQUEST'?'📦 RAW MATERIAL REQUEST':'🚪 OUT')+' · '+a.ref+(a.action==='EDIT'?'':' · '+(a.detail||''))+' · '+a.user;
 function updBell(){const b=$('#bc');if(!b)return;const n=DB.audit.filter(a=>NA(a)&&a.ts>SEEN()&&a.dev!==DEVID).length;b.textContent=n;b.style.display=n?'':'none'}
 function banner(t){document.querySelectorAll('.nbn').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast nbn';d.style.cssText='top:64px;width:92%;max-width:520px;border-radius:12px;background:#1b7a3d;font-weight:700;text-align:center;font-size:14px';d.textContent=t;d.onclick=()=>{d.remove();vNotif()};document.body.appendChild(d);setTimeout(()=>d.remove(),8000)}
 function notifyNew(L){L=L.filter(a=>NA(a)&&a.dev!==DEVID&&a.ts>Date.now()-600000&&a.ts>SEEN());if(!L.length)return;
@@ -239,9 +247,124 @@ let TODAYF='';
 function vToday(){
   const d=ARG||dstr(Date.now());
   const sec=(t,ttl)=>{const L=ents().filter(e=>e.type===t&&dstr(e.inTs)===d).sort((a,b)=>a.inTs-b.inTs);const w=L.reduce((a,e)=>a+(+(e.cwt||e.pwt||e.wt)||0),0);
-   return `<div class="card"><h3>${CFG[t].ic} ${ttl}: ${L.length} vehicle(s) · ${w.toFixed(3)} MT</h3>${L.map(rowHtml).join('')||'<small>None</small>'}</div>`};
-  $('#app').innerHTML=`<h3>📅 Day-wise Vehicles${TODAYF==='IN'?' – IN (Inward + Acid)':TODAYF==='OUT'?' – OUT (Outward)':''}</h3><div class="card"><label>Date</label><div class="row"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,-1)}')">◀</button><input type="date" value="${d}" onchange="go('today',this.value)"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,1)}')">▶</button></div><button class="btn s w" onclick="go('today')">Today</button></div>`+(TODAYF==='OUT'?'':sec('IN','Inward')+sec('ACID','Acid'))+(TODAYF==='IN'?'':sec('OUT','Outward'));
+   return `<div class="card"><h3>${CFG[t].ic} ${ttl}: ${L.length}${t==='VIS'?'':' vehicle(s) · '+w.toFixed(3)+' MT'}</h3>${L.map(rowHtml).join('')||'<small>None</small>'}</div>`};
+  $('#app').innerHTML=`<h3>📅 Day-wise Vehicles${TODAYF==='IN'?' – IN (Inward + Acid)':TODAYF==='OUT'?' – OUT (Outward)':''}</h3><div class="card"><label>Date</label><div class="row"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,-1)}')">◀</button><input type="date" value="${d}" onchange="go('today',this.value)"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,1)}')">▶</button></div><button class="btn s w" onclick="go('today')">Today</button></div>`+(TODAYF==='OUT'?'':sec('IN','Inward')+sec('ACID','Acid'))+(TODAYF==='IN'?'':sec('OUT','Outward'))+(TODAYF?'':sec('VIS','Visitors'));
 }
+/* ===== employees / attendance / requests / contacts ===== */
+const mins=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?+m[1]*60+ +m[2]:null};
+const t12=t=>{const m=mins(t);if(m==null)return'-';let h=Math.floor(m/60);const ap=h>=12?'PM':'AM';h=h%12||12;return pad(h)+':'+pad(m%60)+' '+ap};
+const dutyMin=e=>{const a=mins(e.from),b=mins(e.to);if(a==null||b==null)return 480;let d=b-a;if(d<=0)d+=1440;return d};
+const fh=ms=>{const m=Math.max(0,Math.round(ms/60000));return pad(Math.floor(m/60))+':'+pad(m%60)};
+const empOf=id=>DB.emps.find(x=>x.id===id);
+const attRec=(emp,day)=>DB.att.find(a=>a.id===emp+'_'+day);
+const openRec=emp=>{const n=Date.now();return DB.att.filter(a=>a.emp===emp&&a.inTs&&!a.outTs&&n-a.inTs<20*36e5).sort((a,b)=>b.inTs-a.inTs)[0]};
+const worked=a=>a&&a.inTs?(a.outTs||Date.now())-a.inTs:0;
+function dayStat(e,a){if(!a||!a.inTs)return'ABSENT';const m=new Date(a.inTs),tm=m.getHours()*60+m.getMinutes(),f=mins(e.from);
+  if(a.outTs&&worked(a)<dutyMin(e)*30000)return'HALF DAY';return(f!=null&&tm>f+15)?'LATE':'ON TIME'}
+const pill=st=>`<span class="pill ${st==='ON TIME'?'g':st==='LATE'||st==='HALF DAY'?'o':st==='ABSENT'?'r':'m'}">${st}</span>`;
+function monthStats(e,ym){const now=new Date(),td=dstr(now),[y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate();let pr=0,ab=0,hf=0,lt=0,ms=0;
+  for(let d=1;d<=last;d++){const ds=ym+'-'+pad(d),a=attRec(e.id,ds);if(a&&a.inTs){pr++;ms+=worked(a);const st=dayStat(e,a);if(st==='HALF DAY')hf++;if(st==='LATE')lt++}
+   else if(ds<td&&ds>=dstr(e.cd||Date.now())&&new Date(ds+'T00:00:00').getDay()!==0)ab++}
+  return{pr,ab,hf,lt,ms}}
+const dist=(a,b,c,d)=>{const t=x=>x*Math.PI/180,R=6371000,dl=t(c-a),dg=t(d-b),h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const getLoc=()=>new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>{const o={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy)};if(DB.fac){o.d=Math.round(dist(o.lat,o.lng,DB.fac.lat,DB.fac.lng));o.ok=o.d<=(DB.fac.r||200)}res(o)},()=>res(null),{enableHighAccuracy:true,timeout:12000,maximumAge:0})});
+const mapA=(l,t,c)=>`<a href="https://maps.google.com/?q=${l.lat},${l.lng}" target="_blank" onclick="event.stopPropagation()" style="${c||''}">${t}</a>`;
+const locTag=l=>!l?'<span class="pill m">NO GPS</span>':l.ok===undefined?mapA(l,'📍 MAP'):l.ok?mapA(l,'📍 IN FACTORY','color:#14592c;font-weight:700'):mapA(l,'📍 OUTSIDE '+l.d+' M','color:#c0392b;font-weight:700');
+const locTxt=l=>!l?'NO GPS':l.ok===undefined?'GPS':l.ok?'IN FACTORY':'OUTSIDE '+l.d+' M';
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function bioVerify(){
+  if(!window.PublicKeyCredential||!navigator.credentials)return'nosupport';
+  const key='dvg_cred_'+ME.empId,id=localStorage.getItem(key),ch=crypto.getRandomValues(new Uint8Array(32));
+  try{
+    if(!id){const c=await navigator.credentials.create({publicKey:{challenge:ch,rp:{name:'DVG Chemicals'},user:{id:new TextEncoder().encode(ME.empId),name:ME.name,displayName:ME.name},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});localStorage.setItem(key,b64(c.rawId));return'ok'}
+    await navigator.credentials.get({publicKey:{challenge:ch,allowCredentials:[{type:'public-key',id:unb64(id)}],userVerification:'required',timeout:60000}});return'ok'
+  }catch(e){return'fail'}}
+let PUNCHING=false;
+async function punch(){
+  if(PUNCHING)return;const emp=empOf(ME.empId);if(!emp)return;PUNCHING=true;
+  try{const o=openRec(emp.id),today=dstr(Date.now());
+    if(!o&&attRec(emp.id,today)&&attRec(emp.id,today).outTs){toast('ALREADY PUNCHED OUT TODAY');return}
+    toast('VERIFY FINGERPRINT / SCREEN LOCK');
+    const b=await bioVerify();
+    if(b==='fail'){toast('NOT VERIFIED – PUNCH NOT DONE');return}
+    if(b==='nosupport'&&!confirm('Fingerprint is not available on this phone/browser. Punch without it?'))return;
+    toast('GETTING LOCATION…');const loc=await getLoc(),now=Date.now();
+    if(o){o.outTs=now;o.outLoc=loc;o.u=now;mark('t:'+o.id);log('PUNCH OUT',emp.name,locTxt(loc))}
+    else{const a={id:emp.id+'_'+today,emp:emp.id,day:today,inTs:now,inLoc:loc,bio:b==='ok'?1:0,u:now};DB.att.push(a);mark('t:'+a.id);log('PUNCH IN',emp.name,locTxt(loc))}
+    await save();toast(o?'PUNCHED OUT ✔':'PUNCHED IN ✔');render();sync()
+  }finally{PUNCHING=false}}
+function vAtt(){
+  if(ME.role==='admin')return vAttAdmin();
+  const emp=empOf(ME.empId);if(!emp){$('#app').innerHTML='<div class="card">No employee profile for this login.</div>';return}
+  const now=new Date(),td=dstr(now),op=openRec(emp.id),rec=op||attRec(emp.id,td),w=worked(rec),duty=dutyMin(emp)*60000,pct=Math.min(1,w/duty);
+  const hr=now.getHours(),gr=hr<12?'Good Morning':hr<17?'Good Afternoon':'Good Evening',C=2*Math.PI*52;
+  const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+  const week=[0,1,2,3,4,5,6].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const ds=dstr(d),a=attRec(emp.id,ds),isT=ds===td;
+    const mk=a&&a.inTs?'<span style="color:#1b7a3d;font-size:18px">✔</span>':(ds<td&&d.getDay()!==0)?'<span style="color:#c0392b;font-size:18px">✖</span>':'<span style="color:#bbb">•</span>';
+    return `<div style="text-align:center;flex:1;padding:4px 0;${isT?'background:var(--gl);border-radius:10px':''}"><small>${['SUN','MON','TUE','WED','THU','FRI','SAT'][d.getDay()]}</small><div style="font-weight:800">${pad(d.getDate())}</div>${mk}<small style="font-size:10px">${a&&a.inTs?hm(new Date(a.inTs)).replace(' ',''):'--'}</small></div>`}).join('');
+  const ym=td.slice(0,7),ms=monthStats(emp,ym);
+  const ev=[];DB.att.filter(a=>a.emp===emp.id).forEach(a=>{if(a.inTs)ev.push({ts:a.inTs,t:'CHECK IN',l:a.inLoc});if(a.outTs)ev.push({ts:a.outTs,t:'CHECK OUT',l:a.outLoc})});ev.sort((a,b)=>b.ts-a.ts);
+  const hist=DB.att.filter(a=>a.emp===emp.id&&a.day.slice(0,7)===ym).sort((a,b)=>b.day.localeCompare(a.day));
+  $('#app').innerHTML=`<div class="ahead"><div style="font-size:19px;font-weight:800">${gr}, ${esc(emp.name)} 👋</div><small style="opacity:.9;color:#fff">Duty: ${t12(emp.from)} – ${t12(emp.to)}</small></div>
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:6px"><div><small>CHECK IN</small><div style="font-size:20px;font-weight:800;color:#1b7a3d">${rec&&rec.inTs?hm(new Date(rec.inTs)):'--:-- --'}</div><small>${dmy(Date.now())}</small></div>
+   <svg width="124" height="124" viewBox="0 0 124 124"><circle cx="62" cy="62" r="52" fill="none" stroke="#e5ece7" stroke-width="10"/><circle cx="62" cy="62" r="52" fill="none" stroke="#1b7a3d" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(pct*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 62 62)"/><text x="62" y="56" text-anchor="middle" font-size="11" fill="#6b7a70">Working Hours</text><text x="62" y="78" text-anchor="middle" font-size="22" font-weight="800" fill="#1d2b22">${fh(w)}</text></svg>
+   <div style="text-align:right"><small>CHECK OUT</small><div style="font-size:20px;font-weight:800;color:#c8561a">${rec&&rec.outTs?hm(new Date(rec.outTs)):'--:-- --'}</div></div></div>
+  <button class="pbtn ${op?'out':''}" ${!op&&rec&&rec.outTs?'disabled style="opacity:.55;filter:grayscale(.6)"':''} onclick="punch()">${ico('finger',46)}<span>${op?'PUNCH OUT':!op&&rec&&rec.outTs?'DONE TODAY':'PUNCH IN'}</span></button>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px"><div class="tile">Punch In<b>${rec&&rec.inTs?hm(new Date(rec.inTs)):'--'}</b></div><div class="tile">Punch Out<b>${rec&&rec.outTs?hm(new Date(rec.outTs)):'--'}</b></div><div class="tile">Total Hours<b>${fh(w)}</b></div></div>
+  <div class="card"><h3>Attendance Overview</h3><div style="display:flex">${week}</div></div>
+  <div class="card"><h3>This Month Summary</h3><div style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center"><div><b style="font-size:22px;color:#1b7a3d">${ms.pr}</b><small>Present</small></div><div><b style="font-size:22px;color:#c0392b">${ms.ab}</b><small>Absent</small></div><div><b style="font-size:22px;color:#d98200">${ms.hf}</b><small>Half Day</small></div><div><b style="font-size:22px;color:#18467a">${fh(ms.ms)}</b><small>Total Hours</small></div></div><small style="color:var(--m)">Sunday is counted as weekly off.</small></div>
+  <div class="card"><h3>Recent Activities</h3>${ev.slice(0,6).map(x=>`<div class="item"><div><b>${x.t}</b><small>${tstr(x.ts)}</small></div><div>${locTag(x.l)}</div></div>`).join('')||'<small>No punches yet</small>'}</div>
+  <div class="card"><h3>History – this month</h3><table class="act"><tr><th>Date</th><th>In</th><th>Out</th><th>Hours</th><th>Status</th></tr>${hist.map(a=>`<tr><td>${dmy(a.inTs)}</td><td>${hm(new Date(a.inTs))}</td><td>${a.outTs?hm(new Date(a.outTs)):'--'}</td><td>${fh(worked(a))}</td><td>${pill(dayStat(emp,a))}</td></tr>`).join('')||'<tr><td colspan="5"><small>None</small></td></tr>'}</table></div>`}
+function vAttAdmin(){
+  const d=ARG||dstr(Date.now()),ym=d.slice(0,7),L=DB.emps.filter(e=>!e.partner).sort((a,b)=>a.name.localeCompare(b.name));
+  const rows=L.map(e=>{const a=attRec(e.id,d)||DB.att.find(x=>x.emp===e.id&&x.inTs&&!x.outTs&&dstr(x.inTs)!==d&&d===dstr(Date.now())&&Date.now()-x.inTs<20*36e5);return{e,a,st:dayStat(e,a)}});
+  const pr=rows.filter(r=>r.a&&r.a.inTs).length;
+  $('#app').innerHTML=`<h3>🕒 Attendance</h3><div class="card"><div class="row"><button class="btn s" style="flex:0 0 auto" onclick="go('att','${dshift(d,-1)}')">◀</button><input type="date" value="${d}" onchange="go('att',this.value)"><button class="btn s" style="flex:0 0 auto" onclick="go('att','${dshift(d,1)}')">▶</button></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:10px"><div><b style="font-size:24px;color:#1b7a3d">${pr}</b><small>Present</small></div><div><b style="font-size:24px;color:#c0392b">${L.length-pr}</b><small>Absent</small></div><div><b style="font-size:24px;color:#d98200">${rows.filter(r=>r.st==='LATE').length}</b><small>Late</small></div></div></div>
+  <div class="card"><h3>${dmy(d+'T00:00:00')}</h3>${rows.map(({e,a,st})=>`<div class="item" style="gap:10px;align-items:center">${avatar(e,40)}<div style="flex:1"><b>${esc(e.name)}</b> ${pill(st)}<small>${esc(e.desig||'')} · Duty ${t12(e.from)} – ${t12(e.to)}</small><small>IN ${a&&a.inTs?hm(new Date(a.inTs)):'--'} · OUT ${a&&a.outTs?hm(new Date(a.outTs)):'--'} · ${a&&a.inTs?fh(worked(a))+' HRS':''}</small>${a&&a.inTs?`<small>${locTag(a.inLoc)}${a.outTs?' &nbsp; OUT: '+locTag(a.outLoc):''}</small>`:''}</div></div>`).join('')||'<small>No employees added. Add them in More → Employees.</small>'}</div>
+  <div class="card"><h3>Month summary (${ym})</h3><table class="act"><tr><th>Name</th><th>Present</th><th>Late</th><th>Half</th><th>Absent</th><th>Hours</th></tr>${L.map(e=>{const m=monthStats(e,ym);return`<tr><td><b>${esc(e.name)}</b></td><td>${m.pr}</td><td>${m.lt}</td><td>${m.hf}</td><td>${m.ab}</td><td>${fh(m.ms)}</td></tr>`}).join('')}</table></div>`}
+const avatar=(e,z)=>e.photo?`<img src="${e.photo}" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:0 0 auto">`:`<div style="width:${z}px;height:${z}px;border-radius:50%;background:var(--gl);color:var(--gd);display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto">${esc((e.name||'?')[0])}</div>`;
+/* employees (admin) */
+let EPH=null;
+function vEmps(){if(ME.role!=='admin')return go('home');
+  $('#app').innerHTML=`<div class="row" style="margin-bottom:10px"><h3 style="align-self:center">👥 Employees (${DB.emps.length})</h3><button class="btn" style="flex:0 0 auto" onclick="empForm('')">+ Add</button></div>`+(DB.emps.map(e=>`<div class="card" onclick="empForm('${e.id}')" style="display:flex;gap:12px;align-items:center;cursor:pointer">${avatar(e,48)}<div><b>${esc(e.name)}</b>${e.partner?' <span class="tag">PARTNER</span>':''}<small>${esc(e.desig||'')} · ${esc(e.mob||'-')}</small><small>Duty ${t12(e.from)} – ${t12(e.to)} · Login PIN: ${esc(e.pin||'')}</small></div></div>`).join('')||'<div class="card"><small>No employees yet. Tap + Add.</small></div>')}
+function empForm(id){const e=id?empOf(id):{};EPH=null;
+  modal(`<h3>${id?'Edit':'Add'} Employee / Partner</h3><label>Type</label><select id="e_t"><option value="S">STAFF</option><option value="P" ${e.partner?'selected':''}>PARTNER</option></select>
+  <label>Name *</label><input id="e_n" value="${esc(e.name||'')}"><label>Designation (SUPERVISOR, GUARD, OFFICE BOY…)</label><input id="e_d" list="dl_des" value="${esc(e.desig||'')}"><datalist id="dl_des"><option value="SUPERVISOR"><option value="GUARD"><option value="OFFICE BOY"><option value="ACCOUNTANT"><option value="MANAGER"><option value="OPERATOR"><option value="PARTNER"></datalist>
+  <label>Mobile</label><input id="e_m" type="tel" inputmode="numeric" maxlength="10" data-mob value="${esc(e.mob||'')}"><label>Email</label><input id="e_e" type="email" data-raw value="${esc(e.email||'')}">
+  <div class="row"><div><label>Duty from</label><input id="e_f" type="time" value="${esc(e.from||'08:00')}"></div><div><label>Duty to</label><input id="e_to" type="time" value="${esc(e.to||'20:00')}"></div></div>
+  <label>Login PIN * (employee logs in with name + this PIN)</label><input id="e_p" data-raw inputmode="numeric" value="${esc(e.pin||'')}">
+  <label>Photo</label><input type="file" id="e_ph" accept="image/*" capture="user"><img id="e_pv" class="ph" ${e.photo?`src="${e.photo}"`:'style="display:none"'}>
+  <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveEmp('${id}')">Save</button></div>${id?`<button class="btn d w" onclick="delEmp('${id}')">Remove</button>`:''}`);
+  $('#e_ph').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;EPH=await shrink(f,200);const i=$('#e_pv');i.src=EPH;i.style.display=''}}
+async function saveEmp(id){
+  const n=U($('#e_n').value.trim()),pin=$('#e_p').value.trim(),m=$('#e_m').value.replace(/\D/g,'');
+  if(!n)return toast('NAME REQUIRED');if(m&&m.length!==10)return toast('MOBILE MUST BE 10 DIGITS');if(pin.length<4)return toast('PIN – MINIMUM 4 DIGITS');
+  if(DB.users.some(x=>U(x.name)===n)||DB.emps.some(x=>x.id!==id&&U(x.name)===n))return toast('THIS NAME ALREADY EXISTS');
+  let e=id&&empOf(id);if(!e){e={id:uid(),cd:Date.now()};DB.emps.push(e)}
+  Object.assign(e,{name:n,desig:U($('#e_d').value.trim())||($('#e_t').value==='P'?'PARTNER':''),mob:m,email:$('#e_e').value.trim().toLowerCase(),from:$('#e_f').value,to:$('#e_to').value,pin,partner:$('#e_t').value==='P'});
+  if(EPH)e.photo=EPH;log('EMPLOYEE',n);mChanged();await save();closeM();vEmps();sync()}
+async function delEmp(id){const e=empOf(id);if(!e||!confirm('Remove '+e.name+'?'))return;DB.emps=DB.emps.filter(x=>x.id!==id);log('EMPLOYEE REMOVE',e.name);mChanged();await save();closeM();vEmps();sync()}
+/* contact details */
+function vContacts(){const t=ARG;
+  if(!t){$('#app').innerHTML=`<h3>📇 Contact Details</h3><div class="grid"><div class="hb" onclick="go('contacts','P')"><span>🤝</span>Partner</div><div class="hb" onclick="go('contacts','S')"><span>👥</span>Staff</div></div>`;return}
+  const L=DB.emps.filter(e=>!!e.partner===(t==='P')).sort((a,b)=>a.name.localeCompare(b.name));
+  $('#app').innerHTML=`<h3>${t==='P'?'🤝 Partners':'👥 Staff'} (${L.length})</h3>`+(L.map(e=>`<div class="card" style="display:flex;gap:12px;align-items:center">${avatar(e,52)}<div style="flex:1"><b>${esc(e.name)}</b><small>${esc(e.desig||'')}</small><div style="font-size:17px;font-weight:700;margin:3px 0">${esc(e.mob||'-')}</div>${e.mob?`<div style="display:flex;gap:14px;margin-top:6px"><a class="cb c" href="tel:+91${e.mob}">${ico('phone',22)}</a><a class="cb w" href="https://wa.me/91${e.mob}" target="_blank">${ico('chat',22)}</a></div>`:''}</div></div>`).join('')||'<div class="card"><small>None added yet</small></div>')}
+/* raw material requests */
+function vReq(){const open=DB.reqs.filter(r=>!r.fwd).sort((a,b)=>b.ts-a.ts),done=DB.reqs.filter(r=>r.fwd).sort((a,b)=>b.fwdTs-a.fwdTs).slice(0,15),canF=ME.role!=='guard';
+  const mats=DB.materials.filter(m=>m.dir==='IN').map(m=>m.name).sort((a,b)=>a.localeCompare(b));
+  const row=(r,f)=>`<div class="item"><div><b>${esc(r.mat)}</b> <span class="pill ${r.days<=2?'r':'o'}">${r.days} DAY${r.days==1?'':'S'} LEFT</span><small>${esc(r.by)} · ${tstr(r.ts)}${r.note?' · '+esc(r.note):''}</small>${r.fwd?`<small>ORDER FORWARDED ${tstr(r.fwdTs)} · ${esc(r.fwdBy||'')}</small>`:''}</div>${f&&canF?`<button class="btn o" style="flex:0 0 auto" onclick="fwdReq('${r.id}')">Order Forwarded</button>`:''}</div>`;
+  $('#app').innerHTML=`<h3>📦 Raw Material Request</h3><div class="card"><label>Raw material *</label><select id="rq_m"><option value="">-- select --</option>${mats.map(n=>`<option>${esc(n)}</option>`).join('')}</select>
+  <label>Stock left for how many days? *</label><input id="rq_d" type="number" inputmode="numeric" min="0" placeholder="DAYS"><div class="chips">${[1,2,3,4,5,7,10].map(n=>`<span onclick="$('#rq_d').value=${n}">${n} DAY${n>1?'S':''}</span>`).join('')}</div>
+  <label>Remark (optional)</label><input id="rq_n"><button class="btn w" onclick="saveReq()">Send Request</button></div>
+  <div class="card"><h3>Pending orders (${open.length})</h3>${open.map(r=>row(r,1)).join('')||'<small>No pending order ✅</small>'}</div>
+  <div class="card"><h3>Order forwarded (latest 15)</h3>${done.map(r=>row(r,0)).join('')||'<small>None</small>'}</div>`}
+async function saveReq(){const mat=$('#rq_m').value,days=$('#rq_d').value;if(!mat)return toast('SELECT RAW MATERIAL');if(days==='')return toast('ENTER DAYS LEFT');
+  const r={id:uid(),mat,days:+days,note:U($('#rq_n').value.trim()),by:ME.name,dev:DEVID,ts:Date.now(),u:Date.now()};DB.reqs.push(r);mark('r:'+r.id);log('REQUEST',mat,days+' DAY(S) LEFT');await save();toast('REQUEST SENT ✔');vReq();sync()}
+async function fwdReq(id){const r=DB.reqs.find(x=>x.id===id);if(!r||!confirm('Order forwarded for '+r.mat+'?'))return;r.fwd=1;r.fwdTs=Date.now();r.fwdBy=ME.name;r.u=Date.now();mark('r:'+r.id);log('REQUEST FWD',r.mat);await save();vReq();sync()}
+function vInside(){const L=ents().filter(inside).sort((a,b)=>(b.inTs||0)-(a.inTs||0));$('#app').innerHTML=`<h3>🏭 Inside Factory (${L.length})</h3><div class="card">${L.map(rowHtml).join('')||'<small>None</small>'}</div>`}
+async function setFac(){toast('GETTING LOCATION…');const l=await new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)}),()=>r(null),{enableHighAccuracy:true,timeout:15000}):r(null));
+  if(!l)return toast('LOCATION NOT AVAILABLE – ALLOW LOCATION');DB.fac={lat:l.lat,lng:l.lng,r:200};log('FACTORY LOCATION','-');mChanged();await save();vMasters();sync()}
 /* ===== pending ===== */
 function vPending(){
   const L=ents().filter(isPending).sort((a,b)=>(b.inTs||b.ts)-(a.inTs||a.ts));
@@ -292,7 +415,7 @@ function openForm(type,id){
     $('#f_'+f.k).onchange=async ev=>{const fl=ev.target.files[0];if(!fl)return;PH[f.k]=await shrink(fl);const i=$('#pv_'+f.k);i.src=PH[f.k];i.style.display=''};
   });
 }
-function shrink(file){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.65))};im.src=URL.createObjectURL(file)})}
+function shrink(file,mx=900){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.65))};im.src=URL.createObjectURL(file)})}
 async function saveForm(){
   const e=TMP,c=CFG[e.type],before=JSON.stringify(e);
   for(const f of c.f){if(f.t==='tel'){const v=($('#f_'+f.k).value||'').replace(/\D/g,'');if(v&&v.length!==10)return toast('MOBILE MUST BE 10 DIGITS (YOU TYPED '+v.length+')')}}
@@ -368,7 +491,7 @@ function vMasters(){
   $('#app').innerHTML=`<div class="card"><div class="row"><h3 style="align-self:center">Inward materials</h3><button class="btn" onclick="matForm('','IN')">+ Add</button></div>${ml('IN').map(mrow).join('')}</div>
   <div class="card"><div class="row"><h3 style="align-self:center">Outward materials</h3><button class="btn" onclick="matForm('','OUT')">+ Add</button></div>${ml('OUT').map(mrow).join('')}</div>
   <div class="card"><h3>Parties / Suppliers (${DB.parties.length})</h3><small>Added automatically when you type a new name in an entry.</small>${DB.parties.map((p,i)=>`<div class="item" onclick="partyEdit(${i})"><span>${esc(p)}</span></div>`).join('')}</div>
-  ${ME.role==='admin'?`<div class="card"><h3>☁ Sync</h3><small>${SC()?'Connected to cloud database':'Not connected – data stays only on this phone'}</small><button class="btn s w" onclick="syncSetup()">Sync settings / share setup code</button></div><div class="card"><h3>Users & PIN</h3><div class="row" style="margin-bottom:6px"><small style="align-self:center">Tap a user to rename / change PIN / remove</small><button class="btn" style="flex:0 0 auto" onclick="userForm(-1)">+ Add user</button></div>${DB.users.map((u,i)=>`<div class="item" onclick="userForm(${i})"><span>${esc(u.name)} (${U(u.role)})</span><small>${u.pin?'PIN set':'no PIN'}</small></div>`).join('')}</div>
+  ${ME.role==='admin'?`<div class="card"><h3>☁ Sync</h3><small>${SC()?'Connected to cloud database':'Not connected – data stays only on this phone'}</small><button class="btn s w" onclick="syncSetup()">Sync settings / share setup code</button></div><div class="card"><h3>📍 Factory location (attendance check)</h3><small>${DB.fac?'Saved: '+DB.fac.lat+', '+DB.fac.lng+' · radius '+DB.fac.r+' m':'Not set – punch location will not be checked against the factory'}</small><button class="btn s w" onclick="setFac()">Set to my current location (stand at the gate)</button></div><div class="card"><h3>Users & PIN</h3><div class="row" style="margin-bottom:6px"><small style="align-self:center">Tap a user to rename / change PIN / remove</small><button class="btn" style="flex:0 0 auto" onclick="userForm(-1)">+ Add user</button></div>${DB.users.map((u,i)=>`<div class="item" onclick="userForm(${i})"><span>${esc(u.name)} (${U(u.role)})</span><small>${u.pin?'PIN set':'no PIN'}</small></div>`).join('')}</div>
   <div class="card"><h3>Backup</h3><button class="btn s w" onclick="backup()">Download backup (JSON)</button><label>Restore backup</label><input type="file" accept=".json" onchange="restore(event)"></div>`:''}`;
 }
 function matForm(id,dir){const m=DB.materials.find(x=>x.id===id)||{name:'',dir,test:false};const t=id?testsOf(m.name):[];
@@ -394,7 +517,7 @@ async function saveUser(i){
   if(!n)return toast('Name required');
   if(DB.users.some((x,k)=>k!==i&&x.name.toLowerCase()===n.toLowerCase()))return toast('This name already exists');
   if(r!=='guard'&&!p)return toast('PIN required for '+r);
-  if(i>=0){const u=DB.users[i];log('USER EDIT',u.name+(u.name!==n?' → '+n:''));u.name=n;if(p)u.pin=p;else delete u.pin;if(u===ME||u.name===ME.name){ME.name=n;localStorage.setItem('dvg_me',n)}}
+  if(i>=0){const u=DB.users[i];log('USER EDIT',u.name+(u.name!==n?' → '+n:''));u.name=n;if(p)u.pin=p;else delete u.pin;if(u===ME||u.name===ME.name){ME.name=n;localStorage.setItem('dvg_me','u:'+n)}}
   else{const u={name:n,role:r};if(p)u.pin=p;DB.users.push(u);log('USER ADD',n+' ('+r+')')}
   mChanged();await save();closeM();$('#who').textContent=ME.name+' · '+U(ME.role);vMasters();sync();
 }
@@ -406,21 +529,23 @@ async function delUser(i){
   DB.users.splice(i,1);log('USER REMOVE',u.name);mChanged();await save();closeM();vMasters();sync();
 }
 async function backup(){const ph={};for(const e of DB.entries)for(const k in e.ph||{})ph[e.id+':'+k]=await kvGet('ph',e.id+':'+k);dl('DVG_backup_'+dstr(Date.now())+'.json',JSON.stringify({DB,ph}),'application/json')}
-async function restore(ev){const f=ev.target.files[0];if(!f||!confirm('Replace ALL current data with this backup?'))return;const o=JSON.parse(await f.text()),cur=DB;DB=o.DB;if(!DB.users||!DB.users.length)DB.users=cur.users;if(!DB.materials||!DB.materials.length)DB.materials=cur.materials;DB.parties=DB.parties||[];DB.audit=DB.audit||[];DB.entries=DB.entries||[];DB.seq=DB.seq||{};DB.dirty={};DB.lastPull=0;DB.mU=DB.mU||0;for(const k in (o.ph||{}))if(o.ph[k])await kvSet('ph',k,o.ph[k]);markAll();await save();toast('Restored');ME=null;renderLogin();sync()}
+async function restore(ev){const f=ev.target.files[0];if(!f||!confirm('Replace ALL current data with this backup?'))return;const o=JSON.parse(await f.text()),cur=DB;DB=o.DB;if(!DB.users||!DB.users.length)DB.users=cur.users;if(!DB.materials||!DB.materials.length)DB.materials=cur.materials;DB.parties=DB.parties||[];DB.audit=DB.audit||[];DB.entries=DB.entries||[];DB.emps=DB.emps||[];DB.att=DB.att||[];DB.reqs=DB.reqs||[];DB.seq=DB.seq||{};DB.dirty={};DB.lastPull=0;DB.mU=DB.mU||0;for(const k in (o.ph||{}))if(o.ph[k])await kvSet('ph',k,o.ph[k]);markAll();await save();toast('Restored');ME=null;renderLogin();sync()}
 /* ===== export ===== */
 function vExport(){
   const m=dstr(Date.now()).slice(0,8)+'01';
-  $('#app').innerHTML=`<div class="card"><h3>Export to Excel (CSV)</h3><label>Register</label><select id="e_ty"><option value="ALL">★ MASTER FILE – all registers in one sheet</option>${Object.keys(CFG).map(t=>`<option value="${t}">${CFG[t].title}</option>`).join('')}<option value="PEND">Pending entries (all)</option></select>
+  $('#app').innerHTML=`<div class="card"><h3>Export to Excel (CSV)</h3><label>Register</label><select id="e_ty"><option value="ALL">★ MASTER FILE – all registers in one sheet</option><option value="ATT">Attendance (employees)</option>${Object.keys(CFG).map(t=>`<option value="${t}">${CFG[t].title}</option>`).join('')}<option value="PEND">Pending entries (all)</option></select>
   <div class="row"><div><label>From</label><input type="date" id="e_f" value="${m}"></div><div><label>To</label><input type="date" id="e_t" value="${dstr(Date.now())}"></div></div>
   <button class="btn w" onclick="doExport()">Download</button></div>`;
 }
 function doExport(){
   const ty=$('#e_ty').value,f=$('#e_f').value,t=$('#e_t').value;
-  const L=ents().filter(e=>(ty==='ALL'?e.type!=='TST':ty==='PEND'?isPending(e):e.type===ty)&&dstr(e.inTs||e.ts)>=f&&dstr(e.inTs||e.ts)<=t).sort((a,b)=>(a.inTs||a.ts)-(b.inTs||b.ts));
+  const L=ty==='ATT'?[]:ents().filter(e=>(ty==='ALL'?e.type!=='TST':ty==='PEND'?isPending(e):e.type===ty)&&dstr(e.inTs||e.ts)>=f&&dstr(e.inTs||e.ts)<=t).sort((a,b)=>(a.inTs||a.ts)-(b.inTs||b.ts));
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   let H,R;
   const T2=ts=>ts?tstr(ts):'';
-  if(ty==='ALL'){H=['Date','Time (AM/PM)','Register','Entry No.','Vehicle / Visitor / Item','Party / Whom to meet','Material','Quantity','Party Weight (MT)','Company Weight (MT)','Dispatch / Acid Weight (MT)','Bill / Invoice / Manifest No.','GPCB Done','Driver Name','Driver Mobile','Visitor Mobile','Purpose','OUT / Exit / Received (Date & Time)','Status','Entered by'];
+  if(ty==='ATT'){H=['Date','Employee','Designation','Duty','Punch In','Punch Out','Hours','Status','In location','Out location'];
+   R=DB.att.filter(a=>a.day>=f&&a.day<=t&&empOf(a.emp)).sort((a,b)=>a.day.localeCompare(b.day)||empOf(a.emp).name.localeCompare(empOf(b.emp).name)).map(a=>{const e=empOf(a.emp);return[dmy(a.inTs),e.name,e.desig,t12(e.from)+' - '+t12(e.to),hm(new Date(a.inTs)),a.outTs?hm(new Date(a.outTs)):'',fh(worked(a)),dayStat(e,a),locTxt(a.inLoc),a.outTs?locTxt(a.outLoc):'']})}
+  else if(ty==='ALL'){H=['Date','Time (AM/PM)','Register','Entry No.','Vehicle / Visitor / Item','Party / Whom to meet','Material','Quantity','Party Weight (MT)','Company Weight (MT)','Dispatch / Acid Weight (MT)','Bill / Invoice / Manifest No.','GPCB Done','Driver Name','Driver Mobile','Visitor Mobile','Purpose','OUT / Exit / Received (Date & Time)','Status','Entered by'];
    R=L.map(e=>{const t=e.type,ts=e.inTs||e.ts,o=t==='REP'?e.retTs:e.outTs;return [dmy(ts),hm(new Date(ts)),CFG[t].title,noOf(e),t==='VIS'?e.name:t==='REP'?e.item:e.veh,t==='VIS'?e.meet:e.party,t==='ACID'?ACID_MAT:e.mat,e.qty,e.pwt,e.cwt,e.wt,e.bill||e.manifest,t==='ACID'?(e.gpcb?'Yes':'No'):'',t==='VIS'?'':e.drv,t==='VIS'?'':e.mob,t==='VIS'?e.mob:'',e.purpose,T2(o),isPending(e)?'Pending':'Complete',e.by]})}
   else if(ty==='PEND'){H=['No','Type','Date','Title','Missing'];R=L.map(e=>[noOf(e),CFG[e.type].title,tstr(e.inTs||e.ts),title(e),missing(e).join('; ')+(e.type==='REP'&&!e.retTs?'; not returned':'')])}
   else{const fs=CFG[ty].f.filter(x=>x.t!=='photo'&&x.t!=='fixed');const hasMat=CFG[ty].f.some(x=>x.t==='fixed');
@@ -478,7 +603,7 @@ async function getPhoto(id,k){
   try{const r=await fetch(c.url+'/rest/v1/kv?select=data&key=eq.'+encodeURIComponent('p:'+id+':'+k),{headers:HD(c)});const j=await r.json();p=j[0]?.data?.d;if(p){await kvSet('ph',id+':'+k,p);return p}}catch(e){}
   return null;
 }
-function markAll(){DB.entries.forEach(e=>{if(!e.u)e.u=e.inTs||e.ts||Date.now();mark('e:'+e.id);for(const k in e.ph||{})mark('p:'+e.id+':'+k)});DB.audit.forEach(a=>mark('a:'+a.id));if(DB.mU)mark('m')}
+function markAll(){DB.entries.forEach(e=>{if(!e.u)e.u=e.inTs||e.ts||Date.now();mark('e:'+e.id);for(const k in e.ph||{})mark('p:'+e.id+':'+k)});DB.audit.forEach(a=>mark('a:'+a.id));(DB.att||[]).forEach(a=>mark('t:'+a.id));(DB.reqs||[]).forEach(r=>mark('r:'+r.id));if(DB.mU)mark('m')}
 async function sync(){
   const c=SC();if(!c||syncing||!ME||!navigator.onLine)return;syncing=true;setSy('☁ syncing…');
   try{
@@ -486,7 +611,9 @@ async function sync(){
     for(const k of keys){
       if(k[0]==='e'){const e=DB.entries.find(x=>'e:'+x.id===k);if(e)rows.push({key:k,data:e,updated_at:e.u||Date.now()})}
       else if(k[0]==='a'){const a=DB.audit.find(x=>'a:'+x.id===k);if(a)rows.push({key:k,data:a,updated_at:a.ts})}
-      else if(k==='m')rows.push({key:'m',data:{materials:DB.materials,parties:DB.parties,users:DB.users},updated_at:DB.mU||Date.now()});
+      else if(k==='m')rows.push({key:'m',data:{materials:DB.materials,parties:DB.parties,users:DB.users,emps:DB.emps,fac:DB.fac},updated_at:DB.mU||Date.now()});
+      else if(k[0]==='t'){const a=DB.att.find(x=>'t:'+x.id===k);if(a)rows.push({key:k,data:a,updated_at:a.u||Date.now()})}
+      else if(k[0]==='r'){const r=DB.reqs.find(x=>'r:'+x.id===k);if(r)rows.push({key:k,data:r,updated_at:r.u||Date.now()})}
       else if(k[0]==='p'){const p=await kvGet('ph',k.slice(2));if(p)rows.push({key:k,data:{d:p},updated_at:snap[k]})}
     }
     for(let i=0;i<rows.length;i+=5){
@@ -502,7 +629,9 @@ async function sync(){
       for(const row of L){const d=row.data;
         if(row.key[0]==='e'){const i=DB.entries.findIndex(x=>x.id===d.id);if(i<0){DB.entries.push(d);changed=true}else if((d.u||0)>(DB.entries[i].u||0)){DB.entries[i]=d;changed=true}}
         else if(row.key[0]==='a'){if(!DB.audit.some(x=>x.id===d.id)){DB.audit.push(d);NEWA.push(d);changed=true}}
-        else if(row.key==='m'&&row.updated_at>(DB.mU||0)){DB.materials=d.materials;DB.users=d.users;const u=[...new Set([...d.parties,...DB.parties])].sort((a,b)=>a.localeCompare(b));if(u.length>d.parties.length)mark('m');DB.parties=u;DB.mU=row.updated_at;if(ensureMats())mChanged();changed=true}
+        else if(row.key[0]==='t'){const i=DB.att.findIndex(x=>x.id===d.id);if(i<0){DB.att.push(d);changed=true}else if((d.u||0)>(DB.att[i].u||0)){DB.att[i]=d;changed=true}}
+        else if(row.key[0]==='r'){const i=DB.reqs.findIndex(x=>x.id===d.id);if(i<0){DB.reqs.push(d);NEWA.push({id:'rq'+d.id,ts:d.ts,user:d.by,dev:d.dev||'x',action:'REQUEST',ref:d.mat,detail:d.days+' DAY(S) LEFT'});changed=true}else if((d.u||0)>(DB.reqs[i].u||0)){DB.reqs[i]=d;changed=true}}
+        else if(row.key==='m'&&row.updated_at>(DB.mU||0)){DB.materials=d.materials;DB.users=d.users;DB.emps=d.emps||DB.emps||[];DB.fac=d.fac||DB.fac||null;const u=[...new Set([...d.parties,...DB.parties])].sort((a,b)=>a.localeCompare(b));if(u.length>d.parties.length)mark('m');DB.parties=u;DB.mU=row.updated_at;if(ensureMats())mChanged();changed=true}
       }
       if(L.length<500)break;since=L[L.length-1].updated_at;
     }
