@@ -42,7 +42,7 @@ input,textarea,.item,td,pre{text-transform:uppercase}[data-raw]{text-transform:n
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #eef3ef;text-align:left;vertical-align:top}
 .toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:30}
 .miss{color:var(--r);font-size:12px}
-#hm,#bl{display:none!important}.st.p{background:#f0e9fa;border-color:#cdb8ea;color:#5b2d91;grid-column:1/-1}.chips span{display:inline-block;background:var(--gl);border:1px solid #b7dcc3;border-radius:20px;padding:6px 12px;margin:6px 6px 0 0;font-size:13px;font-weight:700;color:var(--gd);cursor:pointer}.cb{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}.cb.c{background:#2c6fbb}.cb.w{background:#25d366}.pill{border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}.pill.g{background:#e1f3e7;color:#14592c}.pill.r{background:#fde4e1;color:#c0392b}.pill.o{background:#fff1da;color:#8a5600}.pill.m{background:#eee;color:#555}
+#hm,#bl{display:none!important}#av img,#av div{border:2px solid #fff}.xl th{position:sticky;top:0}.xl tr[onclick]{cursor:pointer}.st.p,.st.k{padding:6px 10px}.st.p b,.st.k b{font-size:15px;margin-top:1px}.st.k{background:#e0f4f2;border-color:#9fd6d0;color:#0e5f58}.st.p{background:#f0e9fa;border-color:#cdb8ea;color:#5b2d91}.chips span{display:inline-block;background:var(--gl);border:1px solid #b7dcc3;border-radius:20px;padding:6px 12px;margin:6px 6px 0 0;font-size:13px;font-weight:700;color:var(--gd);cursor:pointer}.cb{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}.cb.c{background:#2c6fbb}.cb.w{background:#25d366}.pill{border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}.pill.g{background:#e1f3e7;color:#14592c}.pill.r{background:#fde4e1;color:#c0392b}.pill.o{background:#fff1da;color:#8a5600}.pill.m{background:#eee;color:#555}
 .ahead{background:linear-gradient(160deg,#14592c,#1fa05a);color:#fff;border-radius:16px;padding:14px;margin-bottom:12px}.tile{background:#fff;border:1px solid var(--b);border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;color:var(--m)}.tile b{display:block;color:var(--t);font-size:15px;margin-top:2px}.pbtn{width:104px;height:104px;border-radius:50%;border:0;background:radial-gradient(circle at 30% 30%,#2fc272,#14803f);color:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:6px auto 12px;box-shadow:0 6px 18px #14803f66}.pbtn.out{background:radial-gradient(circle at 30% 30%,#f0803c,#c8561a);box-shadow:0 6px 18px #c8561a66}main{padding-bottom:84px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
 .st{border-radius:12px;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:1px solid}
@@ -62,7 +62,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;borde
 @media(max-width:520px){#clk{display:none}header b{font-size:15px}header{padding:8px 10px}.ebtn{padding:9px 6px;font-size:15px}.ebtn svg{width:40px;height:40px}.panel>.ph2{padding:7px 12px}}
 @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.eb{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
-<header><div style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="DVG" style="height:38px;width:auto;background:#fff;border-radius:8px;padding:3px 6px"><div><b>DVG CHEMICALS</b><small id="who"></small></div></div><div><img id="av" alt="" style="display:none;width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;vertical-align:middle;margin-right:8px"><span id="clk" style="font-size:12px;margin-right:8px"></span><span id="sy" onclick="if(LASTERR)alert(LASTERR);else sync()" style="font-size:11px;opacity:.9;cursor:pointer"></span><button id="bl" onclick="vNotif()" style="display:none;position:relative">🔔<b id="bc" style="display:none;position:absolute;top:-6px;right:-6px;background:#d93025;border-radius:20px;font-size:11px;padding:0 6px"></b></button><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
+<header><div style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="DVG" style="height:38px;width:auto;background:#fff;border-radius:8px;padding:3px 6px"><div><b>DVG CHEMICALS</b><small id="who"></small></div></div><div><span id="av" onclick="profilePhoto()" style="display:none;margin-right:8px;cursor:pointer;vertical-align:middle"></span><span id="clk" style="font-size:12px;margin-right:8px"></span><span id="sy" onclick="if(LASTERR)alert(LASTERR);else sync()" style="font-size:11px;opacity:.9;cursor:pointer"></span><button id="bl" onclick="vNotif()" style="display:none;position:relative">🔔<b id="bc" style="display:none;position:absolute;top:-6px;right:-6px;background:#d93025;border-radius:20px;font-size:11px;padding:0 6px"></b></button><button id="hm" onclick="go('home')" style="display:none">🏠</button><button id="lo" onclick="logout()" style="display:none">Logout</button></div></header>
 <main id="app"></main><nav id="nv" style="display:none"></nav>
 <datalist id="dl_party"></datalist>
 <script>
@@ -113,7 +113,7 @@ const CFG={
   {k:'name',l:'Visitor Name',t:'text',req:1},{k:'mob',l:'Mobile',t:'tel',req:1},{k:'meet',l:'Whom to meet',t:'text',req:1},
   {k:'purpose',l:'Purpose of visit',t:'text',req:1},{k:'ph_vis',l:'Visitor Photo',t:'photo',req:1,user:1}]},
  TST:{p:'TR',title:'Testing Report',ic:'📋',f:[
-  {k:'mat',l:'Material',t:'mat',dir:'TEST',req:1},{k:'party',l:'Party',t:'party'},{k:'veh',l:'Vehicle No.',t:'veh'},{k:'zinc',l:'Zinc %',t:'num',req:1},{k:'copper',l:'Copper %',t:'num',req:1},{k:'moist',l:'Moisture %',t:'num',req:1}]}
+  {k:'mat',l:'Material',t:'mat',dir:'TEST',req:1},{k:'party',l:'Party',t:'party'},{k:'veh',l:'Vehicle No.',t:'veh'},{k:'code',l:'Sample Code',t:'text',req:1},{k:'wt',l:'Weight (MT)',t:'num'},{k:'zinc',l:'Zinc %',t:'num',req:1},{k:'copper',l:'Copper %',t:'num',req:1},{k:'moist',l:'Moisture %',t:'num',req:1}]}
 };
 const VEH=['IN','OUT','ACID'];
 const DEF_TESTS={'BRASS ASH':['zinc','copper','moist'],'ZINC SULPHATE':['zinc'],'COPPER':['copper'],'SLUDGE':['copper'],'LOW COPPER':['copper']};
@@ -129,9 +129,9 @@ const filled=(e,f)=>f.t==='photo'?!!(e.ph&&e.ph[f.k]):f.t==='chk'?!!e[f.k]:f.t==
 const missing=e=>FL(e).filter(f=>f.req&&!filled(e,f)).map(f=>f.l.split(' – ')[0].replace(/ \(.*\)/,''));
 const isPending=e=>missing(e).length>0||(e.type==='REP'&&!e.retTs);
 const inside=e=>(VEH.includes(e.type)||e.type==='VIS')&&!e.outTs;
-const title=e=>{switch(e.type){case'VIS':return e.name||'(no name)';case'REP':return e.item||'(no item)';case'TST':return (e.party?e.party+' – ':'')+(e.mat||'(no material)');default:return e.veh||'(no vehicle)'}};
+const title=e=>{switch(e.type){case'VIS':return e.name||'(no name)';case'REP':return e.item||'(no item)';case'TST':return (e.code?e.code+' · ':'')+(e.party?e.party+' – ':'')+(e.mat||'(no material)');default:return e.veh||'(no vehicle)'}};
 const sub=e=>{switch(e.type){case'VIS':return[e.meet&&'→ '+e.meet,e.purpose].filter(Boolean).join(' · ');case'REP':return[e.qty&&'Qty '+e.qty,e.party,e.purpose].filter(Boolean).join(' · ');
- case'TST':return[e.veh&&'Veh '+e.veh,...testsOf(e.mat).map(k=>({zinc:'Zn',copper:'Cu',moist:'Moist'}[k])+' '+((e[k]===''||e[k]==null)?'-':e[k])+'%')].filter(Boolean).join(' · ');
+ case'TST':return[e.veh&&'Veh '+e.veh,e.wt&&e.wt+' MT',...testsOf(e.mat).map(k=>({zinc:'Zn',copper:'Cu',moist:'Moist'}[k])+' '+((e[k]===''||e[k]==null)?'-':e[k])+'%')].filter(Boolean).join(' · ');
  default:return[e.party,e.mat,(e.pwt||e.wt)&&((e.wt||e.pwt)+' MT')].filter(Boolean).join(' · ')}};
 function rowHtml(e){
   const m=missing(e);
@@ -163,11 +163,11 @@ const ICO={truckin:'<rect x="3" y="18" width="24" height="14" rx="2"/><path d="M
 const ico=(n,z=28)=>`<svg viewBox="0 0 48 48" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICO[n]}</svg>`;
 const attOK=()=>ME&&(ME.role==='admin'||(ME.empId&&!ME.partner));
 function buildNav(){$('#nv').innerHTML=[['home','Home','home'],...(attOK()?[['att','Attendance','clock']]:[]),['reports','Reports','chart'],['more','More','more']].map(x=>`<button data-t="${x[0]}" onclick="go('${x[0]}')">${ico(x[2],24)}${x[1]}</button>`).join('')}
-const TABOF=()=>({home:'home',pending:'home',update:'home',today:'reports',report:'reports',export:'reports',reports:'reports',masters:'more',audit:'more',more:'more',att:'att',contacts:'more',emps:'more',req:'home',inside:'home'}[SCR]||(SCR==='list'?(ARG==='TST'?'reports':ARG==='REP'?'more':'home'):'home'));
+const TABOF=()=>({home:'home',pending:'home',update:'home',today:'reports',report:'reports',export:'reports',reports:'reports',masters:'more',audit:'more',more:'more',att:'att',attemp:'att',codes:'reports',stock:'home',prod:'more',contacts:'more',emps:'more',req:'home',inside:'home'}[SCR]||(SCR==='list'?(ARG==='TST'?'reports':ARG==='REP'?'more':'home'):'home'));
 const empMe=e=>({name:e.name,role:e.partner?'office':'guard',empId:e.id,partner:!!e.partner,desig:e.desig,pin:e.pin});
 function userOf(v){if(v[0]==='u')return DB.users[+v.slice(2)];const e=DB.emps.find(x=>x.id===v.slice(2));return e?empMe(e):null}
 function startSession(u){ME=u;$('#lo').style.display=$('#bl').style.display='';$('#nv').style.display='flex';buildNav();$('#who').textContent=u.name+' · '+U(u.desig||u.role);
-  const em=u.empId&&DB.emps.find(x=>x.id===u.empId),av=$('#av');if(em&&em.photo){av.src=em.photo;av.style.display=''}else av.style.display='none';go('home');updBell();tick();sync()}
+  const av=$('#av');setAv();go('home',null,1);updBell();tick();sync();if(localStorage.getItem('dvg_push')==='1')enablePush(true)}
 const tick=()=>{const c=$('#clk');if(c)c.textContent=ME?hm(new Date()):''};setInterval(tick,20000);
 const can=a=>ME.role==='admin'||(ME.role==='office'&&a!=='admin');
 function renderLogin(){
@@ -180,9 +180,17 @@ function renderLogin(){
 function doLogin(){const u=userOf($('#lu').value);if(!u)return toast('USER NOT FOUND');if(u.pin&&$('#lp').value!==u.pin)return toast('Wrong PIN');
   ME=u;log('LOGIN','-');save();localStorage.setItem('dvg_me',u.empId?'e:'+u.empId:'u:'+u.name);try{if('Notification'in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}startSession(u)}
 const logout=()=>{ME=null;localStorage.removeItem('dvg_me');renderLogin()};
-const go=(s,a)=>{if(s!==SCR||s!=='list')window.TQ='';SCR=s;ARG=a||null;render();scrollTo(0,0)};
+let POPWAIT=false,PEND=null,SKIPPOP=false;
+function afterPop(fn){PEND=fn}
+function flushPop(){POPWAIT=false;if(PEND){const f=PEND;PEND=null;f()}}
+const go=(s,a,rep)=>{if(POPWAIT)return afterPop(()=>go(s,a,rep));if(s!==SCR||s!=='list')window.TQ='';SCR=s;ARG=a||null;
+  try{if(rep||(history.state&&history.state.s===s&&history.state.a===(a||null)))history.replaceState({s,a:a||null},'');else history.pushState({s,a:a||null},'')}catch(e){}
+  render();scrollTo(0,0)};
+addEventListener('popstate',ev=>{if(SKIPPOP){SKIPPOP=false;flushPop();return}
+  if($('#modal')){$('#modal').remove();return}
+  const st=ev.state;if(ME&&st&&st.s){SCR=st.s;ARG=st.a||null;render();scrollTo(0,0)}});
 function render(){
-  ({home:vHome,reports:vReports,more:vMore,today:vToday,report:vReport,att:vAtt,contacts:vContacts,emps:vEmps,req:vReq,inside:vInside,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
+  ({home:vHome,reports:vReports,more:vMore,today:vToday,report:vReport,att:vAtt,attemp:vAttEmp,codes:vCodes,stock:vStock,prod:vProd,contacts:vContacts,emps:vEmps,req:vReq,inside:vInside,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
   document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.t===TABOF()));
 }
 /* ===== home ===== */
@@ -205,7 +213,8 @@ function vHome(){
    <div class="st o" onclick="TODAYF='OUT';go('today')"><div><small>Today's Out</small><b>${tout}</b></div>${ico('truckout',40)}</div>
    <div class="st b" onclick="go('inside')"><div><small>Inside Factory</small><b>${ins.length}</b><small style="font-weight:500;font-size:11px">${insV} veh · ${insP} visitor</small></div>${ico('home',40)}</div>
    <div class="st r" onclick="go('pending')"><div><small>Pending</small><b>${pend.length}</b>${tp?`<small style="font-weight:500;font-size:11px">${tp} reports</small>`:''}</div>${ico('chart',40)}</div>
-   <div class="st p" onclick="go('req')"><div><small>Raw Material Request</small><b style="font-size:18px;margin-top:2px">${nReq?nReq+' pending order'+(nReq>1?'s':''):'No pending order'}</b></div>${ico('box',40)}</div>
+   <div class="st p" onclick="go('req')"><div><small>Raw Material Request</small><b>${nReq?nReq+' pending':'None pending'}</b></div>${ico('box',26)}</div>
+   <div class="st k" onclick="go('stock')"><div><small>Today's Stock</small><b>${DB.stock?dmy(DB.stock.ts)+' · '+stockMT().toFixed(2)+' MT':'Not entered'}</b></div>${ico('flask',26)}</div>
   </div>
   <div class="panel"><div class="ph2">${ico('truckin',22)} ENTRY REGISTER</div><div class="eb">
    <div class="ebtn d" onclick="openForm('IN')">${ico('truckin',44)}Vehicle IN</div>
@@ -221,12 +230,15 @@ function vReports(){const g=ME.role==='guard',tp=ents().filter(e=>e.type==='TST'
   $('#app').innerHTML=`<h3>📊 Reports</h3><div class="grid">
   <div class="hb" onclick="TODAYF='';go('today')"><span>${ico('chart',34)}</span>Day-wise Report</div>
   <div class="hb" onclick="go('list','TST')"><span>📋</span>Testing Report${tp?`<i>${tp}</i>`:''}</div>
+  <div class="hb" onclick="CQ='';go('codes')"><span>🧪</span>Sample Code Log</div>
   ${g?'':`<div class="hb" onclick="go('export')"><span>📤</span>Export Report</div><div class="hb" onclick="go('report')"><span>📨</span>Daily Report (WhatsApp)</div>`}</div>`}
 function vMore(){const open=ents().filter(e=>e.type==='REP'&&!e.retTs).length;
   $('#app').innerHTML=`<h3>⚙️ More</h3><div class="grid">
   <div class="hb" onclick="go('list','REP')"><span>${ico('wrench',34)}</span>Repair &amp; Maintenance${open?`<i>${open}</i>`:''}</div>
+  <div class="hb" onclick="go('prod')"><span>📊</span>Product-wise IN / OUT</div>
   <div class="hb" onclick="go('contacts')"><span>📇</span>Contact Details</div>
-  ${ME.role==='admin'?`<div class="hb" onclick="go('emps')"><span>👥</span>Employees</div>`:''}
+  ${ME.role!=='guard'?`<div class="hb" onclick="enablePush()"><span>🔔</span>Phone Notifications ON</div><div class="hb" onclick="testPush()"><span>✅</span>Test Notification</div>`:''}
+  ${ME.role==='admin'?`<div class="hb" onclick="go('emps')"><span>👥</span>Employee / Partner</div>`:''}
   ${ME.role!=='guard'?`<div class="hb" onclick="go('masters')"><span>🗂️</span>Masters</div>`:''}
   ${ME.role==='admin'?`<div class="hb" onclick="go('audit')"><span>🕘</span>Audit History</div>`:''}</div>`}
 /* ===== notifications (new entries / OUT from other phones) ===== */
@@ -250,6 +262,19 @@ function vToday(){
    return `<div class="card"><h3>${CFG[t].ic} ${ttl}: ${L.length}${t==='VIS'?'':' vehicle(s) · '+w.toFixed(3)+' MT'}</h3>${L.map(rowHtml).join('')||'<small>None</small>'}</div>`};
   $('#app').innerHTML=`<h3>📅 Day-wise Vehicles${TODAYF==='IN'?' – IN (Inward + Acid)':TODAYF==='OUT'?' – OUT (Outward)':''}</h3><div class="card"><label>Date</label><div class="row"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,-1)}')">◀</button><input type="date" value="${d}" onchange="go('today',this.value)"><button class="btn s" style="flex:0 0 auto" onclick="go('today','${dshift(d,1)}')">▶</button></div><button class="btn s w" onclick="go('today')">Today</button></div>`+(TODAYF==='OUT'?'':sec('IN','Inward')+sec('ACID','Acid'))+(TODAYF==='IN'?'':sec('OUT','Outward'))+(TODAYF?'':sec('VIS','Visitors'));
 }
+/* ===== phone push (works even when the app is closed) ===== */
+const VAPID='BA6eOK1EQPAfi9DkdfbDlt5LR9xzBXS0Yq7M8Run2KCY-CPseolQybTJ7DYykH34AV4y7A5nCP-BuIM3gjahlgk';
+const u8=b=>{const s=(b+'='.repeat((4-b.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/');return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function enablePush(silent){
+  const c=SC();if(!c){if(!silent)toast('CONNECT SYNC FIRST');return}
+  if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){if(!silent)alert('This phone/browser does not support push notifications. On iPhone, first add the app to the Home Screen.');return}
+  const perm=Notification.permission==='granted'?'granted':await Notification.requestPermission();if(perm!=='granted'){if(!silent)toast('NOTIFICATIONS NOT ALLOWED');return}
+  try{const reg=await navigator.serviceWorker.ready;const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
+    const row={key:'sub:'+DEVID,data:{sub:sub.toJSON(),name:ME.name,role:ME.role,dev:DEVID},updated_at:Date.now()};
+    const r=await fetch(c.url+'/rest/v1/kv?on_conflict=key',{method:'POST',headers:{...HD(c),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([row])});
+    if(!r.ok)throw new Error(await r.text());localStorage.setItem('dvg_push','1');if(!silent)toast('PHONE NOTIFICATIONS ON ✔')}
+  catch(e){if(!silent)alert('Push setup failed: '+(e.message||e))}}
+async function testPush(){try{const reg=await navigator.serviceWorker.ready;await reg.showNotification('DVG CHEMICALS',{body:'TEST – notifications are working on this phone',icon:'icon-192.png'})}catch(e){alert('Not allowed: '+e)}}
 /* ===== employees / attendance / requests / contacts ===== */
 const mins=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?+m[1]*60+ +m[2]:null};
 const t12=t=>{const m=mins(t);if(m==null)return'-';let h=Math.floor(m/60);const ap=h>=12?'PM':'AM';h=h%12||12;return pad(h)+':'+pad(m%60)+' '+ap};
@@ -259,11 +284,17 @@ const empOf=id=>DB.emps.find(x=>x.id===id);
 const attRec=(emp,day)=>DB.att.find(a=>a.id===emp+'_'+day);
 const openRec=emp=>{const n=Date.now();return DB.att.filter(a=>a.emp===emp&&a.inTs&&!a.outTs&&n-a.inTs<20*36e5).sort((a,b)=>b.inTs-a.inTs)[0]};
 const worked=a=>a&&a.inTs?(a.outTs||Date.now())-a.inTs:0;
-function dayStat(e,a){if(!a||!a.inTs)return'ABSENT';const m=new Date(a.inTs),tm=m.getHours()*60+m.getMinutes(),f=mins(e.from);
-  if(a.outTs&&worked(a)<dutyMin(e)*30000)return'HALF DAY';return(f!=null&&tm>f+15)?'LATE':'ON TIME'}
+const GR=()=>DB.grace||{in:15,out:15};
+function dayStat(e,a){if(!a||!a.inTs)return'ABSENT';const m=new Date(a.inTs),tm=m.getHours()*60+m.getMinutes(),f=mins(e.from),g=GR(),late=f!=null&&tm>f+g.in;
+  if(!a.outTs)return late?'LATE':'ON TIME';
+  const w=worked(a)/60000,d=dutyMin(e);
+  if(w>=d-(g.in+g.out))return late?'LATE':'ON TIME';
+  if(w>=d/2)return'HALF DAY';
+  return'ABSENT'}
 const pill=st=>`<span class="pill ${st==='ON TIME'?'g':st==='LATE'||st==='HALF DAY'?'o':st==='ABSENT'?'r':'m'}">${st}</span>`;
-function monthStats(e,ym){const now=new Date(),td=dstr(now),[y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate();let pr=0,ab=0,hf=0,lt=0,ms=0;
-  for(let d=1;d<=last;d++){const ds=ym+'-'+pad(d),a=attRec(e.id,ds);if(a&&a.inTs){pr++;ms+=worked(a);const st=dayStat(e,a);if(st==='HALF DAY')hf++;if(st==='LATE')lt++}
+function monthStats(e,ym){const td=dstr(Date.now()),[y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate();let pr=0,ab=0,hf=0,lt=0,ms=0;
+  for(let d=1;d<=last;d++){const ds=ym+'-'+pad(d),a=attRec(e.id,ds);
+   if(a&&a.inTs){ms+=worked(a);const st=dayStat(e,a);if(st==='HALF DAY')hf++;else if(st==='ABSENT')ab++;else{pr++;if(st==='LATE')lt++}}
    else if(ds<td&&ds>=dstr(e.cd||Date.now())&&new Date(ds+'T00:00:00').getDay()!==0)ab++}
   return{pr,ab,hf,lt,ms}}
 const dist=(a,b,c,d)=>{const t=x=>x*Math.PI/180,R=6371000,dl=t(c-a),dg=t(d-b),h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
@@ -318,53 +349,113 @@ function vAtt(){
 function vAttAdmin(){
   const d=ARG||dstr(Date.now()),ym=d.slice(0,7),L=DB.emps.filter(e=>!e.partner).sort((a,b)=>a.name.localeCompare(b.name));
   const rows=L.map(e=>{const a=attRec(e.id,d)||DB.att.find(x=>x.emp===e.id&&x.inTs&&!x.outTs&&dstr(x.inTs)!==d&&d===dstr(Date.now())&&Date.now()-x.inTs<20*36e5);return{e,a,st:dayStat(e,a)}});
-  const pr=rows.filter(r=>r.a&&r.a.inTs).length;
+  const pr=rows.filter(r=>r.st!=='ABSENT').length;
   $('#app').innerHTML=`<h3>🕒 Attendance</h3><div class="card"><div class="row"><button class="btn s" style="flex:0 0 auto" onclick="go('att','${dshift(d,-1)}')">◀</button><input type="date" value="${d}" onchange="go('att',this.value)"><button class="btn s" style="flex:0 0 auto" onclick="go('att','${dshift(d,1)}')">▶</button></div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:10px"><div><b style="font-size:24px;color:#1b7a3d">${pr}</b><small>Present</small></div><div><b style="font-size:24px;color:#c0392b">${L.length-pr}</b><small>Absent</small></div><div><b style="font-size:24px;color:#d98200">${rows.filter(r=>r.st==='LATE').length}</b><small>Late</small></div></div></div>
-  <div class="card"><h3>${dmy(d+'T00:00:00')}</h3>${rows.map(({e,a,st})=>`<div class="item" style="gap:10px;align-items:center">${avatar(e,40)}<div style="flex:1"><b>${esc(e.name)}</b> ${pill(st)}<small>${esc(e.desig||'')} · Duty ${t12(e.from)} – ${t12(e.to)}</small><small>IN ${a&&a.inTs?hm(new Date(a.inTs)):'--'} · OUT ${a&&a.outTs?hm(new Date(a.outTs)):'--'} · ${a&&a.inTs?fh(worked(a))+' HRS':''}</small>${a&&a.inTs?`<small>${locTag(a.inLoc)}${a.outTs?' &nbsp; OUT: '+locTag(a.outLoc):''}</small>`:''}</div></div>`).join('')||'<small>No employees added. Add them in More → Employees.</small>'}</div>
-  <div class="card"><h3>Month summary (${ym})</h3><table class="act"><tr><th>Name</th><th>Present</th><th>Late</th><th>Half</th><th>Absent</th><th>Hours</th></tr>${L.map(e=>{const m=monthStats(e,ym);return`<tr><td><b>${esc(e.name)}</b></td><td>${m.pr}</td><td>${m.lt}</td><td>${m.hf}</td><td>${m.ab}</td><td>${fh(m.ms)}</td></tr>`}).join('')}</table></div>`}
+  <div class="card"><h3>${dmy(d+'T00:00:00')}</h3>${rows.map(({e,a,st})=>`<div class="item" onclick="go('attemp','${e.id}|${ym}')" style="gap:10px;align-items:center;cursor:pointer">${avatar(e,40)}<div style="flex:1"><b>${esc(e.name)}</b> ${rolePill(e)} ${pill(st)}<small>Duty ${t12(e.from)} – ${t12(e.to)}</small><small>IN ${a&&a.inTs?hm(new Date(a.inTs)):'--'} · OUT ${a&&a.outTs?hm(new Date(a.outTs)):'--'} · ${a&&a.inTs?fh(worked(a))+' HRS':''}</small>${a&&a.inTs?`<small>${locTag(a.inLoc)}${a.outTs?' &nbsp; OUT: '+locTag(a.outLoc):''}</small>`:''}</div></div>`).join('')||'<small>No employees added. Add them in More → Employees.</small>'}</div>
+  <div class="card"><h3>Month summary (${ym})</h3><table class="act"><tr><th>Name</th><th>Present</th><th>Late</th><th>Half</th><th>Absent</th><th>Hours</th></tr>${L.map(e=>{const m=monthStats(e,ym);return`<tr><td onclick="go('attemp','${e.id}|${ym}')" style="cursor:pointer"><b>${esc(e.name)} ›</b></td><td>${m.pr}</td><td>${m.lt}</td><td>${m.hf}</td><td>${m.ab}</td><td>${fh(m.ms)}</td></tr>`}).join('')}</table></div>`}
+const rolePill=e=>`<span class="pill g" style="background:#e8f5ec;border:1px solid #b7dcc3">${esc(e.partner?'PARTNER':(e.desig||'STAFF'))}</span>`;
 const avatar=(e,z)=>e.photo?`<img src="${e.photo}" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:0 0 auto">`:`<div style="width:${z}px;height:${z}px;border-radius:50%;background:var(--gl);color:var(--gd);display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto">${esc((e.name||'?')[0])}</div>`;
+const mshift=(ym,n)=>{const [y,m]=ym.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+function vAttEmp(){if(ME.role!=='admin')return go('home');
+  const [id,ym0]=(ARG||'').split('|'),e=empOf(id);if(!e)return go('att');const ym=ym0||dstr(Date.now()).slice(0,7),td=dstr(Date.now()),[y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate(),ms=monthStats(e,ym);
+  const days=[];for(let d=last;d>=1;d--){const ds=ym+'-'+pad(d);if(ds>td)continue;days.push(ds)}
+  const rows=days.map(ds=>{const a=attRec(e.id,ds),dow=new Date(ds+'T00:00:00').getDay(),st=a&&a.inTs?dayStat(e,a):(dow===0?'WEEKLY OFF':ds>=dstr(e.cd||Date.now())?'ABSENT':'-');
+    return `<tr><td>${pad(+ds.slice(8))}-${ds.slice(5,7)}-${ds.slice(0,4)}<br><small>${['SUN','MON','TUE','WED','THU','FRI','SAT'][dow]}</small></td><td>${a&&a.inTs?hm(new Date(a.inTs)):'--'}</td><td>${a&&a.outTs?hm(new Date(a.outTs)):'--'}</td><td>${a&&a.inTs?fh(worked(a)):'--'}</td><td>${pill(st)}</td><td style="font-size:11px">${a&&a.inTs?'IN: '+locTag(a.inLoc)+(a.outTs?'<br>OUT: '+locTag(a.outLoc):''):''}</td></tr>`}).join('');
+  $('#app').innerHTML=`<div class="card" style="display:flex;gap:12px;align-items:center">${avatar(e,56)}<div><b style="font-size:17px">${esc(e.name)}</b> ${rolePill(e)}<small>${esc(e.mob||'')} · Duty ${t12(e.from)} – ${t12(e.to)}</small></div></div>
+  <div class="card"><div class="row"><button class="btn s" style="flex:0 0 auto" onclick="go('attemp','${e.id}|${mshift(ym,-1)}')">◀</button><div style="align-self:center;text-align:center;font-weight:800">${new Date(y,m-1,1).toLocaleString('en-GB',{month:'long',year:'numeric'}).toUpperCase()}</div><button class="btn s" style="flex:0 0 auto" onclick="go('attemp','${e.id}|${mshift(ym,1)}')">▶</button></div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);text-align:center;margin-top:10px"><div><b style="font-size:20px;color:#1b7a3d">${ms.pr}</b><small>Present</small></div><div><b style="font-size:20px;color:#c0392b">${ms.ab}</b><small>Absent</small></div><div><b style="font-size:20px;color:#d98200">${ms.hf}</b><small>Half</small></div><div><b style="font-size:20px;color:#d98200">${ms.lt}</b><small>Late</small></div><div><b style="font-size:16px;color:#18467a">${fh(ms.ms)}</b><small>Hours</small></div></div></div>
+  <div class="card" style="overflow-x:auto"><h3>Day-wise history</h3><table class="act"><tr><th>Date</th><th>In</th><th>Out</th><th>Hours</th><th>Status</th><th>Location</th></tr>${rows||'<tr><td colspan="6"><small>No days</small></td></tr>'}</table></div>`}
 /* employees (admin) */
 let EPH=null;
 function vEmps(){if(ME.role!=='admin')return go('home');
-  $('#app').innerHTML=`<div class="row" style="margin-bottom:10px"><h3 style="align-self:center">👥 Employees (${DB.emps.length})</h3><button class="btn" style="flex:0 0 auto" onclick="empForm('')">+ Add</button></div>`+(DB.emps.map(e=>`<div class="card" onclick="empForm('${e.id}')" style="display:flex;gap:12px;align-items:center;cursor:pointer">${avatar(e,48)}<div><b>${esc(e.name)}</b>${e.partner?' <span class="tag">PARTNER</span>':''}<small>${esc(e.desig||'')} · ${esc(e.mob||'-')}</small><small>Duty ${t12(e.from)} – ${t12(e.to)} · Login PIN: ${esc(e.pin||'')}</small></div></div>`).join('')||'<div class="card"><small>No employees yet. Tap + Add.</small></div>')}
+  $('#app').innerHTML=`<div class="row" style="margin-bottom:10px"><h3 style="align-self:center">👥 Employee / Partner (${DB.emps.length})</h3><button class="btn" style="flex:0 0 auto" onclick="empForm('')">+ Add</button></div>`+(DB.emps.map(e=>`<div class="card" onclick="empForm('${e.id}')" style="display:flex;gap:12px;align-items:center;cursor:pointer">${avatar(e,48)}<div><b>${esc(e.name)}</b> ${rolePill(e)}<small>${esc(e.mob||'-')}${e.partner?'':' · Duty '+t12(e.from)+' – '+t12(e.to)}</small><small>Login PIN: ${esc(e.pin||'')}</small></div></div>`).join('')||'<div class="card"><small>No employees yet. Tap + Add.</small></div>')}
 function empForm(id){const e=id?empOf(id):{};EPH=null;
   modal(`<h3>${id?'Edit':'Add'} Employee / Partner</h3><label>Type</label><select id="e_t"><option value="S">STAFF</option><option value="P" ${e.partner?'selected':''}>PARTNER</option></select>
   <label>Name *</label><input id="e_n" value="${esc(e.name||'')}"><label>Designation (SUPERVISOR, GUARD, OFFICE BOY…)</label><input id="e_d" list="dl_des" value="${esc(e.desig||'')}"><datalist id="dl_des"><option value="SUPERVISOR"><option value="GUARD"><option value="OFFICE BOY"><option value="ACCOUNTANT"><option value="MANAGER"><option value="OPERATOR"><option value="PARTNER"></datalist>
   <label>Mobile</label><input id="e_m" type="tel" inputmode="numeric" maxlength="10" data-mob value="${esc(e.mob||'')}"><label>Email</label><input id="e_e" type="email" data-raw value="${esc(e.email||'')}">
-  <div class="row"><div><label>Duty from</label><input id="e_f" type="time" value="${esc(e.from||'08:00')}"></div><div><label>Duty to</label><input id="e_to" type="time" value="${esc(e.to||'20:00')}"></div></div>
+  <div class="row" id="e_duty" ${e.partner?'style="display:none"':''}><div><label>Duty from</label><input id="e_f" type="time" value="${esc(e.from||'08:00')}"></div><div><label>Duty to</label><input id="e_to" type="time" value="${esc(e.to||'20:00')}"></div></div>
   <label>Login PIN * (employee logs in with name + this PIN)</label><input id="e_p" data-raw inputmode="numeric" value="${esc(e.pin||'')}">
-  <label>Photo</label><input type="file" id="e_ph" accept="image/*" capture="user"><img id="e_pv" class="ph" ${e.photo?`src="${e.photo}"`:'style="display:none"'}>
+  <label>Photo</label><input type="file" id="e_ph" accept="image/*"><img id="e_pv" class="ph" ${e.photo?`src="${e.photo}"`:'style="display:none"'}>
   <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveEmp('${id}')">Save</button></div>${id?`<button class="btn d w" onclick="delEmp('${id}')">Remove</button>`:''}`);
+  $('#e_t').onchange=()=>{$('#e_duty').style.display=$('#e_t').value==='P'?'none':''};
   $('#e_ph').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;EPH=await shrink(f,200);const i=$('#e_pv');i.src=EPH;i.style.display=''}}
+function setAv(){const av=$('#av'),em=ME&&ME.empId&&empOf(ME.empId);if(em){av.innerHTML=avatar(em,34);av.style.display=''}else av.style.display='none'}
+function profilePhoto(){const em=ME&&ME.empId&&empOf(ME.empId);if(!em)return;EPH=null;
+  modal(`<h3>📷 My photo</h3><div style="text-align:center;margin:10px 0">${avatar(em,110)}</div><label>Choose a photo from gallery or camera</label><input type="file" id="pp_f" accept="image/*"><img id="pp_v" class="ph" style="display:none">
+  <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveProfilePhoto()">Save</button></div>`);
+  $('#pp_f').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;EPH=await shrink(f,200);const i=$('#pp_v');i.src=EPH;i.style.display=''}}
+async function saveProfilePhoto(){const em=empOf(ME.empId);if(!EPH)return toast('CHOOSE A PHOTO FIRST');em.photo=EPH;log('PHOTO',em.name);mChanged();await save();closeM();setAv();sync();toast('PHOTO SAVED ✔')}
 async function saveEmp(id){
   const n=U($('#e_n').value.trim()),pin=$('#e_p').value.trim(),m=$('#e_m').value.replace(/\D/g,'');
   if(!n)return toast('NAME REQUIRED');if(m&&m.length!==10)return toast('MOBILE MUST BE 10 DIGITS');if(pin.length<4)return toast('PIN – MINIMUM 4 DIGITS');
   if(DB.users.some(x=>U(x.name)===n)||DB.emps.some(x=>x.id!==id&&U(x.name)===n))return toast('THIS NAME ALREADY EXISTS');
   let e=id&&empOf(id);if(!e){e={id:uid(),cd:Date.now()};DB.emps.push(e)}
-  Object.assign(e,{name:n,desig:U($('#e_d').value.trim())||($('#e_t').value==='P'?'PARTNER':''),mob:m,email:$('#e_e').value.trim().toLowerCase(),from:$('#e_f').value,to:$('#e_to').value,pin,partner:$('#e_t').value==='P'});
+  Object.assign(e,{name:n,desig:U($('#e_d').value.trim())||($('#e_t').value==='P'?'PARTNER':''),mob:m,email:$('#e_e').value.trim().toLowerCase(),from:$('#e_t').value==='P'?'':$('#e_f').value,to:$('#e_t').value==='P'?'':$('#e_to').value,pin,partner:$('#e_t').value==='P'});
   if(EPH)e.photo=EPH;log('EMPLOYEE',n);mChanged();await save();closeM();vEmps();sync()}
 async function delEmp(id){const e=empOf(id);if(!e||!confirm('Remove '+e.name+'?'))return;DB.emps=DB.emps.filter(x=>x.id!==id);log('EMPLOYEE REMOVE',e.name);mChanged();await save();closeM();vEmps();sync()}
 /* contact details */
 function vContacts(){const t=ARG;
   if(!t){$('#app').innerHTML=`<h3>📇 Contact Details</h3><div class="grid"><div class="hb" onclick="go('contacts','P')"><span>🤝</span>Partner</div><div class="hb" onclick="go('contacts','S')"><span>👥</span>Staff</div></div>`;return}
   const L=DB.emps.filter(e=>!!e.partner===(t==='P')).sort((a,b)=>a.name.localeCompare(b.name));
-  $('#app').innerHTML=`<h3>${t==='P'?'🤝 Partners':'👥 Staff'} (${L.length})</h3>`+(L.map(e=>`<div class="card" style="display:flex;gap:12px;align-items:center">${avatar(e,52)}<div style="flex:1"><b>${esc(e.name)}</b><small>${esc(e.desig||'')}</small><div style="font-size:17px;font-weight:700;margin:3px 0">${esc(e.mob||'-')}</div>${e.mob?`<div style="display:flex;gap:14px;margin-top:6px"><a class="cb c" href="tel:+91${e.mob}">${ico('phone',22)}</a><a class="cb w" href="https://wa.me/91${e.mob}" target="_blank">${ico('chat',22)}</a></div>`:''}</div></div>`).join('')||'<div class="card"><small>None added yet</small></div>')}
+  $('#app').innerHTML=`<h3>${t==='P'?'🤝 Partners':'👥 Staff'} (${L.length})</h3>`+(L.map(e=>`<div class="card" style="display:flex;gap:12px;align-items:center">${avatar(e,52)}<div style="flex:1"><b>${esc(e.name)}</b> ${rolePill(e)}<div style="font-size:17px;font-weight:700;margin:3px 0">${esc(e.mob||'-')}</div>${e.mob?`<div style="display:flex;gap:14px;margin-top:6px"><a class="cb c" href="tel:+91${e.mob}">${ico('phone',22)}</a><a class="cb w" href="https://wa.me/91${e.mob}" target="_blank">${ico('chat',22)}</a></div>`:''}</div></div>`).join('')||'<div class="card"><small>None added yet</small></div>')}
 /* raw material requests */
-function vReq(){const open=DB.reqs.filter(r=>!r.fwd).sort((a,b)=>b.ts-a.ts),done=DB.reqs.filter(r=>r.fwd).sort((a,b)=>b.fwdTs-a.fwdTs).slice(0,15),canF=ME.role!=='guard';
+function vReq(){const open=DB.reqs.filter(r=>!r.fwd).sort((a,b)=>b.ts-a.ts),done=DB.reqs.slice().sort((a,b)=>b.ts-a.ts),canF=ME.role!=='guard';
   const mats=DB.materials.filter(m=>m.dir==='IN').map(m=>m.name).sort((a,b)=>a.localeCompare(b));
   const row=(r,f)=>`<div class="item"><div><b>${esc(r.mat)}</b> <span class="pill ${r.days<=2?'r':'o'}">${r.days} DAY${r.days==1?'':'S'} LEFT</span><small>${esc(r.by)} · ${tstr(r.ts)}${r.note?' · '+esc(r.note):''}</small>${r.fwd?`<small>ORDER FORWARDED ${tstr(r.fwdTs)} · ${esc(r.fwdBy||'')}</small>`:''}</div>${f&&canF?`<button class="btn o" style="flex:0 0 auto" onclick="fwdReq('${r.id}')">Order Forwarded</button>`:''}</div>`;
   $('#app').innerHTML=`<h3>📦 Raw Material Request</h3><div class="card"><label>Raw material *</label><select id="rq_m"><option value="">-- select --</option>${mats.map(n=>`<option>${esc(n)}</option>`).join('')}</select>
   <label>Stock left for how many days? *</label><input id="rq_d" type="number" inputmode="numeric" min="0" placeholder="DAYS"><div class="chips">${[1,2,3,4,5,7,10].map(n=>`<span onclick="$('#rq_d').value=${n}">${n} DAY${n>1?'S':''}</span>`).join('')}</div>
   <label>Remark (optional)</label><input id="rq_n"><button class="btn w" onclick="saveReq()">Send Request</button></div>
   <div class="card"><h3>Pending orders (${open.length})</h3>${open.map(r=>row(r,1)).join('')||'<small>No pending order ✅</small>'}</div>
-  <div class="card"><h3>Order forwarded (latest 15)</h3>${done.map(r=>row(r,0)).join('')||'<small>None</small>'}</div>`}
+  <div class="card" style="overflow-x:auto"><h3>Request log (all)</h3><table class="act"><tr><th>Date &amp; Time</th><th>Material</th><th>Days left</th><th>By</th><th>Status</th></tr>${done.map(r=>`<tr><td>${dmy(r.ts)}<br>${hm(new Date(r.ts))}</td><td><b>${esc(r.mat)}</b>${r.note?'<br><small>'+esc(r.note)+'</small>':''}</td><td>${r.days}</td><td>${esc(r.by)}</td><td>${r.fwd?'<span class="pill g">FORWARDED</span><br><small>'+tstr(r.fwdTs)+'<br>'+esc(r.fwdBy||'')+'</small>':'<span class="pill o">PENDING</span>'}</td></tr>`).join('')||'<tr><td colspan="5"><small>None</small></td></tr>'}</table></div>`}
 async function saveReq(){const mat=$('#rq_m').value,days=$('#rq_d').value;if(!mat)return toast('SELECT RAW MATERIAL');if(days==='')return toast('ENTER DAYS LEFT');
   const r={id:uid(),mat,days:+days,note:U($('#rq_n').value.trim()),by:ME.name,dev:DEVID,ts:Date.now(),u:Date.now()};DB.reqs.push(r);mark('r:'+r.id);log('REQUEST',mat,days+' DAY(S) LEFT');await save();toast('REQUEST SENT ✔');vReq();sync()}
 async function fwdReq(id){const r=DB.reqs.find(x=>x.id===id);if(!r||!confirm('Order forwarded for '+r.mat+'?'))return;r.fwd=1;r.fwdTs=Date.now();r.fwdBy=ME.name;r.u=Date.now();mark('r:'+r.id);log('REQUEST FWD',r.mat);await save();vReq();sync()}
 function vInside(){const L=ents().filter(inside).sort((a,b)=>(b.inTs||0)-(a.inTs||0));$('#app').innerHTML=`<h3>🏭 Inside Factory (${L.length})</h3><div class="card">${L.map(rowHtml).join('')||'<small>None</small>'}</div>`}
+async function saveGrace(){DB.grace={in:Math.max(0,+$('#g_i').value||0),out:Math.max(0,+$('#g_o').value||0)};log('GRACE','-');mChanged();await save();toast('SAVED ✔');sync()}
 async function setFac(){toast('GETTING LOCATION…');const l=await new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)}),()=>r(null),{enableHighAccuracy:true,timeout:15000}):r(null));
   if(!l)return toast('LOCATION NOT AVAILABLE – ALLOW LOCATION');DB.fac={lat:l.lat,lng:l.lng,r:200};log('FACTORY LOCATION','-');mChanged();await save();vMasters();sync()}
+/* ===== today's stock ===== */
+const STOCK_ITEMS=['ZINC','IRON POWDER','COPPER','LOW COPPER','DCP','DVG BAG','DUST'];
+const stockMT=()=>DB.stock?STOCK_ITEMS.reduce((a,k)=>a+(+DB.stock.items[k]||0)*0.05,0):0;
+function stkCalc(){let t=0;STOCK_ITEMS.forEach((k,i)=>{const v=+$('#stk_'+i).value||0;$('#stm_'+i).textContent=(v*0.05).toFixed(2)+' MT';t+=v*0.05});$('#stk_t').textContent=t.toFixed(2)+' MT'}
+function vStock(){const st=DB.stock,canS=!ME.partner,td=dstr(Date.now());
+  $('#app').innerHTML=`<h3>📦 Today's Stock</h3>
+  <div class="card">${st?`<b>Stock entered on ${dmy(st.ts)} ${hm(new Date(st.ts))}</b><small>by ${esc(st.by)}</small>${st.day!==td?'<div class="alert" style="margin:8px 0 0;background:#fff1da;border-color:#f0cf93;color:#8a5600">Not updated today</div>':''}
+   <table class="act" style="margin-top:8px"><tr><th>Product</th><th>Bags</th><th>MT</th></tr>${STOCK_ITEMS.map(k=>`<tr><td><b>${k}</b></td><td>${+st.items[k]||0}</td><td>${((+st.items[k]||0)*0.05).toFixed(2)}</td></tr>`).join('')}<tr><td><b>TOTAL</b></td><td><b>${STOCK_ITEMS.reduce((a,k)=>a+(+st.items[k]||0),0)}</b></td><td><b>${stockMT().toFixed(2)}</b></td></tr></table>`:'<small>No stock entered yet</small>'}</div>
+  ${canS?`<div class="card"><h3>Enter today's stock</h3><small>Number of bags (1 bag = 50 kg). MT is calculated automatically.</small>${STOCK_ITEMS.map((k,i)=>`<div class="row" style="align-items:center;margin-top:8px"><div style="flex:1.2"><b>${k}</b></div><input id="stk_${i}" type="number" inputmode="numeric" min="0" placeholder="BAGS" value="${st&&st.items[k]!=null?st.items[k]:''}" oninput="stkCalc()" style="flex:1"><div id="stm_${i}" style="flex:1;text-align:right;font-weight:700;color:var(--gd)">0.00 MT</div></div>`).join('')}
+   <div class="row" style="margin-top:10px"><div><b>TOTAL</b></div><div id="stk_t" style="text-align:right;font-weight:800;color:var(--gd)">0.00 MT</div></div><button class="btn w" onclick="saveStock()">Save stock</button></div>`:''}`;
+  if(canS)stkCalc()}
+async function saveStock(){const items={};STOCK_ITEMS.forEach((k,i)=>{items[k]=+$('#stk_'+i).value||0});const n=Date.now();
+  DB.stock={day:dstr(n),items,by:ME.name,ts:n,u:n};mark('k:stock');log('STOCK','-',stockMT().toFixed(2)+' MT');await save();toast('STOCK SAVED ✔');vStock();sync()}
+/* ===== sample code log ===== */
+let CQ='';
+function vCodes(){const q=U(CQ).trim();
+  const T=ents().filter(e=>e.type==='TST'),L=T.filter(e=>e.code&&(!q||U(e.code+' '+(e.party||'')+' '+(e.veh||'')+' '+(e.mat||'')).includes(q))).sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true})||((a.ts||0)-(b.ts||0)));
+  const nc=T.filter(e=>!e.code).length,v=x=>(x===''||x==null)?'-':x;
+  $('#app').innerHTML=`<h3>🧪 Sample Code Log</h3><div class="card"><input id="cq" placeholder="Search sample code / party / vehicle" value="${esc(CQ)}" onchange="CQ=this.value;vCodes()">${nc?`<small class="miss">${nc} test entr${nc>1?'ies have':'y has'} no sample code yet</small>`:''}</div>
+  <div class="card" style="overflow-x:auto"><table class="act xl"><tr><th>Code</th><th>Date</th><th>Party</th><th>Vehicle</th><th>Material</th><th>Wt MT</th><th>Zinc</th><th>Copper</th><th>Moist.</th></tr>
+  ${L.map(e=>`<tr onclick="detail('${e.id}')"><td><b>${esc(e.code)}</b></td><td>${dmy(e.ts)}</td><td>${esc(e.party||'-')}</td><td>${esc(e.veh||'-')}</td><td>${esc(e.mat||'')}</td><td>${v(e.wt)}</td><td>${v(e.zinc)}</td><td>${v(e.copper)}</td><td>${v(e.moist)}</td></tr>`).join('')||'<tr><td colspan="9"><small>No entries</small></td></tr>'}</table></div>`}
+/* ===== product-wise IN / OUT ledger ===== */
+let PSEL=new Set(),PFROM='',PTO='',PSORT='asc',PLIST=[];
+const pDir=e=>e.type==='OUT'?'OUT':'IN',pWt=e=>pDir(e)==='IN'&&e.type==='IN'?(e.cwt||e.pwt):e.wt;
+function prodList(){const m=new Set(DB.materials.map(x=>U(x.name)));m.add(ACID_MAT);ents().filter(e=>VEH.includes(e.type)&&e.mat).forEach(e=>m.add(U(e.mat)));return[...m].sort((a,b)=>a.localeCompare(b))}
+function pToggle(i){const n=PLIST[i];PSEL.has(n)?PSEL.delete(n):PSEL.add(n);vProd()}
+function pView(){return ents().filter(e=>VEH.includes(e.type)&&e.mat&&PSEL.has(U(e.mat))&&(!PFROM||dstr(e.inTs)>=PFROM)&&(!PTO||dstr(e.inTs)<=PTO)).sort((a,b)=>PSORT==='asc'?a.inTs-b.inTs:b.inTs-a.inTs)}
+function vProd(){PLIST=prodList();const V=ents().filter(e=>VEH.includes(e.type)&&e.mat),cnt=n=>V.filter(e=>U(e.mat)===n).length;
+  const L=PSEL.size?pView():[];let ti=0,to=0,lastM='';
+  const rows=L.map(e=>{const w=+pWt(e)||0;pDir(e)==='IN'?ti+=w:to+=w;const mo=new Date(e.inTs).toLocaleString('en-GB',{month:'long',year:'numeric'}).toUpperCase();let h='';if(mo!==lastM){lastM=mo;h=`<tr><td colspan="9" style="background:var(--gl);font-weight:800;color:var(--gd)">${mo}</td></tr>`}
+    return h+`<tr onclick="detail('${e.id}')"><td>${dmy(e.inTs)}</td><td>${hm(new Date(e.inTs))}</td><td><span class="dir ${pDir(e)==='IN'?'in':'out'}">${pDir(e)}</span></td><td>${esc(e.mat)}</td><td><b>${esc(e.veh||'-')}</b></td><td>${esc(e.party||'-')}</td><td>${esc(e.bill||e.manifest||'')}</td><td>${e.pwt||''}</td><td>${w||''}</td></tr>`}).join('');
+  $('#app').innerHTML=`<h3>📊 Product-wise IN / OUT</h3><div class="card"><small>Tick one or more products</small><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${PLIST.map((n,i)=>`<label style="display:flex;align-items:center;gap:6px;background:${PSEL.has(n)?'#d9f0e0':'#fff'};border:1px solid var(--b);border-radius:10px;padding:6px 10px;margin:0;color:var(--t);font-size:13px"><input type="checkbox" style="width:auto" ${PSEL.has(n)?'checked':''} onchange="pToggle(${i})"> <b>${esc(n)}</b> <small>(${cnt(n)})</small></label>`).join('')}</div>
+  <div class="row" style="margin-top:8px"><button class="btn s" onclick="PSEL=new Set(PLIST.filter(n=>cntP(n)));vProd()">All</button><button class="btn s" onclick="PSEL=new Set();vProd()">Clear</button></div>
+  <div class="row"><div><label>From</label><input type="date" value="${PFROM}" onchange="PFROM=this.value;vProd()"></div><div><label>To</label><input type="date" value="${PTO}" onchange="PTO=this.value;vProd()"></div></div>
+  <label>Sort by date</label><select onchange="PSORT=this.value;vProd()"><option value="asc" ${PSORT==='asc'?'selected':''}>Oldest first (date wise)</option><option value="desc" ${PSORT==='desc'?'selected':''}>Newest first</option></select></div>
+  ${PSEL.size?`<div class="card" style="overflow-x:auto"><div class="row" style="margin-bottom:6px"><b style="align-self:center">${L.length} vehicles · IN ${ti.toFixed(3)} MT · OUT ${to.toFixed(3)} MT</b><button class="btn s" style="flex:0 0 auto" onclick="pCsv()">⬇ Excel</button></div>
+  <table class="act xl"><tr><th>Date</th><th>Time</th><th>IN/OUT</th><th>Product</th><th>Vehicle</th><th>Party</th><th>Bill / Manifest</th><th>Party Wt</th><th>Weight MT</th></tr>${rows||'<tr><td colspan="9"><small>No vehicles</small></td></tr>'}</table></div>`:'<div class="card"><small>Select a product to see all its vehicles, date wise.</small></div>'}`}
+const cntP=n=>ents().filter(e=>VEH.includes(e.type)&&e.mat&&U(e.mat)===n).length;
+function pCsv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',H=['Date','Time','IN/OUT','Product','Vehicle No.','Party','Bill / Manifest No.','Party Weight (MT)','Weight (MT)','Driver','Mobile'];
+  const R2=pView().map(e=>[dmy(e.inTs),hm(new Date(e.inTs)),pDir(e),e.mat,e.veh,e.party,e.bill||e.manifest||'',e.pwt||'',pWt(e)||'',e.drv||'',e.mob||'']);
+  dl('DVG_PRODUCT_WISE.csv','\ufeff'+[H,...R2].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')}
 /* ===== pending ===== */
 function vPending(){
   const L=ents().filter(isPending).sort((a,b)=>(b.inTs||b.ts)-(a.inTs||a.ts));
@@ -386,7 +477,7 @@ function vList(){
   const lbl={REP:'Item OUT (for repair)',VIS:'New Visitor IN',TST:'New test entry'}[t];
   const q=(window.TQ||'').toLowerCase();if(q){const f=e=>(title(e)+' '+sub(e)).toLowerCase().includes(q);open.splice(0,open.length,...open.filter(f));done.splice(0,done.length,...done.filter(f))}
   $('#app').innerHTML=`<div class="row" style="margin-bottom:10px"><h3 style="flex:2;align-self:center">${c.ic} ${c.title}</h3>${t==='TST'?'':`<button class="btn" onclick="openForm('${t}')">+ ${lbl}</button>`}</div>
-  <input id="tq" placeholder="Search party / vehicle / material" value="${esc(window.TQ||'')}" onchange="window.TQ=this.value;vList()" style="margin-bottom:10px">
+  ${t==='TST'?`<button class="btn s w" style="margin:0 0 10px" onclick="CQ='';go('codes')">🧪 Sample Code wise log ›</button>`:''}<input id="tq" placeholder="Search party / vehicle / material" value="${esc(window.TQ||'')}" onchange="window.TQ=this.value;vList()" style="margin-bottom:10px">
   <div class="card"><h3>${t==='REP'?'Open (not returned)':t==='VIS'?'Inside':'Reports pending'} (${open.length})</h3>${open.map(rowHtml).join('')||'<small>None</small>'}</div>
   <div class="card"><h3>${t==='TST'?'Completed':'Closed'} (latest 60)</h3>${done.map(rowHtml).join('')||'<small>None</small>'}</div>`;
 }
@@ -428,8 +519,8 @@ async function saveForm(){
   if(e.isNew){delete e.isNew;e.no=newNo(e);e.by=ME.name;DB.entries.unshift(e);log('ADD',noOf(e),title(e))}else log('EDIT',noOf(e),'before: '+before.slice(0,400));
   if(VEH.includes(e.type)){
     const has=testsOf(e.mat).length>0,t=e.testId&&DB.entries.find(x=>x.id===e.testId);
-    if(has&&!t){const n={id:uid(),type:'TST',ts:e.inTs,mat:e.mat,party:e.party,veh:e.veh,ref:e.id,zinc:'',copper:'',moist:'',ph:{}};n.no=newNo(n);n.by=ME.name;n.u=Date.now();DB.entries.unshift(n);mark('e:'+n.id);e.testId=n.id;log('ADD',noOf(n),'auto test entry')}
-    else if(t){if(has){Object.assign(t,{mat:e.mat,party:e.party,veh:e.veh,ts:e.inTs,u:Date.now()});mark('e:'+t.id)}else if(!t.zinc&&!t.copper&&!t.moist){t.del=1;t.u=Date.now();mark('e:'+t.id)}}
+    if(has&&!t){const n={id:uid(),type:'TST',ts:e.inTs,mat:e.mat,party:e.party,veh:e.veh,wt:(e.cwt||e.pwt||e.wt||''),code:'',ref:e.id,zinc:'',copper:'',moist:'',ph:{}};n.no=newNo(n);n.by=ME.name;n.u=Date.now();DB.entries.unshift(n);mark('e:'+n.id);e.testId=n.id;log('ADD',noOf(n),'auto test entry')}
+    else if(t){if(has){Object.assign(t,{mat:e.mat,party:e.party,veh:e.veh,wt:(e.cwt||e.pwt||e.wt||t.wt||''),ts:e.inTs,u:Date.now()});mark('e:'+t.id)}else if(!t.zinc&&!t.copper&&!t.moist){t.del=1;t.u=Date.now();mark('e:'+t.id)}}
   }
   e.u=Date.now();mark('e:'+e.id);
   await save();closeM();toast(isPending(e)?'Saved – pending':'Saved ✔');render();sync();
@@ -491,7 +582,7 @@ function vMasters(){
   $('#app').innerHTML=`<div class="card"><div class="row"><h3 style="align-self:center">Inward materials</h3><button class="btn" onclick="matForm('','IN')">+ Add</button></div>${ml('IN').map(mrow).join('')}</div>
   <div class="card"><div class="row"><h3 style="align-self:center">Outward materials</h3><button class="btn" onclick="matForm('','OUT')">+ Add</button></div>${ml('OUT').map(mrow).join('')}</div>
   <div class="card"><h3>Parties / Suppliers (${DB.parties.length})</h3><small>Added automatically when you type a new name in an entry.</small>${DB.parties.map((p,i)=>`<div class="item" onclick="partyEdit(${i})"><span>${esc(p)}</span></div>`).join('')}</div>
-  ${ME.role==='admin'?`<div class="card"><h3>☁ Sync</h3><small>${SC()?'Connected to cloud database':'Not connected – data stays only on this phone'}</small><button class="btn s w" onclick="syncSetup()">Sync settings / share setup code</button></div><div class="card"><h3>📍 Factory location (attendance check)</h3><small>${DB.fac?'Saved: '+DB.fac.lat+', '+DB.fac.lng+' · radius '+DB.fac.r+' m':'Not set – punch location will not be checked against the factory'}</small><button class="btn s w" onclick="setFac()">Set to my current location (stand at the gate)</button></div><div class="card"><h3>Users & PIN</h3><div class="row" style="margin-bottom:6px"><small style="align-self:center">Tap a user to rename / change PIN / remove</small><button class="btn" style="flex:0 0 auto" onclick="userForm(-1)">+ Add user</button></div>${DB.users.map((u,i)=>`<div class="item" onclick="userForm(${i})"><span>${esc(u.name)} (${U(u.role)})</span><small>${u.pin?'PIN set':'no PIN'}</small></div>`).join('')}</div>
+  ${ME.role==='admin'?`<div class="card"><h3>☁ Sync</h3><small>${SC()?'Connected to cloud database':'Not connected – data stays only on this phone'}</small><button class="btn s w" onclick="syncSetup()">Sync settings / share setup code</button></div><div class="card"><h3>📍 Factory location (attendance check)</h3><small>${DB.fac?'Saved: '+DB.fac.lat+', '+DB.fac.lng+' · radius '+DB.fac.r+' m':'Not set – punch location will not be checked against the factory'}</small><button class="btn s w" onclick="setFac()">Set to my current location (stand at the gate)</button></div><div class="card"><h3>⏱️ Attendance grace</h3><div class="row"><div><label>Late arrival allowed (min)</label><input id="g_i" type="number" inputmode="numeric" value="${GR().in}"></div><div><label>Early leave allowed (min)</label><input id="g_o" type="number" inputmode="numeric" value="${GR().out}"></div></div><small>Full present if hours worked ≥ duty hours − (both together). Half day if at least half the duty.</small><button class="btn s w" onclick="saveGrace()">Save grace</button></div><div class="card"><h3>Users & PIN</h3><div class="row" style="margin-bottom:6px"><small style="align-self:center">Tap a user to rename / change PIN / remove</small><button class="btn" style="flex:0 0 auto" onclick="userForm(-1)">+ Add user</button></div>${DB.users.map((u,i)=>`<div class="item" onclick="userForm(${i})"><span>${esc(u.name)} (${U(u.role)})</span><small>${u.pin?'PIN set':'no PIN'}</small></div>`).join('')}</div>
   <div class="card"><h3>Backup</h3><button class="btn s w" onclick="backup()">Download backup (JSON)</button><label>Restore backup</label><input type="file" accept=".json" onchange="restore(event)"></div>`:''}`;
 }
 function matForm(id,dir){const m=DB.materials.find(x=>x.id===id)||{name:'',dir,test:false};const t=id?testsOf(m.name):[];
@@ -555,8 +646,8 @@ function doExport(){
 }
 const dl=(n,c,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=n;a.click()};
 function vAudit(){$('#app').innerHTML=`<h3>Audit History</h3><div class="card"><table>${DB.audit.slice(0,300).map(a=>`<tr><td>${tstr(a.ts)}</td><td><b>${esc(a.user)}</b></td><td>${esc(a.action)} ${esc(a.ref)}</td></tr>`).join('')}</table></div>`}
-function modal(h){closeM();const d=document.createElement('div');d.className='modal';d.id='modal';d.innerHTML='<div>'+h+'</div>';document.body.appendChild(d)}
-function closeM(){$('#modal')?.remove()}
+function modal(h){if(POPWAIT)return afterPop(()=>modal(h));const had=!!$('#modal');$('#modal')?.remove();const d=document.createElement('div');d.className='modal';d.id='modal';d.innerHTML='<div>'+h+'</div>';document.body.appendChild(d);if(!had){try{history.pushState({m:1},'')}catch(e){}}}
+function closeM(){if(!$('#modal'))return;$('#modal').remove();if(history.state&&history.state.m){POPWAIT=true;SKIPPOP=true;history.back();setTimeout(()=>{if(POPWAIT){SKIPPOP=false;flushPop()}},500)}}
 
 
 /* ===== daily report ===== */
@@ -603,7 +694,7 @@ async function getPhoto(id,k){
   try{const r=await fetch(c.url+'/rest/v1/kv?select=data&key=eq.'+encodeURIComponent('p:'+id+':'+k),{headers:HD(c)});const j=await r.json();p=j[0]?.data?.d;if(p){await kvSet('ph',id+':'+k,p);return p}}catch(e){}
   return null;
 }
-function markAll(){DB.entries.forEach(e=>{if(!e.u)e.u=e.inTs||e.ts||Date.now();mark('e:'+e.id);for(const k in e.ph||{})mark('p:'+e.id+':'+k)});DB.audit.forEach(a=>mark('a:'+a.id));(DB.att||[]).forEach(a=>mark('t:'+a.id));(DB.reqs||[]).forEach(r=>mark('r:'+r.id));if(DB.mU)mark('m')}
+function markAll(){DB.entries.forEach(e=>{if(!e.u)e.u=e.inTs||e.ts||Date.now();mark('e:'+e.id);for(const k in e.ph||{})mark('p:'+e.id+':'+k)});DB.audit.forEach(a=>mark('a:'+a.id));(DB.att||[]).forEach(a=>mark('t:'+a.id));(DB.reqs||[]).forEach(r=>mark('r:'+r.id));if(DB.stock)mark('k:stock');if(DB.mU)mark('m')}
 async function sync(){
   const c=SC();if(!c||syncing||!ME||!navigator.onLine)return;syncing=true;setSy('☁ syncing…');
   try{
@@ -611,8 +702,9 @@ async function sync(){
     for(const k of keys){
       if(k[0]==='e'){const e=DB.entries.find(x=>'e:'+x.id===k);if(e)rows.push({key:k,data:e,updated_at:e.u||Date.now()})}
       else if(k[0]==='a'){const a=DB.audit.find(x=>'a:'+x.id===k);if(a)rows.push({key:k,data:a,updated_at:a.ts})}
-      else if(k==='m')rows.push({key:'m',data:{materials:DB.materials,parties:DB.parties,users:DB.users,emps:DB.emps,fac:DB.fac},updated_at:DB.mU||Date.now()});
+      else if(k==='m')rows.push({key:'m',data:{materials:DB.materials,parties:DB.parties,users:DB.users,emps:DB.emps,fac:DB.fac,grace:DB.grace},updated_at:DB.mU||Date.now()});
       else if(k[0]==='t'){const a=DB.att.find(x=>'t:'+x.id===k);if(a)rows.push({key:k,data:a,updated_at:a.u||Date.now()})}
+      else if(k==='k:stock'){if(DB.stock)rows.push({key:k,data:DB.stock,updated_at:DB.stock.u||Date.now()})}
       else if(k[0]==='r'){const r=DB.reqs.find(x=>'r:'+x.id===k);if(r)rows.push({key:k,data:r,updated_at:r.u||Date.now()})}
       else if(k[0]==='p'){const p=await kvGet('ph',k.slice(2));if(p)rows.push({key:k,data:{d:p},updated_at:snap[k]})}
     }
@@ -623,15 +715,16 @@ async function sync(){
     keys.forEach(k=>{if(DB.dirty[k]===snap[k])delete DB.dirty[k]});
     const NEWA=[];let changed=false,since=Math.max(0,(DB.lastPull||0)-120000),startedAt=Date.now();
     for(;;){
-      const r=await fetch(c.url+'/rest/v1/kv?select=*&key=not.like.p:*&updated_at=gt.'+since+'&order=updated_at.asc&limit=500',{headers:HD(c)});
+      const r=await fetch(c.url+'/rest/v1/kv?select=*&key=not.like.p:*&key=not.like.sub:*&updated_at=gt.'+since+'&order=updated_at.asc&limit=500',{headers:HD(c)});
       if(!r.ok)throw new Error(await r.text());
       const L=await r.json();
       for(const row of L){const d=row.data;
         if(row.key[0]==='e'){const i=DB.entries.findIndex(x=>x.id===d.id);if(i<0){DB.entries.push(d);changed=true}else if((d.u||0)>(DB.entries[i].u||0)){DB.entries[i]=d;changed=true}}
         else if(row.key[0]==='a'){if(!DB.audit.some(x=>x.id===d.id)){DB.audit.push(d);NEWA.push(d);changed=true}}
         else if(row.key[0]==='t'){const i=DB.att.findIndex(x=>x.id===d.id);if(i<0){DB.att.push(d);changed=true}else if((d.u||0)>(DB.att[i].u||0)){DB.att[i]=d;changed=true}}
+        else if(row.key==='k:stock'){if(!DB.stock||(d.u||0)>(DB.stock.u||0)){DB.stock=d;changed=true}}
         else if(row.key[0]==='r'){const i=DB.reqs.findIndex(x=>x.id===d.id);if(i<0){DB.reqs.push(d);NEWA.push({id:'rq'+d.id,ts:d.ts,user:d.by,dev:d.dev||'x',action:'REQUEST',ref:d.mat,detail:d.days+' DAY(S) LEFT'});changed=true}else if((d.u||0)>(DB.reqs[i].u||0)){DB.reqs[i]=d;changed=true}}
-        else if(row.key==='m'&&row.updated_at>(DB.mU||0)){DB.materials=d.materials;DB.users=d.users;DB.emps=d.emps||DB.emps||[];DB.fac=d.fac||DB.fac||null;const u=[...new Set([...d.parties,...DB.parties])].sort((a,b)=>a.localeCompare(b));if(u.length>d.parties.length)mark('m');DB.parties=u;DB.mU=row.updated_at;if(ensureMats())mChanged();changed=true}
+        else if(row.key==='m'&&row.updated_at>(DB.mU||0)){DB.materials=d.materials;DB.users=d.users;DB.emps=d.emps||DB.emps||[];DB.fac=d.fac||DB.fac||null;DB.grace=d.grace||DB.grace||null;const u=[...new Set([...d.parties,...DB.parties])].sort((a,b)=>a.localeCompare(b));if(u.length>d.parties.length)mark('m');DB.parties=u;DB.mU=row.updated_at;if(ensureMats())mChanged();changed=true}
       }
       if(L.length<500)break;since=L[L.length-1].updated_at;
     }
