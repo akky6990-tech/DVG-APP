@@ -82,6 +82,10 @@ main{padding-bottom:96px}
 #dro{position:fixed;inset:0;background:#0007;z-index:40;display:none}#dro.on{display:block}
 #dr{position:fixed;top:0;bottom:0;left:0;width:270px;max-width:84vw;background:linear-gradient(180deg,#0b3d1d,#0f4a24);color:#fff;z-index:41;transform:translateX(-102%);transition:transform .22s ease;display:flex;flex-direction:column;overflow-y:auto}
 #dr.on{transform:none}
+.miss,small.miss{color:#d32f2f!important;font-weight:600}.sb.slg{background:#dff3e5;border-color:#a9d9b6;color:#14592c}.sb.sgreen{background:#1f9d55;border-color:#1f9d55;color:#fff}.sb.sred{background:#d32f2f;border-color:#d32f2f;color:#fff}.sb:disabled.slg{opacity:1}
+.warn{background:#fdecea!important;border:1px solid #f0b4ae!important;color:#c62828!important;font-weight:700!important;font-size:12px!important;border-radius:8px!important;display:block!important;padding:6px 10px!important}
+#who{display:none!important}.wel img{display:none!important}.wa{cursor:pointer;overflow:hidden}.wa img{display:block!important;width:100%;height:100%;object-fit:cover;background:none;padding:0;border-radius:50%}#av{display:none!important}
+.shw{overflow:auto;max-height:70vh;border:1px solid #cfe0d5;border-radius:10px}.shw table{border-collapse:collapse;font-size:12px;min-width:100%}.shw th{position:sticky;top:0;background:#1f7a4d;color:#fff;padding:6px 8px;white-space:nowrap}.shw td{border:1px solid #dbe8df;padding:5px 8px;white-space:nowrap}.shw tr:nth-child(even) td{background:#f4faf6}
 .stg{border:1px solid #d6e6dc;border-radius:12px;padding:8px 10px;margin:8px 0;background:#fbfdfc}.stt{display:flex;justify-content:space-between;align-items:baseline}.stt small{color:#555}.tcr{display:flex;gap:8px;margin-top:6px}.tc{flex:1;border-radius:999px;padding:5px 10px;text-align:center;color:#fff;display:flex;flex-direction:column;line-height:1.15}.tc small{font-size:10px;opacity:.9;letter-spacing:.5px}.tc b{font-size:15px}.tc.s{background:#1f7a4d}.tc.t{background:#e67e22}.tc.b1,.tc.m1{background:#c62828}.tc.w{background:#9aa5a0}.stg .by{display:block;margin-top:4px;color:#2b5d8a}.xcapb,.xcapm{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:1px 0;white-space:nowrap}.xcapb,.xcapm{background:#c62828;color:#fff}#dr .dh{display:flex;gap:10px;align-items:center;padding:16px 14px 12px;border-bottom:1px solid #ffffff22}
 #dr .dh img{height:40px;background:#fff;border-radius:10px;padding:3px 6px}#dr .dh b{display:block;font-size:15px}#dr .dh small{opacity:.8;font-size:11px}
 #dr .di{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:#d7efdd;text-align:left;padding:13px 16px;font-size:15px;font-weight:600;border-left:4px solid transparent}
@@ -217,7 +221,7 @@ const sub=e=>{switch(e.type){case'VIS':return[e.meet&&'→ '+e.meet,e.purpose].f
 function rowHtml(e){
   const m=missing(e);
   const vh=VEH.includes(e.type)||e.type==='ACID';
-  const hd=vh?`${e.party?`<span class="pbx">${esc(e.party)}</span> `:''}<span class="vcap">${esc(e.veh||'(no vehicle)')}</span> <span class="tag ty ${e.type}">${esc(CFG[e.type].title)}</span>`:`<b>${esc(title(e))}</b> <span class="tag">${esc(CFG[e.type].title)}</span>`;
+  const hd=e.type==='REP'?`<span class="pbx">${esc(e.party||'(sent to – missing)')}</span> <span class="vcap">${esc(e.item||'(no item)')}</span> <span class="tag">${esc(CFG[e.type].title)}</span>`:vh?`${e.party?`<span class="pbx">${esc(e.party)}</span> `:''}<span class="vcap">${esc(e.veh||'(no vehicle)')}</span> <span class="tag ty ${e.type}">${esc(CFG[e.type].title)}</span>`:`<b>${esc(title(e))}</b> <span class="tag">${esc(CFG[e.type].title)}</span>`;
   return `<div class="item" onclick="detail('${e.id}')"><div>${hd}${inside(e)?'<span class="tag i">Inside</span>':''}${isPending(e)?'<span class="tag p">Pending</span>':''}
   <small>${esc(vh?[e.mat,(e.pwt||e.wt)&&((e.wt||e.pwt)+' MT')].filter(Boolean).join(' · '):sub(e))}</small><small>${noOf(e)} · ${tstr(e.inTs||e.ts)}${VEH.includes(e.type)&&e.outTs?' → OUT '+tstr(e.outTs):''} ${e.by?`<span class="byb">${esc(e.by)}</span>`:''}</small>${m.length&&e.type!=='TST'?`<small class="miss">Missing: ${esc(m.join(', '))}</small>`:''}</div></div>`;
 }
@@ -275,7 +279,7 @@ function vMat(){const pa=isPa(),ad=isAd(),nReq=DB.reqs.filter(r=>!r.fwd).length;
    ${ad||pa?`<div class="hb" onclick="go('prod')"><span>📊</span>Product-wise IN / OUT</div>`:''}
    <div class="hb" onclick="go('list','TRN')"><span>🚚</span>Transport</div>
    <div class="hb" onclick="go('pending')"><span>⏳</span>Pending Material</div></div>`}
-const TABOF=()=>({home:'home',dcp:'home',dbatch:'home',dfp:'home',ddr:'home',gate:'gate',mat:'mat',pending:'gate',update:'gate',today:'gate',report:'reports',export:'reports',reports:'reports',masters:'more',audit:'more',more:'more',att:'att',attemp:'att',codes:'reports',stock:'mat',prod:'mat',contacts:'more',emps:'more',req:'mat',inside:'gate',work:'reports',workadm:'home'}[SCR]||(SCR==='list'?(ARG==='TST'?'reports':ARG==='REP'?'more':ARG==='TRN'?'mat':ARG==='VIS'?'gate':'home'):'home'));
+const TABOF=()=>({home:'home',dcp:'home',dbatch:'home',dfp:'home',ddr:'home',sheet:'home',gate:'gate',mat:'mat',pending:'gate',update:'gate',today:'gate',report:'reports',export:'reports',reports:'reports',masters:'more',audit:'more',more:'more',att:'att',attemp:'att',codes:'reports',stock:'mat',prod:'mat',contacts:'more',emps:'more',req:'mat',inside:'gate',work:'reports',workadm:'home'}[SCR]||(SCR==='list'?(ARG==='TST'?'reports':ARG==='REP'?'more':ARG==='TRN'?'mat':ARG==='VIS'?'gate':'home'):'home'));
 const empMe=e=>({name:e.name,role:e.partner?'office':'guard',empId:e.id,partner:!!e.partner,desig:e.desig,pin:e.pin});
 function userOf(v){if(v[0]==='u')return DB.users[+v.slice(2)];const e=DB.emps.find(x=>x.id===v.slice(2));return e?empMe(e):null}
 function startSession(u){ME=u;$('#lo').style.display=$('#bl').style.display='';$('#nv').style.display='flex';$('#mn').style.display='';document.body.classList.add('in');buildNav();$('#who').textContent=u.name+' · '+U(u.desig||u.role);
@@ -304,7 +308,7 @@ addEventListener('popstate',ev=>{if(SKIPPOP){SKIPPOP=false;flushPop();return}
   if($('#modal')){$('#modal').remove();return}
   const st=ev.state;if(ME&&st&&st.s){SCR=st.s;ARG=st.a||null;render();scrollTo(0,0)}});
 function render(){
-  ({home:vHome,dcp:vDcp,dbatch:vDbatch,dfp:vDfp,ddr:vDdr,gate:vGate,mat:vMat,reports:vReports,more:vMore,today:vToday,report:vReport,att:vAtt,attemp:vAttEmp,work:vWork,workadm:vWorkAdm,codes:vCodes,stock:vStock,prod:vProd,contacts:vContacts,emps:vEmps,req:vReq,inside:vInside,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
+  ({home:vHome,dcp:vDcp,dbatch:vDbatch,dfp:vDfp,ddr:vDdr,sheet:vSheet,gate:vGate,mat:vMat,reports:vReports,more:vMore,today:vToday,report:vReport,att:vAtt,attemp:vAttEmp,work:vWork,workadm:vWorkAdm,codes:vCodes,stock:vStock,prod:vProd,contacts:vContacts,emps:vEmps,req:vReq,inside:vInside,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
   document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.t===TABOF()));markDrawer();drawer(0);
 }
 /* ===== home ===== */
@@ -314,18 +318,22 @@ function activity(d){const L=[];ents().forEach(e=>{const t=e.type;if(t==='TST'||
   if(t==='REP'){add(e.inTs,'OUT');add(e.retTs,'IN')}else{add(e.inTs,'IN');add(e.outTs,'OUT')}});
   return L.sort((a,b)=>b.ts-a.ts)}
 const TIC={IN:'truckin',OUT:'truckin',ACID:'flask',VIS:'person',REP:'wrench'};
-const LT=['ZINC','DCP'],ltDoc=d=>(DB.x||[]).find(x=>x.id==='lt_'+d);
-async function lightOff(k){const d=dstr(Date.now());let x=ltDoc(d);if(x&&x[k])return;if(!confirm(k+' PLANT LIGHT SWITCHED OFF?'))return;
-  if(!x){x={id:'lt_'+d,day:d};DB.x.push(x)}x[k]={ts:Date.now(),by:ME.name};x.u=Date.now();mark('x:'+x.id);log('LIGHT',k+' LIGHT','SWITCHED OFF '+hm(new Date()));await save();render();sync()}
+function yn(msg,cb){window.__yn=cb;modal(`<h3>⚠ ${msg}</h3><div class="row"><button class="btn d w" onclick="closeM()">NO</button><button class="btn w" onclick="closeM();window.__yn()">YES</button></div>`)}
+const LT=['ZINC','DCP'],ltDoc=d=>(DB.x||[]).find(x=>x.id==='lt_'+d&&!x.del);
+function lightOff(k){const d=dstr(Date.now());let x=ltDoc(d);if(x&&x[k])return;yn(k+' PLANT LIGHT OFF?',()=>lightDo(k))}
+async function lightDo(k){const d=dstr(Date.now());let x=ltDoc(d);if(x&&x[k])return;
+  if(!x){x={id:'lt_'+d,day:d};DB.x.push(x)}x[k]={ts:Date.now(),by:ME.name};x.u=Date.now();mark('x:'+x.id);log('LIGHT',k+' LIGHT','SWITCHED OFF '+hm(new Date()));await save();toast(k+' LIGHT OFF ✔');render();sync()}
+const canLog=()=>isAd()||isPa()||ME.role==='office';
 const mOf=ts=>{const d=new Date(ts);return d.getHours()*60+d.getMinutes()};
 function lightBoxes(){const d=dstr(Date.now()),x=ltDoc(d),late=mOf(Date.now())>=480,canT=!isAd()&&!isPa();
   return `<div class="ltr">`+LT.map(k=>{const o=x&&x[k];
-   if(o)return `<div class="lt lw" onclick="lightInfo('${k}')"><div class="lc">💡</div><b>${k}</b></div>`;
+   if(o)return `<div class="lt lw" onclick="${canLog()?`lightInfo('${k}')`:`toast('${k} LIGHT IS OFF ✔')`}"><div class="lc">💡</div><b>${k}</b></div>`;
    return `<div class="lt lr ${late?'bl':''}" onclick="${canT?`lightOff('${k}')`:`lightInfo('${k}')`}"><div class="lc">💡</div><b>${k}</b></div>`}).join('')+`</div>`}
-function lightInfo(k){const d=dstr(Date.now()),docs=(DB.x||[]).filter(z=>z.id.startsWith('lt_')).sort((a,b)=>b.day>a.day?1:-1);
-  const t=ltDoc(d),o=t&&t[k];
+function ltDel(id){if(!isAd())return;closeM();setTimeout(()=>yn('DELETE THIS LIGHT LOG?',async()=>{const x=DB.x.find(z=>z.id===id);if(!x)return;x.del=1;x.u=Date.now();mark('x:'+x.id);log('LIGHT DELETE',x.day,'-');await save();toast('DELETED ✔');render();sync()}),60)}
+function lightInfo(k){const d=dstr(Date.now()),docs=(DB.x||[]).filter(z=>z.id.startsWith('lt_')&&!z.del).sort((a,b)=>b.day>a.day?1:-1);
+  const t=ltDoc(d),o=t&&t[k];if(!canLog())return;
   modal(`<h3>💡 ${k} PLANT LIGHT</h3><div class="card" style="margin:0 0 10px"><b style="color:${o?'#14592c':'#c0392b'}">${o?'OFF':'ON'}</b>${o?` · ${hm(new Date(o.ts))}${mOf(o.ts)>480?' (LATE)':''}<br><small>Switched off by <span class="byb">${esc(o.by)}</span></small>`:'<br><small>Not switched off yet today</small>'}</div>
-  <table class="act"><tr><th>Date</th><th>Switched OFF</th><th>By</th></tr>${docs.map(z=>{const e=z[k];return `<tr><td>${dmy(z.day+'T00:00:00')}</td><td>${e?hm(new Date(e.ts))+(mOf(e.ts)>480?' (LATE)':''):'<span style="color:#c0392b">NOT OFF</span>'}</td><td>${e?`<span class="byb">${esc(e.by)}</span>`:'-'}</td></tr>`}).join('')||'<tr><td colspan="3">No log yet</td></tr>'}</table>
+  <table class="act"><tr><th>Date</th><th>Switched OFF</th><th>By</th>${isAd()?'<th></th>':''}</tr>${docs.map(z=>{const e=z[k];return `<tr><td>${dmy(z.day+'T00:00:00')}</td><td>${e?hm(new Date(e.ts))+(mOf(e.ts)>480?' (LATE)':''):'<span style="color:#c0392b">NOT OFF</span>'}</td><td>${e?`<span class="byb">${esc(e.by)}</span>`:'-'}</td>${isAd()?`<td><button class="btn d" style="padding:2px 8px" onclick="ltDel('${z.id}')">🗑</button></td>`:''}</tr>`}).join('')||'<tr><td colspan="4">No log yet</td></tr>'}</table>
   <button class="btn s w" onclick="closeM()">Close</button>`)}
 const obPend=()=>{const d=dstr(Date.now()),T=tasksFor(d);let p=0;obs().forEach(e=>{const w=wkDoc(e.id,d);p+=T.filter(t=>!(w&&w.done&&w.done[t])).length});return p};
 function vHome(){
@@ -337,7 +345,7 @@ function vHome(){
   $('#app').innerHTML=`
   ${SC()?(LASTERR?`<div class="alert" onclick="alert(LASTERR)">☁ Sync error – tap to see. Entries are safe on this phone.</div>`:''):`<div class="alert" style="background:#fff1da;border-color:#f0cf93;color:#8a5600" onclick="syncSetup()">☁ Sync NOT connected – entries stay only on this phone. Tap to connect.</div>`}
   ${lateW.length?`<div class="warn">⚠ ${lateW.join(' & ')} PLANT LIGHT NOT SWITCHED OFF BEFORE 8 AM</div>`:''}
-  <div class="wel"><div class="wa">${esc(U(ME.name).charAt(0))}</div><div style="flex:1"><b>Welcome, ${esc(ME.name)}</b><small>${esc(U(ME.desig||ME.role))} · ${dmy(Date.now())}</small></div><img src="logo.png" alt=""></div>
+  <div class="wel"><div class="wa" onclick="profilePhoto()">${phHold()&&phHold().photo?`<img src="${phHold().photo}">`:esc(U(ME.name).charAt(0))}</div><div style="flex:1"><b>Welcome, ${esc(ME.name)}</b><small>${esc(U(ME.desig||ME.role))} · ${dmy(Date.now())}</small></div><img src="logo.png" alt=""></div>
   <div class="stats c4">
    ${st?'':`<div class="st g v" onclick="TODAYF='IN';go('today')">${ico('truckin',30)}<small>Today's IN</small><b>${tin}</b></div>
    <div class="st o v" onclick="TODAYF='OUT';go('today')">${ico('truckout',30)}<small>Today's OUT</small><b>${tout}</b></div>`}
@@ -386,14 +394,14 @@ const shiftDay=ts=>dstr(ts-8*36e5),shiftOf=ts=>{const h=new Date(ts).getHours();
 const dxa=pre=>(DB.x||[]).filter(z=>z.id.startsWith(pre)),dxs=pre=>dxa(pre).filter(z=>!z.del);
 const durT=ms=>{if(ms==null||ms<0)return'-';const m=Math.round(ms/6e4);return Math.floor(m/60)+'h '+pad(m%60)+'m'};
 const canDcp=()=>!isPa();
-const DSTEPS=[['bs','Batch Start'],['bf','Batch Finish'],['ns','Notch Washing Start'],['nf','Notch Washing Finish'],['fs','Fluorine Process Start'],['ff','Fluorine Process Finish'],['ps','Precipitation Start'],['pf','Precipitation Finish']];
+const DSTEPS=[['bs','Batch Start'],['bf','Batch Finish'],['ns','Nutch Washing Start'],['nf','Nutch Washing Finish'],['fs','Fluorine Process Start'],['ff','Fluorine Process Finish'],['ps','Precipitation Start'],['pf','Precipitation Finish']];
 const bNext=b=>DSTEPS.find(x=>!b.st[x[0]]);
 const bDone=b=>!!b.st.pf;
 async function dSave(x){x.u=Date.now();if(!DB.x.includes(x))DB.x.push(x);mark('x:'+x.id);await save();sync()}
 function nextBatchNo(){const n=new Date(),mon=n.getFullYear()+'-'+pad(n.getMonth()+1),c=dxa('db_').filter(b=>b.mon===mon).length+1;return{seq:c,mon,no:c+'/'+MON[n.getMonth()]+'/'+n.getFullYear()}}
 function vDcp(){const run=dxs('db_').filter(b=>!bDone(b)).length,td=shiftDay(Date.now()),fp=dxs('dfp_').filter(f=>f.day===td),dd=dxs('ddr_').filter(d=>d.day===td&&d.st2);
   const bags=dd.reduce((a,d)=>a+(+d.bags||0),0);
-  $('#app').innerHTML=`<h3>🏭 DCP Plant</h3>
+  $('#app').innerHTML=`<h3>🏭 DCP Plant</h3><div class="row" style="margin-bottom:8px"><button class="btn s" style="font-size:12px" onclick="go('sheet','bt')">📊 Batch Log</button><button class="btn s" style="font-size:12px" onclick="go('sheet','fp')">📊 Press Log</button><button class="btn s" style="font-size:12px" onclick="go('sheet','dr')">📊 Dryer Log</button></div>
   <div class="gr g" onclick="go('dbatch')"><div class="gi"><span style="font-size:38px">⚗️</span></div><div style="flex:1"><b>Batch</b><small>New batch, steps and batch log</small></div>${run?`<i>${run} running</i>`:''}<span class="ch">›</span></div>
   <div class="gr b" onclick="go('dfp')"><div class="gi"><span style="font-size:38px">🧱</span></div><div style="flex:1"><b>Filter Press</b><small>Start, finish and day / night count</small></div><span class="ch">›</span></div>
   <div class="gr o" onclick="go('ddr')"><div class="gi"><span style="font-size:38px">♨️</span></div><div style="flex:1"><b>Dryer</b><small>Start, stop, bags and party</small></div><span class="ch">›</span></div>
@@ -407,11 +415,11 @@ function dBatchRow(b){const nx=bNext(b),can=canDcp();
   return `<div class="card bt"><div class="row" style="align-items:center;margin-bottom:6px"><b style="font-size:17px;flex:2">BATCH ${esc(b.no)}</b><span class="pill ${bDone(b)?'g':'o'}" style="flex:0 0 auto">${bDone(b)?'COMPLETE':'RUNNING'}</span></div>
   <small>${dmy(b.st.bs.ts)} ${hm(new Date(b.st.bs.ts))} · ${b.bags} bags (${b.kg} kg) · Acid ${esc(b.acid)}% · <span class="byb">${esc(b.st.bs.by)}</span></small>
   <div class="srow">${pair(D[0],D[1])}</div><div class="srow">${pair(D[2],D[3])}</div><div class="srow">${pair(D[4],D[5])}</div><div class="srow">${pair(D[6],D[7])}</div>
-  <button class="btn s w" style="margin-top:8px" onclick="dDetail('${b.id}')">Details &amp; timings</button></div>`}
+  <button class="btn s w" style="margin-top:8px" onclick="dDetail('${b.id}')">Details &amp; timings</button>${isAd()?`<button class="btn d w" style="margin-top:8px" onclick="dDel('${b.id}')">🗑 Delete batch</button>`:''}</div>`}
 function vDbatch(){const all=dxs('db_').sort((a,b)=>b.st.bs.ts-a.st.bs.ts),run=all.filter(b=>!bDone(b)),done=all.filter(bDone);
-  $('#app').innerHTML=`<div class="row" style="margin-bottom:10px"><h3 style="flex:2;align-self:center">⚗️ Batch</h3>${canDcp()?`<button class="btn" onclick="dNew()">+ New Batch</button>`:''}</div>
+  $('#app').innerHTML=`<div class="row" style="margin-bottom:10px"><h3 style="flex:1;align-self:center">⚗️ Batch</h3><button class="btn s" style="flex:1.3;font-size:13px" onclick="go('sheet','bt')">📊 Batch Log</button>${canDcp()?`<button class="btn" onclick="dNew()">+ New</button>`:''}</div>
   ${run.map(dBatchRow).join('')||'<div class="card"><small>No running batch</small></div>'}
-  <div class="card"><h3>Batch Log (${done.length} complete)</h3><small>👆 Tap a batch to see every step, time and who did it</small><div style="overflow-x:auto"><table class="act"><tr><th>Batch</th><th>Date</th><th>Total</th><th>By</th></tr>${done.map(b=>`<tr onclick="dDetail('${b.id}')" style="cursor:pointer"><td><b>${esc(b.no)}</b><br><small>${b.bags} bags · ${esc(b.acid)}%</small></td><td>${dmy(b.st.bs.ts)}</td><td>${durT(b.st.pf.ts-b.st.bs.ts)}</td><td><span class="byb">${esc(b.st.bs.by)}</span></td></tr>`).join('')||'<tr><td colspan="4">No completed batch yet</td></tr>'}</table></div></div>`}
+  <div class="card"><h3>Batch Log (${done.length} complete)</h3><small>👆 Tap a batch to see every step, time and who did it</small><div style="overflow-x:auto"><table class="act"><tr><th>Batch</th><th>Date</th><th>Start</th><th>Finish</th><th>Total</th><th>By</th>${isAd()?'<th></th>':''}</tr>${done.map(b=>`<tr onclick="dDetail('${b.id}')" style="cursor:pointer"><td><b>${esc(b.no)}</b><br><small>${b.bags} bags · ${esc(b.acid)}%</small></td><td>${dmy(b.st.bs.ts)}</td><td>${hm(new Date(b.st.bs.ts))}</td><td>${hm(new Date(b.st.pf.ts))}</td><td><b>${durT(b.st.pf.ts-b.st.bs.ts)}</b></td><td><span class="byb">${esc(b.st.bs.by)}</span></td>${isAd()?`<td onclick="event.stopPropagation()"><button class="btn d" style="padding:2px 8px" onclick="dDel('${b.id}')">🗑</button></td>`:''}</tr>`).join('')||'<tr><td colspan="7">No completed batch yet</td></tr>'}</table></div></div>`}
 function dNew(){const n=nextBatchNo();
   modal(`<h3>⚗️ New Batch</h3><div class="auto">BATCH NO. ${esc(n.no)}</div><small>Date &amp; time are automatic and cannot be changed.</small>
   <label>Rock bags *</label><div class="row" style="align-items:center"><input id="nb_b" type="number" inputmode="numeric" min="1" placeholder="BAGS" oninput="$('#nb_k').textContent=(+this.value||0)*40+' kg'"><div class="auto" id="nb_k" style="flex:0 0 40%;text-align:center">0 kg</div></div>
@@ -435,20 +443,20 @@ function dDetail(id){const b=DB.x.find(x=>x.id===id);if(!b)return;const S=b.st;
   const cap=(c,l,t)=>`<div class="tc ${c}"><small>${l}</small><b>${t}</b></div>`;
   const stg=(t,a,z)=>{const A=S[a],Z=S[z];return `<div class="stg"><div class="stt"><b>${t}</b><small>${A?dmy(A.ts):'-'}</small></div>${A?`<div class="tcr">${cap('s','START',hm(new Date(A.ts)))}${Z?cap('s','FINISH',hm(new Date(Z.ts))):cap('w','FINISH','pending')}</div>${Z?`<div class="tcr">${cap('t','TOTAL TIME',durT(Z.ts-A.ts))}</div>`:''}<small class="by">${esc(A.by)}${Z&&Z.by!==A.by?' → '+esc(Z.by):''}</small>`:'<small style="color:var(--m)">pending</small>'}</div>`};
   modal(`<h3>⚗️ BATCH ${esc(b.no)}</h3><div class="card" style="margin:0 0 8px"><small>Rock: <b>${b.bags} bags (${b.kg} kg)</b> · Acid: <b>${esc(b.acid)}%</b>${S.fs?` · Vessel <b>${esc(S.fs.vessel)}</b>`:''}${S.ff?`<br>LSP: <b>${S.ff.lsp} bags</b> · Fluorine: <b>${esc(S.ff.fl)}</b> · pH: <b>${esc(S.ff.ph)}</b>`:''}</small></div>
-  ${stg('BATCH START → FINISH','bs','bf')}${stg('NOTCH WASHING','ns','nf')}${stg('FLUORINE PROCESS','fs','ff')}${stg('PRECIPITATION','ps','pf')}
+  ${stg('BATCH START → FINISH','bs','bf')}${stg('NUTCH WASHING','ns','nf')}${stg('FLUORINE PROCESS','fs','ff')}${stg('PRECIPITATION','ps','pf')}
   <div class="stg" style="background:#fff7e6"><div class="stt"><b>WHOLE BATCH</b><small>${S.bs?dmy(S.bs.ts):'-'}</small></div>${S.bs?`<div class="tcr">${cap('s','START',hm(new Date(S.bs.ts)))}${S.pf?cap('s','FINISH',hm(new Date(S.pf.ts))):cap('w','FINISH','running')}</div>${S.pf?`<div class="tcr">${cap('t','TOTAL TIME',durT(S.pf.ts-S.bs.ts))}</div>`:''}`:''}</div>
   <div class="row" style="margin-top:10px">${isAd()?`<button class="btn d w" onclick="dDel('${b.id}')">Delete</button>`:''}<button class="btn s w" onclick="closeM()">Close</button></div>`)}
-async function dDel(id){const x=DB.x.find(z=>z.id===id);if(!x||!isAd())return;if(prompt('Type DELETE to confirm')!=='DELETE')return;x.del=1;log('DCP DELETE',x.no||x.id,'-');closeM();await dSave(x);toast('DELETED');render()}
+function dDel(id){if(!isAd())return;closeM();setTimeout(()=>yn('DELETE THIS ENTRY?',async()=>{const x=DB.x.find(z=>z.id===id);if(!x)return;x.del=1;log('DCP DELETE',x.no||x.id,'-');await dSave(x);toast('DELETED ✔');render()}),60)}
 /* ---- filter press ---- */
-function vDfp(){const all=dxs('dfp_').sort((a,b)=>b.st.ts-a.st.ts),run=all.filter(f=>!f.fin),td=shiftDay(Date.now()),can=canDcp();
+function vDfp(){const all=X('dfp_').sort((a,b)=>b.st.ts-a.st.ts),run=all.filter(f=>!f.fin),td=shiftDay(Date.now()),can=canDcp();
   const dayGroups=[...new Set(all.map(f=>f.day))].sort().reverse().slice(0,31);
   const cnt=d=>({D:all.filter(f=>f.day===d&&shiftOf(f.st.ts)==='DAY').length,N:all.filter(f=>f.day===d&&shiftOf(f.st.ts)==='NIGHT').length});
   const t=cnt(td);
-  $('#app').innerHTML=`<h3>🧱 Filter Press</h3>
+  $('#app').innerHTML=`<div class="row" style="margin-bottom:8px"><h3 style="flex:1;align-self:center">🧱 Press</h3><button class="btn s" style="flex:1.3;font-size:13px" onclick="go('sheet','fp')">📊 Filter Press Log</button></div>
   <div class="card"><div class="row" style="text-align:center"><div class="st g" style="display:block"><small>Day (8AM–8PM)</small><b>${t.D}</b></div><div class="st b" style="display:block"><small>Night (8PM–8AM)</small><b>${t.N}</b></div><div class="st o" style="display:block"><small>Total today</small><b>${t.D+t.N}</b></div></div><small>Day count runs from 8 AM to next 8 AM (night after 8 PM belongs to the same day).</small></div>
-  ${can?`<div class="srow"><button class="sb next" onclick="dfpStart()">Filter Press Start</button><button class="sb ${run.length?'next':'wait'}" ${run.length?'onclick="dfpFin()"':'disabled'}>Filter Press Finish${run.length?`<small>${run.length} running</small>`:''}</button></div>`:''}
+  ${can?`<div class="srow"><button class="sb ${run.length?'sgreen':'slg'}" onclick="dfpStart()">Filter Press Start</button><button class="sb ${run.length?'sred':'slg'}" ${run.length?'onclick="dfpFin()"':'disabled'}>Filter Press Stop${run.length?`<small>${run.length} running</small>`:''}</button></div>`:''}
   <div class="card"><h3>Running (${run.length})</h3>${run.map(f=>`<div class="item" style="cursor:default"><div><b>Started ${hm(new Date(f.st.ts))}</b> <span class="pill o">${shiftOf(f.st.ts)}</span><small>${dmy(f.st.ts)} · <span class="byb">${esc(f.st.by)}</span> · running ${durT(Date.now()-f.st.ts)}</small></div></div>`).join('')||'<small>None running</small>'}</div>
-  <div class="card"><h3>Filter press log (date-wise)</h3>${dayGroups.length?dayGroups.map(d=>{const c=cnt(d),L=all.filter(f=>f.day===d).sort((x,y)=>x.st.ts-y.st.ts);return `<div class="dh"><b>${dmy(d+'T00:00:00')}</b><span>Day <b>${c.D}</b> · Night <b>${c.N}</b> · Total <b>${c.D+c.N}</b></span></div>${L.map((f,i)=>`<div class="stg"><div class="stt"><b>#${i+1} · ${shiftOf(f.st.ts)==='DAY'?'☀️ DAY':'🌙 NIGHT'}</b><small>${dmy(f.st.ts)}</small></div><div class="tcr"><div class="tc s"><small>START</small><b>${hm(new Date(f.st.ts))}</b></div>${f.fin?`<div class="tc s"><small>FINISH</small><b>${hm(new Date(f.fin.ts))}</b></div>`:`<div class="tc w"><small>FINISH</small><b>running</b></div>`}</div>${f.fin?`<div class="tcr"><div class="tc t"><small>TOTAL TIME</small><b>${durT(f.fin.ts-f.st.ts)}</b></div></div>`:''}<small class="by">${esc(f.st.by)}${f.fin&&f.fin.by!==f.st.by?' → '+esc(f.fin.by):''}</small></div>`).join('')}`}).join(''):'<small>No entries</small>'}</div>`}
+  <div class="card"><h3>Filter press log (date-wise)</h3>${dayGroups.length?dayGroups.map(d=>{const c=cnt(d),L=all.filter(f=>f.day===d).sort((x,y)=>x.st.ts-y.st.ts);return `<div class="dh"><b>${dmy(d+'T00:00:00')}</b><span>Day <b>${c.D}</b> · Night <b>${c.N}</b> · Total <b>${c.D+c.N}</b></span></div>${L.map((f,i)=>`<div class="stg"><div class="stt"><b>#${i+1} · ${shiftOf(f.st.ts)==='DAY'?'☀️ DAY':'🌙 NIGHT'}</b><small>${dmy(f.st.ts)}</small></div><div class="tcr"><div class="tc s"><small>START</small><b>${hm(new Date(f.st.ts))}</b></div>${f.fin?`<div class="tc s"><small>FINISH</small><b>${hm(new Date(f.fin.ts))}</b></div>`:`<div class="tc w"><small>FINISH</small><b>running</b></div>`}</div>${f.fin?`<div class="tcr"><div class="tc t"><small>TOTAL TIME</small><b>${durT(f.fin.ts-f.st.ts)}</b></div></div>`:''}<small class="by">${esc(f.st.by)}${f.fin&&f.fin.by!==f.st.by?' → '+esc(f.fin.by):''}</small>${isAd()?`<button class="btn d" style="padding:3px 10px;margin-top:6px" onclick="dDel('${f.id}')">🗑 Delete</button>`:''}</div>`).join('')}`}).join(''):'<small>No entries</small>'}</div>`}
 async function dfpStart(){const now=Date.now(),f={id:'dfp_'+uid(),day:shiftDay(now),st:{ts:now,by:ME.name}};log('DCP FILTER PRESS','START',shiftOf(now));await dSave(f);toast('FILTER PRESS STARTED ✔');vDfp()}
 function dfpFin(){const run=dxs('dfp_').filter(f=>!f.fin).sort((a,b)=>a.st.ts-b.st.ts);if(run.length===1)return dfpDo(run[0].id);
   modal(`<h3>Which filter press finished?</h3>${run.map(f=>`<button class="btn s w" style="margin-bottom:8px" onclick="dfpDo('${f.id}')">Started ${hm(new Date(f.st.ts))} · ${esc(f.st.by)}</button>`).join('')}<button class="btn s w" onclick="closeM()">Cancel</button>`)}
@@ -456,11 +464,11 @@ async function dfpDo(id){const f=DB.x.find(x=>x.id===id);if(!f||f.fin)return;f.f
 /* ---- dryer ---- */
 function vDdr(){const all=dxs('ddr_').sort((a,b)=>b.st.ts-a.st.ts),run=all.filter(d=>!d.st2),td=shiftDay(Date.now()),can=canDcp(),dn=all.filter(d=>d.st2);
   const dg=[...new Set(dn.map(d=>d.day))].sort().reverse().slice(0,31),tod=dn.filter(d=>d.day===td),bags=tod.reduce((a,d)=>a+(+d.bags||0),0),byP={};tod.forEach(d=>byP[d.party]=(byP[d.party]||0)+(+d.bags||0));
-  $('#app').innerHTML=`<h3>♨️ Dryer</h3>
-  ${can?`<div class="srow"><button class="sb next" onclick="ddrStart()">Dryer Start</button><button class="sb ${run.length?'next':'wait'}" ${run.length?'onclick="ddrStop()"':'disabled'}>Dryer Stop${run.length?`<small>${run.length} running</small>`:''}</button></div>`:''}
+  $('#app').innerHTML=`<div class="row" style="margin-bottom:8px"><h3 style="flex:1;align-self:center">♨️ Dryer</h3><button class="btn s" style="flex:1.3;font-size:13px" onclick="go('sheet','dr')">📊 Dryer Log</button></div>
+  ${can?`<div class="srow"><button class="sb ${run.length?'sgreen':'slg'}" onclick="ddrStart()">Dryer Start</button><button class="sb ${run.length?'sred':'slg'}" ${run.length?'onclick="ddrStop()"':'disabled'}>Dryer Stop${run.length?`<small>${run.length} running</small>`:''}</button></div>`:''}
   <div class="card"><h3>Today (8 AM – 8 AM): ${bags} bags · ${(bags*.05).toFixed(2)} MT</h3>${Object.keys(byP).map(k=>`<div class="item" style="cursor:default"><div><b>${esc(k)}</b></div><div><b>${byP[k]} bags</b> · ${(byP[k]*.05).toFixed(2)} MT</div></div>`).join('')||'<small>No bags filled yet today</small>'}</div>
   <div class="card"><h3>Running (${run.length})</h3>${run.map(d=>`<div class="item" style="cursor:default"><div><b>Started ${hm(new Date(d.st.ts))}</b><small>${dmy(d.st.ts)} · <span class="byb">${esc(d.st.by)}</span> · running ${durT(Date.now()-d.st.ts)}</small></div></div>`).join('')||'<small>None running</small>'}</div>
-  <div class="card"><h3>Dryer log (date-wise)</h3>${dg.length?dg.map(day=>{const L=dn.filter(d=>d.day===day).sort((x,y)=>x.st.ts-y.st.ts),tb=L.reduce((a,d)=>a+(+d.bags||0),0),bp={};L.forEach(d=>bp[d.party]=(bp[d.party]||0)+(+d.bags||0));return `<div class="dh"><b>${dmy(day+'T00:00:00')}</b><span><span class="xcapb">${tb} BAGS</span> <span class="xcapm">${(tb*.05).toFixed(2)} MT</span></span></div><small>${Object.keys(bp).map(k=>esc(k)+': '+bp[k]+' bags ('+(bp[k]*.05).toFixed(2)+' MT)').join(' · ')}</small>${L.map((d,i)=>`<div class="stg"><div class="stt"><b>#${i+1} · ${esc(d.party)}</b><small>${dmy(d.st.ts)}</small></div><div class="tcr"><div class="tc s"><small>START</small><b>${hm(new Date(d.st.ts))}</b></div><div class="tc s"><small>STOP</small><b>${hm(new Date(d.st2.ts))}</b></div></div><div class="tcr"><div class="tc t"><small>TOTAL TIME</small><b>${durT(d.st2.ts-d.st.ts)}</b></div></div><div class="tcr"><div class="tc b1"><small>BAGS</small><b>${d.bags}</b></div><div class="tc m1"><small>METRIC TON</small><b>${(d.bags*.05).toFixed(2)} MT</b></div></div><small class="by">${esc(d.st.by)}${d.st2.by!==d.st.by?' → '+esc(d.st2.by):''}</small></div>`).join('')}`}).join(''):'<small>No entries</small>'}</div>`}
+  <div class="card"><h3>Dryer log (date-wise)</h3>${dg.length?dg.map(day=>{const L=dn.filter(d=>d.day===day).sort((x,y)=>x.st.ts-y.st.ts),tb=L.reduce((a,d)=>a+(+d.bags||0),0),bp={};L.forEach(d=>bp[d.party]=(bp[d.party]||0)+(+d.bags||0));return `<div class="dh"><b>${dmy(day+'T00:00:00')}</b><span><span class="xcapb">${tb} BAGS</span> <span class="xcapm">${(tb*.05).toFixed(2)} MT</span></span></div><small>${Object.keys(bp).map(k=>esc(k)+': '+bp[k]+' bags ('+(bp[k]*.05).toFixed(2)+' MT)').join(' · ')}</small>${L.map((d,i)=>`<div class="stg"><div class="stt"><b>#${i+1} · ${esc(d.party)}</b><small>${dmy(d.st.ts)}</small></div><div class="tcr"><div class="tc s"><small>START</small><b>${hm(new Date(d.st.ts))}</b></div><div class="tc s"><small>STOP</small><b>${hm(new Date(d.st2.ts))}</b></div></div><div class="tcr"><div class="tc t"><small>TOTAL TIME</small><b>${durT(d.st2.ts-d.st.ts)}</b></div></div><div class="tcr"><div class="tc b1"><small>BAGS</small><b>${d.bags}</b></div><div class="tc m1"><small>METRIC TON</small><b>${(d.bags*.05).toFixed(2)} MT</b></div></div><small class="by">${esc(d.st.by)}${d.st2.by!==d.st.by?' → '+esc(d.st2.by):''}</small>${isAd()?`<button class="btn d" style="padding:3px 10px;margin-top:6px" onclick="dDel('${d.id}')">🗑 Delete</button>`:''}</div>`).join('')}`}).join(''):'<small>No entries</small>'}</div>`}
 async function ddrStart(){const now=Date.now(),d={id:'ddr_'+uid(),day:shiftDay(now),st:{ts:now,by:ME.name}};log('DCP DRYER','START','-');await dSave(d);toast('DRYER STARTED ✔');vDdr()}
 function ddrStop(){const run=dxs('ddr_').filter(d=>!d.st2).sort((a,b)=>a.st.ts-b.st.ts);if(!run.length)return;
   const pick=run.length>1?`<label>Which dryer run?</label><select id="dd_r">${run.map(d=>`<option value="${d.id}">Started ${hm(new Date(d.st.ts))} · ${esc(d.st.by)}</option>`).join('')}</select>`:`<input type="hidden" id="dd_r" value="${run[0].id}">`;
@@ -470,6 +478,18 @@ function ddrStop(){const run=dxs('ddr_').filter(d=>!d.st2).sort((a,b)=>a.st.ts-b
   <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="ddrSave()">Save</button></div>`)}
 async function ddrSave(){const id=$('#dd_r').value,bags=+$('#dd_b').value,party=U($('#dd_p').value.trim());if(!(bags>0))return toast('ENTER BAGS');if(!party)return toast('ENTER PARTY NAME');
   const d=DB.x.find(x=>x.id===id);if(!d||d.st2)return;d.st2={ts:Date.now(),by:ME.name};d.bags=bags;d.party=party;d.day=shiftDay(d.st.ts);log('DCP DRYER','STOP',bags+' BAGS · '+party);closeM();await dSave(d);toast('DRYER SAVED ✔');vDdr()}
+
+/* ---- excel-style logs ---- */
+function sheetData(k,f,t0){const X=pre=>dxs(pre).filter(d=>(!f||d.day>=f)&&(!t0||d.day<=t0)),T=t=>t?hm(new Date(t.ts)):'',D=t=>t?dmy(t.ts):'';
+  if(k==='bt'){const H=['Batch','Date','Rock bags','Kg','Acid %','Batch start','Batch finish','Nutch start','Nutch finish','Fluorine start','Vessel','Fluorine finish','LSP bags','Fluorine','pH','Precip. start','Precip. finish','Batch time','Nutch time','Fluorine time','Precip. time','Total time','By'];
+   const R=X('db_').sort((a,b)=>a.st.bs.ts-b.st.bs.ts).map(b=>{const S=b.st,g=(a,z)=>S[a]&&S[z]?durT(S[z].ts-S[a].ts):'';return [b.no,D(S.bs),b.bags,b.kg,b.acid,T(S.bs),T(S.bf),T(S.ns),T(S.nf),T(S.fs),S.fs?S.fs.vessel:'',T(S.ff),S.ff?S.ff.lsp:'',S.ff?S.ff.fl:'',S.ff?S.ff.ph:'',T(S.ps),T(S.pf),g('bs','bf'),g('ns','nf'),g('fs','ff'),g('ps','pf'),g('bs','pf'),S.bs.by]});return{t:'Batch Log',H,R}}
+  if(k==='fp'){const H=['Date','#','Shift','Start','Finish','Time taken','Started by','Finished by'];const R=[];
+   const all=dxs('dfp_').sort((a,b)=>a.st.ts-b.st.ts),cn={};all.forEach(f=>{cn[f.day]=(cn[f.day]||0)+1;R.push([dmy(f.day+'T00:00:00'),cn[f.day],shiftOf(f.st.ts),T(f.st),f.fin?T(f.fin):'running',f.fin?durT(f.fin.ts-f.st.ts):'',f.st.by,f.fin?f.fin.by:''])});return{t:'Filter Press Log',H,R}}
+  const H=['Date','#','Start','Stop','Time taken','Party','Bags','MT','Started by','Stopped by'];const R=[],cn={};
+  X('ddr_').filter(d=>d.st2).sort((a,b)=>a.st.ts-b.st.ts).forEach(d=>{cn[d.day]=(cn[d.day]||0)+1;R.push([dmy(d.day+'T00:00:00'),cn[d.day],T(d.st),T(d.st2),durT(d.st2.ts-d.st.ts),d.party,d.bags,(d.bags*.05).toFixed(2),d.st.by,d.st2.by])});return{t:'Dryer Log',H,R}}
+function vSheet(){const k=ARG||'bt',x=sheetData(k);
+  $('#app').innerHTML=`<div class="row" style="margin-bottom:8px"><h3 style="flex:2;align-self:center">📊 ${x.t}</h3><button class="btn" style="flex:1" onclick="sheetCsv('${k}')">⬇ Excel</button></div><div class="shw"><table><tr><th>#</th>${x.H.map(h=>`<th>${h}</th>`).join('')}</tr>${x.R.map((r,i)=>`<tr><td>${i+1}</td>${r.map(c=>`<td>${esc(String(c==null?'':c))}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${x.H.length+1}">No entries</td></tr>`}</table></div>`}
+function sheetCsv(k,f,t0){const x=sheetData(k,f,t0),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',t='\ufeff'+[x.H,...x.R].map(r=>r.map(q).join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='DVG_'+x.t.replace(/ /g,'_')+'_'+dstr(Date.now())+'.csv';document.body.appendChild(a);a.click();a.remove()}
 /* ===== notifications (new entries / OUT from other phones) ===== */
 const NA=a=>['ADD','OUT','EDIT','REQUEST','STOCK','LIGHT'].includes(a.action)&&a.detail!=='auto test entry';
 const SEEN=()=>+localStorage.getItem('dvg_seen')||0;
@@ -611,11 +631,12 @@ function empForm(id){const e=id?empOf(id):{};EPH=null;
   $('#e_t').onchange=()=>{$('#e_duty').style.display=$('#e_t').value==='P'?'none':''};
   $('#e_ph').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;EPH=await shrink(f,200);const i=$('#e_pv');i.src=EPH;i.style.display=''}}
 function setAv(){const av=$('#av'),em=ME&&ME.empId&&empOf(ME.empId);if(em){av.innerHTML=avatar(em,34);av.style.display=''}else av.style.display='none'}
-function profilePhoto(){const em=ME&&ME.empId&&empOf(ME.empId);if(!em)return;EPH=null;
+const phHold=()=>ME&&(ME.empId?empOf(ME.empId):(DB.users||[]).find(x=>U(x.name)===U(ME.name)));
+function profilePhoto(){const em=phHold();if(!em)return;EPH=null;
   modal(`<h3>📷 My photo</h3><div style="text-align:center;margin:10px 0">${avatar(em,110)}</div><label>Choose a photo from gallery or camera</label><input type="file" id="pp_f" accept="image/*"><img id="pp_v" class="ph" style="display:none">
   <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveProfilePhoto()">Save</button></div>`);
   $('#pp_f').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;EPH=await shrink(f,200);const i=$('#pp_v');i.src=EPH;i.style.display=''}}
-async function saveProfilePhoto(){const em=empOf(ME.empId);if(!EPH)return toast('CHOOSE A PHOTO FIRST');em.photo=EPH;log('PHOTO',em.name);mChanged();await save();closeM();setAv();sync();toast('PHOTO SAVED ✔')}
+async function saveProfilePhoto(){const em=phHold();if(!em||!EPH)return toast('CHOOSE A PHOTO FIRST');em.photo=EPH;log('PHOTO',em.name);mChanged();await save();closeM();render();sync();toast('PHOTO SAVED ✔')}
 async function saveEmp(id){
   const n=U($('#e_n').value.trim()),pin=$('#e_p').value.trim(),m=$('#e_m').value.replace(/\D/g,'');
   if(!n)return toast('NAME REQUIRED');if(m&&m.length!==10)return toast('MOBILE MUST BE 10 DIGITS');if(pin.length<4)return toast('PIN – MINIMUM 4 DIGITS');
@@ -710,7 +731,7 @@ function pCsv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',H=['Date','T
 function vPending(){
   const L=ents().filter(isPending).sort((a,b)=>(b.inTs||b.ts)-(a.inTs||a.ts));
   $('#app').innerHTML=`<h3>Pending Entries (${L.length})</h3>`+Object.keys(CFG).map(t=>{const x=L.filter(e=>e.type===t);
-   return x.length?`<div class="card"><h3>${CFG[t].ic} ${CFG[t].title} (${x.length})</h3>${x.map(e=>`<div class="item" onclick="${t==='TST'||t==='REP'||t==='VIS'?`detail('${e.id}')`:`openForm('${e.type}','${e.id}')`}"><div><b>${esc(title(e))}</b><small>${noOf(e)} · ${tstr(e.inTs||e.ts)}</small><small class="miss">${e.type==='REP'&&!e.retTs?'Not returned yet. ':''}${missing(e).length?'Missing: '+esc(missing(e).join(', ')):''}</small></div></div>`).join('')}</div>`:''}).join('')||'<div class="card">✅ Nothing pending</div>';
+   return x.length?`<div class="card"><h3>${CFG[t].ic} ${CFG[t].title} (${x.length})</h3>${x.map(e=>`<div class="item" onclick="${t==='TST'||t==='REP'||t==='VIS'?`detail('${e.id}')`:`openForm('${e.type}','${e.id}')`}"><div>${VEH.includes(e.type)||e.type==='ACID'?`<span class="pbx">${esc(e.party||'(party name missing)')}</span> <span class="vcap">${esc(e.veh||'(no vehicle)')}</span>`:e.type==='REP'?`<span class="pbx">${esc(e.party||'(sent to – missing)')}</span> <span class="vcap">${esc(e.item||'(no item)')}</span>`:`<b>${esc(title(e))}</b>`}<small>${noOf(e)} · ${tstr(e.inTs||e.ts)}</small><small class="miss">${e.type==='REP'&&!e.retTs?'Not returned yet. ':''}${missing(e).length?'Missing: '+esc(missing(e).join(', ')):''}</small></div></div>`).join('')}</div>`:''}).join('')||'<div class="card">✅ Nothing pending</div>';
 }
 /* ===== update vehicle entry ===== */
 function vUpdate(){
@@ -894,12 +915,13 @@ async function restore(ev){const f=ev.target.files[0];if(!f||!confirm('Replace A
 /* ===== export ===== */
 function vExport(){
   const m=dstr(Date.now()).slice(0,8)+'01';
-  $('#app').innerHTML=`<div class="card"><h3>Export to Excel (CSV)</h3><label>Register</label><select id="e_ty"><option value="ALL">★ MASTER FILE – all registers in one sheet</option><option value="ATT">Attendance (employees)</option>${Object.keys(CFG).map(t=>`<option value="${t}">${CFG[t].title}</option>`).join('')}<option value="PEND">Pending entries (all)</option></select>
+  $('#app').innerHTML=`<div class="card"><h3>Export to Excel (CSV)</h3><label>Register</label><select id="e_ty"><option value="ALL">★ MASTER FILE – all registers in one sheet</option><option value="ATT">Attendance (employees)</option><option value="DCP_bt">⚗️ DCP – Batch Log</option><option value="DCP_fp">🧱 DCP – Filter Press Log</option><option value="DCP_dr">♨️ DCP – Dryer Log</option>${Object.keys(CFG).map(t=>`<option value="${t}">${CFG[t].title}</option>`).join('')}<option value="PEND">Pending entries (all)</option></select>
   <div class="row"><div><label>From</label><input type="date" id="e_f" value="${m}"></div><div><label>To</label><input type="date" id="e_t" value="${dstr(Date.now())}"></div></div>
   <button class="btn w" onclick="doExport()">Download</button></div>`;
 }
 function doExport(){
   const ty=$('#e_ty').value,f=$('#e_f').value,t=$('#e_t').value;
+  if(ty.startsWith('DCP_'))return sheetCsv(ty.slice(4),f,t);
   const L=ty==='ATT'?[]:ents().filter(e=>(ty==='ALL'?e.type!=='TST':ty==='PEND'?isPending(e):e.type===ty)&&dstr(e.inTs||e.ts)>=f&&dstr(e.inTs||e.ts)<=t).sort((a,b)=>(a.inTs||a.ts)-(b.inTs||b.ts));
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   let H,R;
