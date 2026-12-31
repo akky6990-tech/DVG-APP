@@ -189,9 +189,10 @@ function renderLogin(){
   $('#lo').style.display=$('#hm').style.display=$('#bl').style.display=$('#nv').style.display='none';$('#clk').textContent='';$('#av').style.display='none';$('#who').textContent='Gate Register';
   $('#app').innerHTML=`<div style="text-align:center;margin:6px 0 14px"><img src="logo.png" alt="DVG Chemicals" style="max-width:240px;width:70%;mix-blend-mode:multiply"></div><div class="card"><h3>Login</h3><label>User</label><select id="lu">${DB.users.map((u,i)=>`<option value="u:${i}">${esc(u.name)} (${U(u.role)})</option>`).join('')+DB.emps.map(e=>`<option value="e:${e.id}">${esc(e.name)} (${U(e.desig||(e.partner?'PARTNER':'STAFF'))})</option>`).join('')}</select>
   <div id="pinw"><label>PIN</label><input id="lp" type="password" inputmode="numeric"></div><button class="btn w" onclick="doLogin()">Login</button>
-  <p style="color:var(--m);font-size:12px">Guard: PIN not needed – select your name.</p><button class="btn s w" onclick="syncSetup()">☁ Sync setup (share data between phones)</button></div>`;
+  <p style="color:var(--m);font-size:12px">Guard: PIN not needed – select your name.</p><button class="btn s w" onclick="syncSetup()">☁ Sync setup (share data between phones)</button><button class="btn s w" style="margin-top:8px" onclick="freshNames()">🔄 Refresh names from server</button></div>`;
   const f=()=>{const u=userOf($('#lu').value);$('#pinw').style.display=u&&u.pin?'':'none'};$('#lu').onchange=f;f();
 }
+async function freshNames(){delete DB.dirty.m;DB.mU=0;DB.lastPull=0;await save();toast('Refreshing…');syncing=false;await sync();refreshLogin()}
 function refreshLogin(){const el=$('#lu');if(!el)return;const v=el.value;el.innerHTML=DB.users.map((u,i)=>`<option value="u:${i}">${esc(u.name)} (${U(u.role)})</option>`).join('')+DB.emps.map(e=>`<option value="e:${e.id}">${esc(e.name)} (${U(e.desig||(e.partner?'PARTNER':'STAFF'))})</option>`).join('');if([...el.options].some(o=>o.value===v))el.value=v;el.onchange&&el.onchange()}
 function doLogin(){const u=userOf($('#lu').value);if(!u)return toast('USER NOT FOUND');if(u.pin&&$('#lp').value!==u.pin)return toast('Wrong PIN');
   ME=u;log('LOGIN','-');save();localStorage.setItem('dvg_me',u.empId?'e:'+u.empId:'u:'+u.name);try{if('Notification'in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}startSession(u)}
@@ -773,7 +774,7 @@ function markAll(){DB.entries.forEach(e=>{if(!e.u)e.u=e.inTs||e.ts||Date.now();m
 async function sync(){
   const c=SC();if(!c||syncing||!navigator.onLine)return;syncing=true;setSy('☁ syncing…');
   try{
-    const snap={...DB.dirty},keys=Object.keys(snap),rows=[];
+    const snap={...DB.dirty},keys=Object.keys(snap).filter(k=>ME||k!=='m'),rows=[];
     for(const k of keys){
       if(k[0]==='e'){const e=DB.entries.find(x=>'e:'+x.id===k);if(e)rows.push({key:k,data:e,updated_at:e.u||Date.now()})}
       else if(k[0]==='a'){const a=DB.audit.find(x=>'a:'+x.id===k);if(a)rows.push({key:k,data:a,updated_at:a.ts})}
