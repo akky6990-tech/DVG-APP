@@ -758,7 +758,8 @@ function vReport(){
 function sendWA(){window.open('https://wa.me/'+WA()+'?text='+encodeURIComponent($('#rt').textContent),'_blank')}
 /* ===== cloud sync (Supabase REST, free tier) ===== */
 const SKEY='dvg_sync';
-const SC=()=>{try{return JSON.parse(localStorage.getItem(SKEY))}catch{return null}};
+const DEF_SC={url:'https://scyysojnreddwvjnogkb.supabase.co',key:'sb_publishable_7DE8JPq0tWsbXha8sR2JtQ_xDVUrJp5'};
+const SC=()=>{try{return JSON.parse(localStorage.getItem(SKEY))||DEF_SC}catch{return DEF_SC}};
 const HD=c=>{const h={apikey:c.key,'Content-Type':'application/json'};if(c.key.startsWith('eyJ'))h.Authorization='Bearer '+c.key;return h};
 let LASTERR='';
 let syncing=false;
