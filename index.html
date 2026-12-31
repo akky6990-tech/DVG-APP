@@ -159,7 +159,7 @@ function seed(){
    users:[{name:'Admin',role:'admin',pin:'1234'},{name:'Guard 1',role:'guard'},{name:'Guard 2',role:'guard'},{name:'Office 1',role:'office',pin:'1111'},{name:'Office 2',role:'office',pin:'2222'}]};
 }
 async function init(){
-  DB=(await kvGet('kv','db'))||seed();DB.dirty=DB.dirty||{};DB.emps=DB.emps||[];DB.att=DB.att||[];DB.reqs=DB.reqs||[];DB.x=DB.x||[];DB.pdel=DB.pdel||[];pruneX();DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});if(ensureMats())mChanged();capAll();await save();
+  const st0=await kvGet('kv','db');DB=st0||seed();if(!st0)DB.fresh=1;DB.dirty=DB.dirty||{};DB.emps=DB.emps||[];DB.att=DB.att||[];DB.reqs=DB.reqs||[];DB.x=DB.x||[];DB.pdel=DB.pdel||[];pruneX();DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});if(ensureMats()&&!DB.fresh)mChanged();capAll();await save();
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   const sv=localStorage.getItem('dvg_me');let su=null;if(sv){if(sv.slice(0,2)==='e:'){const e=DB.emps.find(x=>x.id===sv.slice(2));su=e&&empMe(e)}else{const nm=sv.replace(/^u:/,'');su=DB.users.find(x=>x.name===nm)}}
   if(su)startSession(su);else{renderLogin();sync()}
@@ -801,7 +801,7 @@ async function sync(){
         else if(row.key[0]==='x'){const i=DB.x.findIndex(z=>z.id===d.id);if(i<0){DB.x.push(d);changed=true}else if((d.u||0)>(DB.x[i].u||0)){DB.x[i]=d;changed=true}}
         else if(row.key==='k:stock'){if(!DB.stock||(d.u||0)>(DB.stock.u||0)){DB.stock=d;changed=true}}
         else if(row.key[0]==='r'){const i=DB.reqs.findIndex(x=>x.id===d.id);if(i<0){DB.reqs.push(d);NEWA.push({id:'rq'+d.id,ts:d.ts,user:d.by,dev:d.dev||'x',action:'REQUEST',ref:d.mat,detail:d.days+' DAY(S) LEFT'});changed=true}else if((d.u||0)>(DB.reqs[i].u||0)){DB.reqs[i]=d;changed=true}}
-        else if(row.key==='m'&&row.updated_at>(DB.mU||0)){DB.materials=d.materials;DB.users=d.users;DB.emps=d.emps||DB.emps||[];DB.fac=d.fac||DB.fac||null;DB.grace=d.grace||DB.grace||null;DB.pdel=[...new Set([...(d.pdel||[]),...(DB.pdel||[])])];const u=[...new Set([...d.parties,...DB.parties])].filter(x=>!DB.pdel.includes(x)).sort((a,b)=>a.localeCompare(b));if(u.length>d.parties.filter(x=>!DB.pdel.includes(x)).length)mark('m');DB.parties=u;DB.mU=row.updated_at;if(ensureMats())mChanged();changed=true}
+        else if(row.key==='m'&&row.updated_at>(DB.mU||0)){DB.materials=d.materials;DB.users=d.users;if(!(d.emps&&d.emps.length)&&(DB.emps||[]).length)mark('m');else DB.emps=d.emps||DB.emps||[];delete DB.fresh;DB.fac=d.fac||DB.fac||null;DB.grace=d.grace||DB.grace||null;DB.pdel=[...new Set([...(d.pdel||[]),...(DB.pdel||[])])];const u=[...new Set([...d.parties,...DB.parties])].filter(x=>!DB.pdel.includes(x)).sort((a,b)=>a.localeCompare(b));if(u.length>d.parties.filter(x=>!DB.pdel.includes(x)).length)mark('m');DB.parties=u;DB.mU=row.updated_at;if(ensureMats())mChanged();changed=true}
       }
       if(L.length<500)break;since=L[L.length-1].updated_at;
     }
