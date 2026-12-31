@@ -159,7 +159,7 @@ function seed(){
    users:[{name:'Admin',role:'admin',pin:'1234'},{name:'Guard 1',role:'guard'},{name:'Guard 2',role:'guard'},{name:'Office 1',role:'office',pin:'1111'},{name:'Office 2',role:'office',pin:'2222'}]};
 }
 async function init(){
-  const st0=await kvGet('kv','db');DB=st0||seed();if(!st0)DB.fresh=1;DB.dirty=DB.dirty||{};DB.emps=DB.emps||[];DB.att=DB.att||[];DB.reqs=DB.reqs||[];DB.x=DB.x||[];DB.pdel=DB.pdel||[];pruneX();DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});if(ensureMats()&&!DB.fresh)mChanged();capAll();await save();
+  const st0=await kvGet('kv','db');DB=st0||seed();if(!st0)DB.fresh=1;DB.dirty=DB.dirty||{};DB.emps=DB.emps||[];DB.att=DB.att||[];DB.reqs=DB.reqs||[];DB.x=DB.x||[];DB.pdel=DB.pdel||[];pruneX();DB.lastPull=DB.lastPull||0;try{if(!localStorage.getItem('dvg_fp19')){DB.lastPull=0;localStorage.setItem('dvg_fp19','1')}}catch(e){}DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});if(ensureMats()&&!DB.fresh)mChanged();capAll();await save();
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   const sv=localStorage.getItem('dvg_me');let su=null;if(sv){if(sv.slice(0,2)==='e:'){const e=DB.emps.find(x=>x.id===sv.slice(2));su=e&&empMe(e)}else{const nm=sv.replace(/^u:/,'');su=DB.users.find(x=>x.name===nm)}}
   if(su)startSession(su);else{renderLogin();sync()}
