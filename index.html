@@ -42,7 +42,7 @@ input,textarea,.item,td,pre{text-transform:uppercase}[data-raw]{text-transform:n
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #eef3ef;text-align:left;vertical-align:top}
 .toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:30}
 .miss{color:var(--r);font-size:12px}
-#hm,#bl{display:none!important}#av img,#av div{border:2px solid #fff}.xl th{position:sticky;top:0}.xl tr[onclick]{cursor:pointer}.st.p,.st.k{padding:6px 10px}.st.p b,.st.k b{font-size:15px;margin-top:1px}.st.k{background:#e0f4f2;border-color:#9fd6d0;color:#0e5f58}.st.p{background:#f0e9fa;border-color:#cdb8ea;color:#5b2d91}.chips span{display:inline-block;background:var(--gl);border:1px solid #b7dcc3;border-radius:20px;padding:6px 12px;margin:6px 6px 0 0;font-size:13px;font-weight:700;color:var(--gd);cursor:pointer}.cb{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}.cb.c{background:#2c6fbb}.cb.w{background:#25d366}.pill{border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}.pill.g{background:#e1f3e7;color:#14592c}.pill.r{background:#fde4e1;color:#c0392b}.pill.o{background:#fff1da;color:#8a5600}.pill.m{background:#eee;color:#555}
+#hm,#bl{display:none!important}#av img,#av div{border:2px solid #fff}.byb{background:#e3f1ff;border:1px solid #b5d6f5;color:#124a7c;border-radius:999px;padding:1px 9px;font-weight:700;font-size:11px;white-space:nowrap}.st.lr{background:#fdeaea;border-color:#f0b4b4;color:#a52020}.st.lg{background:#e3f6e8;border-color:#a9d9b6;color:#14592c}.st.lo{background:#fff1da;border-color:#f0cf93;color:#8a5600}.st.w2{background:#fff4e0;border-color:#f0cf93;color:#8a5600}.st.lr b,.st.lg b,.st.lo b{font-size:14px}.pen{background:#fff;border:1px solid var(--b);border-radius:8px;padding:2px 8px;margin-left:6px;font-size:14px}.wk{display:flex;gap:10px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--b);font-size:15px;font-weight:600}.wk.dn{text-decoration:line-through;color:var(--m);background:#f2f8f4}.wk input{width:24px;height:24px;flex:0 0 auto;margin:0}.warn{background:#fdeaea;border:1px solid #f0b4b4;color:#a52020;border-radius:10px;padding:9px 12px;margin:0 0 8px;font-weight:700;font-size:13px}.xl th{position:sticky;top:0}.xl tr[onclick]{cursor:pointer}.st.p,.st.k{padding:6px 10px}.st.p b,.st.k b{font-size:15px;margin-top:1px}.st.k{background:#e0f4f2;border-color:#9fd6d0;color:#0e5f58}.st.p{background:#f0e9fa;border-color:#cdb8ea;color:#5b2d91}.chips span{display:inline-block;background:var(--gl);border:1px solid #b7dcc3;border-radius:20px;padding:6px 12px;margin:6px 6px 0 0;font-size:13px;font-weight:700;color:var(--gd);cursor:pointer}.cb{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}.cb.c{background:#2c6fbb}.cb.w{background:#25d366}.pill{border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}.pill.g{background:#e1f3e7;color:#14592c}.pill.r{background:#fde4e1;color:#c0392b}.pill.o{background:#fff1da;color:#8a5600}.pill.m{background:#eee;color:#555}
 .ahead{background:linear-gradient(160deg,#14592c,#1fa05a);color:#fff;border-radius:16px;padding:14px;margin-bottom:12px}.tile{background:#fff;border:1px solid var(--b);border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;color:var(--m)}.tile b{display:block;color:var(--t);font-size:15px;margin-top:2px}.pbtn{width:104px;height:104px;border-radius:50%;border:0;background:radial-gradient(circle at 30% 30%,#2fc272,#14803f);color:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:6px auto 12px;box-shadow:0 6px 18px #14803f66}.pbtn.out{background:radial-gradient(circle at 30% 30%,#f0803c,#c8561a);box-shadow:0 6px 18px #c8561a66}main{padding-bottom:84px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
 .st{border-radius:12px;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:1px solid}
@@ -97,7 +97,7 @@ const CFG={
  IN:{p:'IN',title:'Vehicle Inward',ic:'⬇️',f:[
   {k:'veh',l:'Vehicle No.',t:'veh',req:1},{k:'party',l:'Supplier Name',t:'party',req:1},{k:'bill',l:'Bill No.',t:'text',req:1},
   {k:'mat',l:'Raw Material',t:'mat',dir:'IN',req:1},{k:'pwt',l:'Party Weight (MT)',t:'num',req:1},{k:'cwt',l:'Company Weight (MT) – can be filled later',t:'num',req:1},
-  {k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},{k:'ph_bill',l:'Bill Photo',t:'photo',req:1}]},
+  {k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},{k:'ph_bill',l:'Bill Photo',t:'photo',req:1},{k:'obill',l:'Original bill received',t:'chk',req:1}]},
  OUT:{p:'OUT',title:'Vehicle Outward',ic:'⬆️',f:[
   {k:'veh',l:'Vehicle No.',t:'veh',req:1},{k:'party',l:'Party Name',t:'party',req:1},{k:'mat',l:'Dispatch Material',t:'mat',dir:'OUT',req:1},
   {k:'wt',l:'Dispatch Weight (MT)',t:'num',req:1},{k:'drv',l:'Driver Name',t:'text',req:1},{k:'mob',l:'Driver Mobile',t:'tel',req:1},
@@ -112,31 +112,43 @@ const CFG={
  VIS:{p:'VS',title:'Visitor',ic:'👤',f:[
   {k:'name',l:'Visitor Name',t:'text',req:1},{k:'mob',l:'Mobile',t:'tel',req:1},{k:'meet',l:'Whom to meet',t:'text',req:1},
   {k:'purpose',l:'Purpose of visit',t:'text',req:1},{k:'ph_vis',l:'Visitor Photo',t:'photo',req:1,user:1}]},
+ TRN:{p:'TP',title:'Transport',ic:'🚚',f:[
+  {k:'party',l:'Party Name',t:'party',req:1},{k:'mat',l:'Material sent',t:'text',req:1},{k:'sdate',l:'Material send date',t:'date',req:1},{k:'trans',l:'Transport name',t:'text',req:1},{k:'rcv',l:'Material received – tick when you get it from the transport',t:'chk',req:1}]},
  TST:{p:'TR',title:'Testing Report',ic:'📋',f:[
-  {k:'mat',l:'Material',t:'mat',dir:'TEST',req:1},{k:'party',l:'Party',t:'party'},{k:'veh',l:'Vehicle No.',t:'veh'},{k:'code',l:'Sample Code',t:'text',req:1},{k:'wt',l:'Weight (MT)',t:'num'},{k:'zinc',l:'Zinc %',t:'num',req:1},{k:'copper',l:'Copper %',t:'num',req:1},{k:'moist',l:'Moisture %',t:'num',req:1}]}
+  {k:'mat',l:'Material',t:'mat',dir:'TEST',req:1},{k:'party',l:'Party',t:'party'},{k:'veh',l:'Vehicle No.',t:'veh'},{k:'code',l:'Sample Code',t:'text',req:1},{k:'wt',l:'Weight (MT)',t:'num'},
+  {k:'h1',t:'hdr',l:'📋 DVG REPORT'},{k:'lab',l:'DVG report lab',t:'lab'},{k:'zinc',l:'Zinc %',t:'num',req:1},{k:'copper',l:'Copper %',t:'num',req:1},{k:'moist',l:'Moisture %',t:'num',req:1},
+  {k:'h2',t:'hdr',l:'📄 PARTY REPORT (if applicable)'},{k:'plab',l:'Party report lab',t:'lab'},{k:'pzinc',l:'Party Zinc %',t:'num'},{k:'pcopper',l:'Party Copper %',t:'num'},{k:'pmoist',l:'Party Moisture %',t:'num'},
+  {k:'ph_courier',l:'Sample courier proof photo',t:'photo'}]}
 };
 const VEH=['IN','OUT','ACID'];
 const DEF_TESTS={'BRASS ASH':['zinc','copper','moist'],'ZINC SULPHATE':['zinc'],'COPPER':['copper'],'SLUDGE':['copper'],'LOW COPPER':['copper']};
 const TLBL={zinc:'Zinc %',copper:'Copper %',moist:'Moisture %'};
 const testsOf=name=>{const n=U(name).trim(),m=DB.materials.find(x=>U(x.name)===n);if(m&&m.tests)return m.tests;if(DEF_TESTS[n])return DEF_TESTS[n];return m&&m.test?['zinc','copper','moist']:[]};
-const FL=e=>{const c=CFG[e.type].f;if(e.type!=='TST')return c;const t=testsOf(e.mat);return c.filter(f=>!TLBL[f.k]||t.includes(f.k))};
+const OBSTART=new Date('2026-12-31T00:00:00+05:30').getTime();
+const PT={pzinc:'zinc',pcopper:'copper',pmoist:'moist'},tk=k=>TLBL[k]?k:PT[k];
+const BOMB=n=>/BRASS|ZINC/.test(U(n)),TWO=n=>['COPPER','LOW COPPER','SLUDGE'].includes(U(n).trim());
+const labsD=n=>BOMB(n)?['BOMBAY LAB']:TWO(n)?['TEST WELL','METAL TEST']:[],labsP=n=>BOMB(n)?['BOMBAY LAB']:TWO(n)?['METAL TEST','TEST LAB']:[];
+const FL=e=>{const c=CFG[e.type].f;
+  if(e.type==='IN')return c.filter(f=>f.k!=='obill'||(U(e.mat).trim()!=='FIREWOOD'&&(e.inTs||0)>=OBSTART));
+  if(e.type!=='TST')return c;const t=testsOf(e.mat);return c.filter(f=>f.t==='hdr'||(f.k==='lab'?labsD(e.mat).length>0:f.k==='plab'?labsP(e.mat).length>0:tk(f.k)?t.includes(tk(f.k)):true))};
 function ensureMats(){let ch=false;DB.materials.forEach(m=>{const n=U(m.name);if(n!==m.name){m.name=n;ch=true}});
   const np=[...new Set(DB.parties.map(U))].sort((a,b)=>a.localeCompare(b));if(JSON.stringify(np)!==JSON.stringify(DB.parties)){DB.parties=np;ch=true}return ch}
 const CAPF=['veh','party','mat','bill','drv','name','meet','purpose','item','qty','manifest'];
 function capAll(){let n=0;DB.entries.forEach(e=>{let c=0;CAPF.forEach(k=>{if(typeof e[k]==='string'&&e[k]!==U(e[k])){e[k]=U(e[k]);c=1}});if(c){e.u=Date.now();mark('e:'+e.id);n++}});return n}
 const noOf=e=>CFG[e.type].p+'-'+(typeof e.no==='number'?String(e.no).padStart(4,'0'):e.no);
-const filled=(e,f)=>f.t==='photo'?!!(e.ph&&e.ph[f.k]):f.t==='chk'?!!e[f.k]:f.t==='fixed'?true:String(e[f.k]??'').trim()!=='';
+const filled=(e,f)=>f.t==='hdr'?true:f.t==='photo'?!!(e.ph&&e.ph[f.k]):f.t==='chk'?!!e[f.k]:f.t==='fixed'?true:String(e[f.k]??'').trim()!=='';
 const missing=e=>FL(e).filter(f=>f.req&&!filled(e,f)).map(f=>f.l.split(' – ')[0].replace(/ \(.*\)/,''));
 const isPending=e=>missing(e).length>0||(e.type==='REP'&&!e.retTs);
 const inside=e=>(VEH.includes(e.type)||e.type==='VIS')&&!e.outTs;
-const title=e=>{switch(e.type){case'VIS':return e.name||'(no name)';case'REP':return e.item||'(no item)';case'TST':return (e.code?e.code+' · ':'')+(e.party?e.party+' – ':'')+(e.mat||'(no material)');default:return e.veh||'(no vehicle)'}};
+const title=e=>{switch(e.type){case'VIS':return e.name||'(no name)';case'REP':return e.item||'(no item)';case'TRN':return (e.party||'(no party)')+(e.mat?' – '+e.mat:'');case'TST':return (e.code?e.code+' · ':'')+(e.party?e.party+' – ':'')+(e.mat||'(no material)');default:return e.veh||'(no vehicle)'}};
 const sub=e=>{switch(e.type){case'VIS':return[e.meet&&'→ '+e.meet,e.purpose].filter(Boolean).join(' · ');case'REP':return[e.qty&&'Qty '+e.qty,e.party,e.purpose].filter(Boolean).join(' · ');
- case'TST':return[e.veh&&'Veh '+e.veh,e.wt&&e.wt+' MT',...testsOf(e.mat).map(k=>({zinc:'Zn',copper:'Cu',moist:'Moist'}[k])+' '+((e[k]===''||e[k]==null)?'-':e[k])+'%')].filter(Boolean).join(' · ');
+ case'TRN':return[e.trans&&'Via '+e.trans,e.sdate&&'Sent '+dmy(e.sdate+'T00:00:00'),e.rcv?'RECEIVED ✔':'NOT RECEIVED'].filter(Boolean).join(' · ');
+ case'TST':return[e.veh&&'Veh '+e.veh,e.wt&&e.wt+' MT',e.lab&&e.lab+' REPORT',...testsOf(e.mat).map(k=>({zinc:'Zn',copper:'Cu',moist:'Moist'}[k])+' '+((e[k]===''||e[k]==null)?'-':e[k])+'%'),(e.pzinc||e.pcopper||e.pmoist)&&('PARTY: '+[e.pzinc&&'Zn '+e.pzinc,e.pcopper&&'Cu '+e.pcopper,e.pmoist&&'Moist '+e.pmoist].filter(Boolean).join(' '))].filter(Boolean).join(' · ');
  default:return[e.party,e.mat,(e.pwt||e.wt)&&((e.wt||e.pwt)+' MT')].filter(Boolean).join(' · ')}};
 function rowHtml(e){
   const m=missing(e);
   return `<div class="item" onclick="detail('${e.id}')"><div><b>${esc(title(e))}</b> <span class="tag">${esc(CFG[e.type].title)}</span>${inside(e)?'<span class="tag i">Inside</span>':''}${isPending(e)?'<span class="tag p">Pending</span>':''}
-  <small>${esc(sub(e))}</small><small>${noOf(e)} · ${tstr(e.inTs||e.ts)}${VEH.includes(e.type)&&e.outTs?' → OUT '+tstr(e.outTs):''}</small>${m.length&&e.type!=='TST'?`<small class="miss">Missing: ${esc(m.join(', '))}</small>`:''}</div></div>`;
+  <small>${esc(sub(e))}</small><small>${noOf(e)} · ${tstr(e.inTs||e.ts)}${VEH.includes(e.type)&&e.outTs?' → OUT '+tstr(e.outTs):''} ${e.by?`<span class="byb">${esc(e.by)}</span>`:''}</small>${m.length&&e.type!=='TST'?`<small class="miss">Missing: ${esc(m.join(', '))}</small>`:''}</div></div>`;
 }
 /* ===== init / seed ===== */
 function seed(){
@@ -147,7 +159,7 @@ function seed(){
    users:[{name:'Admin',role:'admin',pin:'1234'},{name:'Guard 1',role:'guard'},{name:'Guard 2',role:'guard'},{name:'Office 1',role:'office',pin:'1111'},{name:'Office 2',role:'office',pin:'2222'}]};
 }
 async function init(){
-  DB=(await kvGet('kv','db'))||seed();DB.dirty=DB.dirty||{};DB.emps=DB.emps||[];DB.att=DB.att||[];DB.reqs=DB.reqs||[];DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});if(ensureMats())mChanged();capAll();await save();
+  DB=(await kvGet('kv','db'))||seed();DB.dirty=DB.dirty||{};DB.emps=DB.emps||[];DB.att=DB.att||[];DB.reqs=DB.reqs||[];DB.x=DB.x||[];DB.pdel=DB.pdel||[];pruneX();DB.lastPull=DB.lastPull||0;DB.mU=DB.mU||0;DB.audit.forEach(a=>{if(!a.id)a.id=uid()});if(ensureMats())mChanged();capAll();await save();
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   const sv=localStorage.getItem('dvg_me');let su=null;if(sv){if(sv.slice(0,2)==='e:'){const e=DB.emps.find(x=>x.id===sv.slice(2));su=e&&empMe(e)}else{const nm=sv.replace(/^u:/,'');su=DB.users.find(x=>x.name===nm)}}
   if(su)startSession(su);else renderLogin();
@@ -161,9 +173,12 @@ const ICO={truckin:'<rect x="3" y="18" width="24" height="14" rx="2"/><path d="M
  clock:'<circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/>',finger:'<path d="M10 22a14 14 0 0 1 28 0v3"/><path d="M15 40c2-3 3-6 3-10v-6a6 6 0 0 1 12 0v6c0 6-2 10-4 14"/><path d="M10 31c1-3 1-6 1-9"/><path d="M38 29c0 6-1 10-3 14"/><path d="M24 24v7c0 4-1 7-3 11"/>',box:'<path d="M24 6l16 8v20l-16 8-16-8V14z"/><path d="M8 14l16 8 16-8M24 22v20"/>',phone:'<path d="M13 6l6 2-2 7c3 7 9 13 16 16l5-4 5 4-1 6c-1 3-4 5-8 4C20 38 10 28 8 14c-1-4 1-7 5-8z"/>',chat:'<path d="M6 42l3-10A17 17 0 1 1 16 39z"/><path d="M18 17c0 7 7 14 14 14l3-3-5-3-2 2c-3-1-6-4-7-7l2-2-3-5z"/>',
  wrench:'<path d="M32 8a9 9 0 0 0-8 12L8 36l4 4 16-16a9 9 0 0 0 12-8l-6 5-5-1-1-5z"/>'};
 const ico=(n,z=28)=>`<svg viewBox="0 0 48 48" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICO[n]}</svg>`;
-const attOK=()=>ME&&(ME.role==='admin'||(ME.empId&&!ME.partner));
+const attOK=()=>ME&&(ME.role==='admin'||!!ME.empId);
+const isAd=()=>ME.role==='admin',isPa=()=>!!ME.partner,isOB=()=>/OFFICE BOY/.test(U(ME.desig||''));
+const canFwd=()=>isAd()||(ME.role==='office'&&!isPa());
+function pruneX(){const c1=dstr(Date.now()-7*864e5),c2=dstr(Date.now()-14*864e5);DB.x=(DB.x||[]).filter(x=>!(x.id.startsWith('wk_')&&x.day<c1)&&!(x.id.startsWith('lt_')&&x.day<c2))}
 function buildNav(){$('#nv').innerHTML=[['home','Home','home'],...(attOK()?[['att','Attendance','clock']]:[]),['reports','Reports','chart'],['more','More','more']].map(x=>`<button data-t="${x[0]}" onclick="go('${x[0]}')">${ico(x[2],24)}${x[1]}</button>`).join('')}
-const TABOF=()=>({home:'home',pending:'home',update:'home',today:'reports',report:'reports',export:'reports',reports:'reports',masters:'more',audit:'more',more:'more',att:'att',attemp:'att',codes:'reports',stock:'home',prod:'more',contacts:'more',emps:'more',req:'home',inside:'home'}[SCR]||(SCR==='list'?(ARG==='TST'?'reports':ARG==='REP'?'more':'home'):'home'));
+const TABOF=()=>({home:'home',pending:'home',update:'home',today:'reports',report:'reports',export:'reports',reports:'reports',masters:'more',audit:'more',more:'more',att:'att',attemp:'att',codes:'reports',stock:'home',prod:'more',contacts:'more',emps:'more',req:'home',inside:'home',work:'reports',workadm:'home'}[SCR]||(SCR==='list'?(ARG==='TST'?'reports':ARG==='REP'||ARG==='TRN'?'more':'home'):'home'));
 const empMe=e=>({name:e.name,role:e.partner?'office':'guard',empId:e.id,partner:!!e.partner,desig:e.desig,pin:e.pin});
 function userOf(v){if(v[0]==='u')return DB.users[+v.slice(2)];const e=DB.emps.find(x=>x.id===v.slice(2));return e?empMe(e):null}
 function startSession(u){ME=u;$('#lo').style.display=$('#bl').style.display='';$('#nv').style.display='flex';buildNav();$('#who').textContent=u.name+' · '+U(u.desig||u.role);
@@ -190,66 +205,84 @@ addEventListener('popstate',ev=>{if(SKIPPOP){SKIPPOP=false;flushPop();return}
   if($('#modal')){$('#modal').remove();return}
   const st=ev.state;if(ME&&st&&st.s){SCR=st.s;ARG=st.a||null;render();scrollTo(0,0)}});
 function render(){
-  ({home:vHome,reports:vReports,more:vMore,today:vToday,report:vReport,att:vAtt,attemp:vAttEmp,codes:vCodes,stock:vStock,prod:vProd,contacts:vContacts,emps:vEmps,req:vReq,inside:vInside,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
+  ({home:vHome,reports:vReports,more:vMore,today:vToday,report:vReport,att:vAtt,attemp:vAttEmp,work:vWork,workadm:vWorkAdm,codes:vCodes,stock:vStock,prod:vProd,contacts:vContacts,emps:vEmps,req:vReq,inside:vInside,pending:vPending,update:vUpdate,list:vList,masters:vMasters,export:vExport,audit:vAudit})[SCR]();
   document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('on',b.dataset.t===TABOF()));
 }
 /* ===== home ===== */
-function activity(d){const L=[];ents().forEach(e=>{const t=e.type;if(t==='TST')return;
+function activity(d){const L=[];ents().forEach(e=>{const t=e.type;if(t==='TST'||t==='TRN')return;
   const name=t==='VIS'?e.name:t==='REP'?e.item:e.veh,typ={IN:'Vehicle',OUT:'Vehicle',ACID:'Acid',VIS:'Visitor',REP:'Repair'}[t],pur=(t==='VIS'||t==='REP')?e.purpose:e.mat;
-  const add=(ts,dir)=>{if(ts&&dstr(ts)===d)L.push({ts,dir,id:e.id,name,typ,pur,t})};
+  const add=(ts,dir)=>{if(ts&&dstr(ts)===d)L.push({ts,dir,id:e.id,name,typ,pur,t,party:t==='VIS'?'':e.party})};
   if(t==='REP'){add(e.inTs,'OUT');add(e.retTs,'IN')}else{add(e.inTs,'IN');add(e.outTs,'OUT')}});
   return L.sort((a,b)=>b.ts-a.ts)}
 const TIC={IN:'truckin',OUT:'truckin',ACID:'flask',VIS:'person',REP:'wrench'};
+const LT=['ZINC','DCP'],ltDoc=d=>(DB.x||[]).find(x=>x.id==='lt_'+d);
+async function lightOff(k){const d=dstr(Date.now());let x=ltDoc(d);if(x&&x[k])return;if(!confirm(k+' PLANT LIGHT SWITCHED OFF?'))return;
+  if(!x){x={id:'lt_'+d,day:d};DB.x.push(x)}x[k]={ts:Date.now(),by:ME.name};x.u=Date.now();mark('x:'+x.id);log('LIGHT',k+' LIGHT','SWITCHED OFF '+hm(new Date()));await save();render();sync()}
+const mOf=ts=>{const d=new Date(ts);return d.getHours()*60+d.getMinutes()};
+function lightBoxes(){const d=dstr(Date.now()),x=ltDoc(d),late=mOf(Date.now())>=480,canT=!isAd()&&!isPa();
+  return LT.map(k=>{const o=x&&x[k];
+   if(o){const l=mOf(o.ts)>480;return `<div class="st ${l?'lo':'lg'}"><div><small>${k} PLANT LIGHT</small><b>OFF · ${hm(new Date(o.ts))}${l?' (LATE)':''}</b><small style="font-weight:600;font-size:11px">by <span class="byb">${esc(o.by)}</span></small></div><span style="font-size:26px">💡</span></div>`}
+   return `<div class="st lr" ${canT?`onclick="lightOff('${k}')"`:''}><div><small>${k} PLANT LIGHT</small><b>ON ${late?'⚠ NOT OFF':''}</b><small style="font-weight:600;font-size:11px">${canT?'TAP TO SWITCH OFF':'STILL ON'}</small></div><span style="font-size:26px">💡</span></div>`}).join('')}
+const obPend=()=>{const d=dstr(Date.now()),T=tasksFor(d);let p=0;obs().forEach(e=>{const w=wkDoc(e.id,d);p+=T.filter(t=>!(w&&w.done&&w.done[t])).length});return p};
 function vHome(){
-  const td=dstr(Date.now()),E=ents(),ins=E.filter(inside),pend=E.filter(isPending),tp=pend.filter(e=>e.type==='TST').length;
+  const td=dstr(Date.now()),E=ents(),ins=E.filter(inside),pend=E.filter(isPending),tp=pend.filter(e=>e.type==='TST').length,st=!isAd()&&!isPa();
   const tin=E.filter(e=>(e.type==='IN'||e.type==='ACID')&&dstr(e.inTs)===td).length,tout=E.filter(e=>e.type==='OUT'&&dstr(e.inTs)===td).length;
   const insV=ins.filter(e=>VEH.includes(e.type)).length,insP=ins.length-insV;
-  const A=activity(td).slice(0,60),nReq=DB.reqs.filter(r=>!r.fwd).length;
+  const A=activity(td).slice(0,60),nReq=DB.reqs.filter(r=>!r.fwd).length,lx=ltDoc(td),lateW=mOf(Date.now())>=480?LT.filter(k=>!(lx&&lx[k])):[];
+  const op=isAd()?obPend():0;
   $('#app').innerHTML=`
   ${SC()?(LASTERR?`<div class="alert" onclick="alert(LASTERR)">☁ Sync error – tap to see. Entries are safe on this phone.</div>`:''):`<div class="alert" style="background:#fff1da;border-color:#f0cf93;color:#8a5600" onclick="syncSetup()">☁ Sync NOT connected – entries stay only on this phone. Tap to connect.</div>`}
+  ${lateW.length?`<div class="warn">⚠ ${lateW.join(' & ')} PLANT LIGHT NOT SWITCHED OFF BEFORE 8 AM</div>`:''}
   <div style="margin:0 0 8px"><h2 style="margin:0;font-size:20px;color:var(--gd)">Gate Register Dashboard</h2><small style="color:var(--m)">DVG Chemicals – Vehicle, Material &amp; Visitor Management</small></div>
   <div class="stats">
-   <div class="st g" onclick="TODAYF='IN';go('today')"><div><small>Today's In</small><b>${tin}</b></div>${ico('truckin',40)}</div>
-   <div class="st o" onclick="TODAYF='OUT';go('today')"><div><small>Today's Out</small><b>${tout}</b></div>${ico('truckout',40)}</div>
+   ${st?'':`<div class="st g" onclick="TODAYF='IN';go('today')"><div><small>Today's In</small><b>${tin}</b></div>${ico('truckin',40)}</div>
+   <div class="st o" onclick="TODAYF='OUT';go('today')"><div><small>Today's Out</small><b>${tout}</b></div>${ico('truckout',40)}</div>`}
    <div class="st b" onclick="go('inside')"><div><small>Inside Factory</small><b>${ins.length}</b><small style="font-weight:500;font-size:11px">${insV} veh · ${insP} visitor</small></div>${ico('home',40)}</div>
    <div class="st r" onclick="go('pending')"><div><small>Pending</small><b>${pend.length}</b>${tp?`<small style="font-weight:500;font-size:11px">${tp} reports</small>`:''}</div>${ico('chart',40)}</div>
    <div class="st p" onclick="go('req')"><div><small>Raw Material Request</small><b>${nReq?nReq+' pending':'None pending'}</b></div>${ico('box',26)}</div>
    <div class="st k" onclick="go('stock')"><div><small>Today's Stock</small><b>${DB.stock?dmy(DB.stock.ts)+' · '+stockMT().toFixed(2)+' MT':'Not entered'}</b></div>${ico('flask',26)}</div>
+   ${isAd()?`<div class="st ${op?'w2':'k'}" onclick="go('workadm')"><div><small>Office Boy Work</small><b>${op?'PENDING · '+op:'✔'}</b></div><span style="font-size:24px">🧹</span></div>`:''}
+   ${lightBoxes()}
   </div>
-  <div class="panel"><div class="ph2">${ico('truckin',22)} ENTRY REGISTER</div><div class="eb">
+  ${isPa()?'':`<div class="panel"><div class="ph2">${ico('truckin',22)} ENTRY REGISTER</div><div class="eb">
    <div class="ebtn d" onclick="openForm('IN')">${ico('truckin',44)}Vehicle IN</div>
    <div class="ebtn o" onclick="openForm('OUT')">${ico('truckout',44)}Vehicle OUT</div>
    <div class="ebtn a" onclick="openForm('ACID')">${ico('flask',44)}Acid Entry</div>
    <div class="ebtn v" onclick="openForm('VIS')">${ico('person',44)}Visitor</div>
-  </div></div>
+  </div></div>`}
   <div class="card"><div class="row" style="margin-bottom:8px"><h3 style="align-self:center;margin:0">🕘 Recent Gate Activity (today)</h3><a style="flex:0 0 auto;align-self:center;color:var(--g);font-weight:700" onclick="TODAYF='';go('today')">View all ›</a></div>
   <table class="act"><tr><th>Date &amp; Time</th><th>Vehicle / Name</th><th>Type</th><th>Dir.</th><th>Purpose</th></tr>
-  ${A.map(a=>`<tr onclick="detail('${a.id}')"><td>${dmy(a.ts)}<br>${hm(new Date(a.ts))}</td><td><b>${esc(a.name||'-')}</b></td><td>${ico(TIC[a.t],16)} ${a.typ}</td><td><span class="dir ${a.dir==='IN'?'in':'out'}">${a.dir} ${a.dir==='IN'?'→':'←'}</span></td><td>${esc(a.pur||'')}</td></tr>`).join('')||'<tr><td colspan="5"><small>No activity today yet</small></td></tr>'}</table></div>`;
+  ${A.map(a=>`<tr onclick="detail('${a.id}')"><td>${dmy(a.ts)}<br>${hm(new Date(a.ts))}</td><td><b>${esc(a.name||'-')}</b>${a.party?`<br><small>${esc(a.party)}</small>`:''}</td><td>${ico(TIC[a.t],16)} ${a.typ}</td><td><span class="dir ${a.dir==='IN'?'in':'out'}">${a.dir} ${a.dir==='IN'?'→':'←'}</span></td><td>${esc(a.pur||'')}</td></tr>`).join('')||'<tr><td colspan="5"><small>No activity today yet</small></td></tr>'}</table></div>`;
 }
-function vReports(){const g=ME.role==='guard',tp=ents().filter(e=>e.type==='TST'&&isPending(e)).length;
+function vReports(){const tp=ents().filter(e=>e.type==='TST'&&isPending(e)).length,ad=isAd(),pa=isPa();
   $('#app').innerHTML=`<h3>📊 Reports</h3><div class="grid">
   <div class="hb" onclick="TODAYF='';go('today')"><span>${ico('chart',34)}</span>Day-wise Report</div>
   <div class="hb" onclick="go('list','TST')"><span>📋</span>Testing Report${tp?`<i>${tp}</i>`:''}</div>
   <div class="hb" onclick="CQ='';go('codes')"><span>🧪</span>Sample Code Log</div>
-  ${g?'':`<div class="hb" onclick="go('export')"><span>📤</span>Export Report</div><div class="hb" onclick="go('report')"><span>📨</span>Daily Report (WhatsApp)</div>`}</div>`}
-function vMore(){const open=ents().filter(e=>e.type==='REP'&&!e.retTs).length;
+  ${ad?`<div class="hb" onclick="go('export')"><span>📤</span>Export Report</div>`:''}
+  ${pa?'':`<div class="hb" onclick="go('report')"><span>📨</span>Daily Report (WhatsApp)</div>`}
+  ${isOB()?`<div class="hb" onclick="go('work')"><span>🧹</span>My Daily Work Update</div>`:''}
+  ${ad?`<div class="hb" onclick="go('workadm')"><span>🧹</span>Office Boy Work Log</div>`:''}</div>`}
+function vMore(){const open=ents().filter(e=>e.type==='REP'&&!e.retTs).length,tr=ents().filter(e=>e.type==='TRN'&&!e.rcv).length,ad=isAd(),pa=isPa();
   $('#app').innerHTML=`<h3>⚙️ More</h3><div class="grid">
   <div class="hb" onclick="go('list','REP')"><span>${ico('wrench',34)}</span>Repair &amp; Maintenance${open?`<i>${open}</i>`:''}</div>
-  <div class="hb" onclick="go('prod')"><span>📊</span>Product-wise IN / OUT</div>
+  <div class="hb" onclick="go('list','TRN')"><span>🚚</span>Transport${tr?`<i>${tr}</i>`:''}</div>
+  ${ad||pa?`<div class="hb" onclick="go('prod')"><span>📊</span>Product-wise IN / OUT</div>`:''}
   <div class="hb" onclick="go('contacts')"><span>📇</span>Contact Details</div>
-  ${ME.role!=='guard'?`<div class="hb" onclick="enablePush()"><span>🔔</span>Phone Notifications ON</div><div class="hb" onclick="testPush()"><span>✅</span>Test Notification</div>`:''}
-  ${ME.role==='admin'?`<div class="hb" onclick="go('emps')"><span>👥</span>Employee / Partner</div>`:''}
-  ${ME.role!=='guard'?`<div class="hb" onclick="go('masters')"><span>🗂️</span>Masters</div>`:''}
-  ${ME.role==='admin'?`<div class="hb" onclick="go('audit')"><span>🕘</span>Audit History</div>`:''}</div>`}
+  <div class="hb" onclick="enablePush()"><span>🔔</span>Phone Notifications ON</div><div class="hb" onclick="testPush()"><span>✅</span>Test Notification</div>
+  ${ad?`<div class="hb" onclick="go('emps')"><span>👥</span>Employee / Partner</div>`:''}
+  ${ad||(ME.role==='office'&&!pa)?`<div class="hb" onclick="go('masters')"><span>🗂️</span>Masters</div>`:''}
+  ${ad?`<div class="hb" onclick="go('audit')"><span>🕘</span>Audit History</div>`:''}</div>`}
 /* ===== notifications (new entries / OUT from other phones) ===== */
-const NA=a=>(a.action==='ADD'||a.action==='OUT'||a.action==='EDIT'||a.action==='REQUEST')&&a.detail!=='auto test entry';
+const NA=a=>['ADD','OUT','EDIT','REQUEST','STOCK','LIGHT'].includes(a.action)&&a.detail!=='auto test entry';
 const SEEN=()=>+localStorage.getItem('dvg_seen')||0;
-const ntext=a=>(a.action==='ADD'?'🆕 NEW ENTRY':a.action==='EDIT'?'✏️ UPDATED':a.action==='REQUEST'?'📦 RAW MATERIAL REQUEST':'🚪 OUT')+' · '+a.ref+(a.action==='EDIT'?'':' · '+(a.detail||''))+' · '+a.user;
+const ntext=a=>({ADD:'🆕 NEW ENTRY',EDIT:'✏️ UPDATED',REQUEST:'📦 RAW MATERIAL REQUEST',STOCK:"📦 TODAY'S STOCK UPDATED",LIGHT:'💡 LIGHT'}[a.action]||'🚪 OUT')+' · '+(a.action==='STOCK'?'':a.ref)+(a.action==='EDIT'?'':' · '+(a.detail||''))+' · '+a.user;
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.08;o.start();setTimeout(()=>{o.stop();c.close()},180)}catch(e){}}
 function updBell(){const b=$('#bc');if(!b)return;const n=DB.audit.filter(a=>NA(a)&&a.ts>SEEN()&&a.dev!==DEVID).length;b.textContent=n;b.style.display=n?'':'none'}
 function banner(t){document.querySelectorAll('.nbn').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast nbn';d.style.cssText='top:64px;width:92%;max-width:520px;border-radius:12px;background:#1b7a3d;font-weight:700;text-align:center;font-size:14px';d.textContent=t;d.onclick=()=>{d.remove();vNotif()};document.body.appendChild(d);setTimeout(()=>d.remove(),8000)}
 function notifyNew(L){L=L.filter(a=>NA(a)&&a.dev!==DEVID&&a.ts>Date.now()-600000&&a.ts>SEEN());if(!L.length)return;
-  const t=L.length>1?'🔔 '+L.length+' NEW UPDATES · '+ntext(L[L.length-1]):ntext(L[0]);banner(t);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
-  try{if('Notification'in window&&Notification.permission==='granted'&&document.hidden&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('DVG CHEMICALS',{body:t,icon:'icon-192.png',tag:'dvg-new'}))}catch(e){}}
+  const t='💬 DVG · '+(L.length>1?L.length+' NEW MESSAGES':'1 NEW MESSAGE')+' — '+ntext(L[L.length-1]);banner(t);beep();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+  try{if('Notification'in window&&Notification.permission==='granted'&&document.hidden&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('DVG CHEMICALS',{body:t.replace('💬 DVG · ','')  ,icon:'icon-192.png',tag:'dvg-new',renotify:true,vibrate:[200,100,200]}))}catch(e){}}
 function vNotif(){const L=DB.audit.filter(NA).slice(0,40);
   modal(`<h3>🔔 Recent activity</h3>${'Notification'in window&&Notification.permission==='default'?'<button class="btn s w" onclick="Notification.requestPermission().then(()=>vNotif())">Allow phone notifications</button>':''}${L.map(a=>`<div class="item"><div><b>${esc(ntext(a))}</b><small>${tstr(a.ts)}</small></div></div>`).join('')||'<small>Nothing yet</small>'}<button class="btn w" onclick="closeM()">Close</button>`);
   localStorage.setItem('dvg_seen',Date.now());updBell()}
@@ -325,7 +358,7 @@ async function punch(){
     await save();toast(o?'PUNCHED OUT ✔':'PUNCHED IN ✔');render();sync()
   }finally{PUNCHING=false}}
 function vAtt(){
-  if(ME.role==='admin')return vAttAdmin();
+  if(ME.role==='admin'||ME.partner)return vAttAdmin();
   const emp=empOf(ME.empId);if(!emp){$('#app').innerHTML='<div class="card">No employee profile for this login.</div>';return}
   const now=new Date(),td=dstr(now),op=openRec(emp.id),rec=op||attRec(emp.id,td),w=worked(rec),duty=dutyMin(emp)*60000,pct=Math.min(1,w/duty);
   const hr=now.getHours(),gr=hr<12?'Good Morning':hr<17?'Good Afternoon':'Good Evening',C=2*Math.PI*52;
@@ -357,7 +390,7 @@ function vAttAdmin(){
 const rolePill=e=>`<span class="pill g" style="background:#e8f5ec;border:1px solid #b7dcc3">${esc(e.partner?'PARTNER':(e.desig||'STAFF'))}</span>`;
 const avatar=(e,z)=>e.photo?`<img src="${e.photo}" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:0 0 auto">`:`<div style="width:${z}px;height:${z}px;border-radius:50%;background:var(--gl);color:var(--gd);display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto">${esc((e.name||'?')[0])}</div>`;
 const mshift=(ym,n)=>{const [y,m]=ym.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
-function vAttEmp(){if(ME.role!=='admin')return go('home');
+function vAttEmp(){if(ME.role!=='admin'&&!ME.partner)return go('home');
   const [id,ym0]=(ARG||'').split('|'),e=empOf(id);if(!e)return go('att');const ym=ym0||dstr(Date.now()).slice(0,7),td=dstr(Date.now()),[y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate(),ms=monthStats(e,ym);
   const days=[];for(let d=last;d>=1;d--){const ds=ym+'-'+pad(d);if(ds>td)continue;days.push(ds)}
   const rows=days.map(ds=>{const a=attRec(e.id,ds),dow=new Date(ds+'T00:00:00').getDay(),st=a&&a.inTs?dayStat(e,a):(dow===0?'WEEKLY OFF':ds>=dstr(e.cd||Date.now())?'ABSENT':'-');
@@ -400,14 +433,14 @@ function vContacts(){const t=ARG;
   const L=DB.emps.filter(e=>!!e.partner===(t==='P')).sort((a,b)=>a.name.localeCompare(b.name));
   $('#app').innerHTML=`<h3>${t==='P'?'🤝 Partners':'👥 Staff'} (${L.length})</h3>`+(L.map(e=>`<div class="card" style="display:flex;gap:12px;align-items:center">${avatar(e,52)}<div style="flex:1"><b>${esc(e.name)}</b> ${rolePill(e)}<div style="font-size:17px;font-weight:700;margin:3px 0">${esc(e.mob||'-')}</div>${e.mob?`<div style="display:flex;gap:14px;margin-top:6px"><a class="cb c" href="tel:+91${e.mob}">${ico('phone',22)}</a><a class="cb w" href="https://wa.me/91${e.mob}" target="_blank">${ico('chat',22)}</a></div>`:''}</div></div>`).join('')||'<div class="card"><small>None added yet</small></div>')}
 /* raw material requests */
-function vReq(){const open=DB.reqs.filter(r=>!r.fwd).sort((a,b)=>b.ts-a.ts),done=DB.reqs.slice().sort((a,b)=>b.ts-a.ts),canF=ME.role!=='guard';
+function vReq(){const open0=DB.reqs.filter(r=>!r.fwd).sort((a,b)=>b.ts-a.ts),done0=DB.reqs.slice().sort((a,b)=>b.ts-a.ts),canF=canFwd(),canAdd=!isPa(),own=!canF&&!isPa(),done=own?done0.filter(r=>r.by===ME.name):done0,open=own?open0.filter(r=>r.by===ME.name):open0;
   const mats=DB.materials.filter(m=>m.dir==='IN').map(m=>m.name).sort((a,b)=>a.localeCompare(b));
   const row=(r,f)=>`<div class="item"><div><b>${esc(r.mat)}</b> <span class="pill ${r.days<=2?'r':'o'}">${r.days} DAY${r.days==1?'':'S'} LEFT</span><small>${esc(r.by)} · ${tstr(r.ts)}${r.note?' · '+esc(r.note):''}</small>${r.fwd?`<small>ORDER FORWARDED ${tstr(r.fwdTs)} · ${esc(r.fwdBy||'')}</small>`:''}</div>${f&&canF?`<button class="btn o" style="flex:0 0 auto" onclick="fwdReq('${r.id}')">Order Forwarded</button>`:''}</div>`;
-  $('#app').innerHTML=`<h3>📦 Raw Material Request</h3><div class="card"><label>Raw material *</label><select id="rq_m"><option value="">-- select --</option>${mats.map(n=>`<option>${esc(n)}</option>`).join('')}</select>
+  $('#app').innerHTML=`<h3>📦 Raw Material Request</h3>${canAdd?`<div class="card"><label>Raw material *</label><select id="rq_m"><option value="">-- select --</option>${mats.map(n=>`<option>${esc(n)}</option>`).join('')}</select>
   <label>Stock left for how many days? *</label><input id="rq_d" type="number" inputmode="numeric" min="0" placeholder="DAYS"><div class="chips">${[1,2,3,4,5,7,10].map(n=>`<span onclick="$('#rq_d').value=${n}">${n} DAY${n>1?'S':''}</span>`).join('')}</div>
-  <label>Remark (optional)</label><input id="rq_n"><button class="btn w" onclick="saveReq()">Send Request</button></div>
+  <label>Remark (optional)</label><input id="rq_n"><button class="btn w" onclick="saveReq()">Send Request</button></div>`:''}
   <div class="card"><h3>Pending orders (${open.length})</h3>${open.map(r=>row(r,1)).join('')||'<small>No pending order ✅</small>'}</div>
-  <div class="card" style="overflow-x:auto"><h3>Request log (all)</h3><table class="act"><tr><th>Date &amp; Time</th><th>Material</th><th>Days left</th><th>By</th><th>Status</th></tr>${done.map(r=>`<tr><td>${dmy(r.ts)}<br>${hm(new Date(r.ts))}</td><td><b>${esc(r.mat)}</b>${r.note?'<br><small>'+esc(r.note)+'</small>':''}</td><td>${r.days}</td><td>${esc(r.by)}</td><td>${r.fwd?'<span class="pill g">FORWARDED</span><br><small>'+tstr(r.fwdTs)+'<br>'+esc(r.fwdBy||'')+'</small>':'<span class="pill o">PENDING</span>'}</td></tr>`).join('')||'<tr><td colspan="5"><small>None</small></td></tr>'}</table></div>`}
+  <div class="card" style="overflow-x:auto"><h3>Request log (all)</h3><table class="act"><tr><th>Date &amp; Time</th><th>Material</th><th>Days left</th><th>By</th><th>Status</th></tr>${done.map(r=>`<tr><td>${dmy(r.ts)}<br>${hm(new Date(r.ts))}</td><td><b>${esc(r.mat)}</b>${r.note?'<br><small>'+esc(r.note)+'</small>':''}</td><td>${r.days}</td><td><span class="byb">${esc(r.by)}</span></td><td>${r.fwd?'<span class="pill g">FORWARDED</span><br><small>'+tstr(r.fwdTs)+'<br>'+esc(r.fwdBy||'')+'</small>':'<span class="pill o">PENDING</span>'}</td></tr>`).join('')||'<tr><td colspan="5"><small>None</small></td></tr>'}</table></div>`}
 async function saveReq(){const mat=$('#rq_m').value,days=$('#rq_d').value;if(!mat)return toast('SELECT RAW MATERIAL');if(days==='')return toast('ENTER DAYS LEFT');
   const r={id:uid(),mat,days:+days,note:U($('#rq_n').value.trim()),by:ME.name,dev:DEVID,ts:Date.now(),u:Date.now()};DB.reqs.push(r);mark('r:'+r.id);log('REQUEST',mat,days+' DAY(S) LEFT');await save();toast('REQUEST SENT ✔');vReq();sync()}
 async function fwdReq(id){const r=DB.reqs.find(x=>x.id===id);if(!r||!confirm('Order forwarded for '+r.mat+'?'))return;r.fwd=1;r.fwdTs=Date.now();r.fwdBy=ME.name;r.u=Date.now();mark('r:'+r.id);log('REQUEST FWD',r.mat);await save();vReq();sync()}
@@ -415,13 +448,33 @@ function vInside(){const L=ents().filter(inside).sort((a,b)=>(b.inTs||0)-(a.inTs
 async function saveGrace(){DB.grace={in:Math.max(0,+$('#g_i').value||0),out:Math.max(0,+$('#g_o').value||0)};log('GRACE','-');mChanged();await save();toast('SAVED ✔');sync()}
 async function setFac(){toast('GETTING LOCATION…');const l=await new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)}),()=>r(null),{enableHighAccuracy:true,timeout:15000}):r(null));
   if(!l)return toast('LOCATION NOT AVAILABLE – ALLOW LOCATION');DB.fac={lat:l.lat,lng:l.lng,r:200};log('FACTORY LOCATION','-');mChanged();await save();vMasters();sync()}
+/* ===== office boy daily work ===== */
+const OB_D=['OFFICE CLEAN','TOILET CLEAN','DUSTBIN CLEAN','KITCHEN CLEAN','LABORATORY CLEAN','OUTSIDE OFFICE CLEANING','MANIFEST RECEIVE','PENDING ENTRY CHECK','GMAIL CHECK','IN OUT ENTRY IN NIGHT','COURIER','BILL PRINT','BILL PROPER FILE'],OB_M=['FULL OFFICE CLEANING','COMMON FILE CLEANING'];
+const tasksFor=d=>[...(new Date(d+'T00:00:00').getDay()===1?OB_M:[]),...OB_D];
+const wkDoc=(emp,d)=>(DB.x||[]).find(x=>x.id==='wk_'+emp+'_'+d);
+const obs=()=>DB.emps.filter(e=>!e.partner&&/OFFICE BOY/.test(U(e.desig||'')));
+const wkCount=(emp,d)=>{const w=wkDoc(emp,d),T=tasksFor(d),n=T.filter(t=>w&&w.done&&w.done[t]).length;return{n,tot:T.length,w}};
+function vWork(){const emp=empOf(ME.empId);if(!emp){$('#app').innerHTML='<div class="card">No employee profile.</div>';return}
+  const d=dstr(Date.now()),T=tasksFor(d),w=wkDoc(emp.id,d),c=wkCount(emp.id,d),days=[1,2,3,4,5,6,7].map(i=>dstr(Date.now()-i*864e5));
+  $('#app').innerHTML=`<h3>🧹 My Daily Work Update</h3><div class="card"><b>${dmy(d+'T00:00:00')}</b> · ${c.n} done · <span style="color:${c.tot-c.n?'#c0392b':'#1b7a3d'};font-weight:800">${c.tot-c.n} pending</span>
+  ${new Date().getDay()===1?'<div class="warn" style="background:#e8f5ec;border-color:#b7dcc3;color:#14592c;margin-top:8px">MONDAY: FULL OFFICE CLEANING and COMMON FILE CLEANING also today</div>':''}
+  ${T.map((t,i)=>{const dn=w&&w.done&&w.done[t];return `<div class="wk ${dn?'dn':''}" onclick="wkTick(${i})"><input type="checkbox" ${dn?'checked':''} onclick="event.stopPropagation();wkTick(${i})"><span style="flex:1">${t}</span>${dn?`<small>${hm(new Date(dn))}</small>`:''}</div>`}).join('')}</div>
+  <div class="card"><h3>My log (last 7 days)</h3><table class="act"><tr><th>Date</th><th>Done</th><th>Pending</th></tr>${[d,...days].map(x=>{const k=wkCount(emp.id,x);return `<tr><td>${dmy(x+'T00:00:00')}</td><td>${k.n}</td><td>${k.w||x===d?k.tot-k.n:'<span class="miss">NO WORK</span>'}</td></tr>`}).join('')}</table></div>`}
+async function wkTick(i){const emp=empOf(ME.empId),d=dstr(Date.now()),t=tasksFor(d)[i];let w=wkDoc(emp.id,d);if(!w){w={id:'wk_'+emp.id+'_'+d,emp:emp.id,name:emp.name,day:d,done:{}};DB.x.push(w)}
+  w.done=w.done||{};if(w.done[t])delete w.done[t];else w.done[t]=Date.now();w.u=Date.now();mark('x:'+w.id);await save();vWork();sync()}
+function vWorkAdm(){if(!isAd())return go('home');const d=dstr(Date.now()),days=[0,1,2,3,4,5,6].map(i=>dstr(Date.now()-i*864e5)),O=obs();
+  $('#app').innerHTML=`<h3>🧹 Office Boy Work</h3>${O.length?'':'<div class="card"><small>No employee with designation OFFICE BOY yet. Add one in More → Employee / Partner.</small></div>'}
+  ${O.map(e=>{const c=wkCount(e.id,d),w=c.w,T=tasksFor(d);let nw=0,pd=0;days.forEach(x=>{const k=wkCount(e.id,x);if(!k.w)nw++;pd+=k.tot-k.n});
+   return `<div class="card"><div style="display:flex;gap:10px;align-items:center">${avatar(e,44)}<div><b>${esc(e.name)}</b> ${rolePill(e)}<small>7 days: ${nw} day(s) NO WORK · ${pd} tasks pending</small></div></div>
+   <h3 style="margin-top:12px">Today ${dmy(d+'T00:00:00')} – ${c.n} done · ${c.tot-c.n} pending</h3>${T.map(t=>{const dn=w&&w.done&&w.done[t];return `<div class="wk ${dn?'dn':''}" style="font-size:14px;padding:7px 4px"><span>${dn?'✅':'⬜'}</span><span style="flex:1">${t}</span>${dn?`<small>${hm(new Date(dn))}</small>`:'<small class="miss">PENDING</small>'}</div>`}).join('')}
+   <h3 style="margin-top:12px">Log – last 7 days (auto-deleted after 7 days)</h3><table class="act"><tr><th>Date</th><th>Done</th><th>Pending</th><th>Status</th></tr>${days.map(x=>{const k=wkCount(e.id,x);return `<tr><td>${dmy(x+'T00:00:00')}<br><small>${['SUN','MON','TUE','WED','THU','FRI','SAT'][new Date(x+'T00:00:00').getDay()]}</small></td><td>${k.n}</td><td>${k.tot-k.n}</td><td>${!k.w?'<span class="pill r">NO WORK</span>':k.n===k.tot?'<span class="pill g">ALL DONE</span>':'<span class="pill o">PENDING</span>'}</td></tr>`}).join('')}</table></div>`}).join('')}`}
 /* ===== today's stock ===== */
 const STOCK_ITEMS=['ZINC','IRON POWDER','COPPER','LOW COPPER','DCP','DVG BAG','DUST'];
 const stockMT=()=>DB.stock?STOCK_ITEMS.reduce((a,k)=>a+(+DB.stock.items[k]||0)*0.05,0):0;
 function stkCalc(){let t=0;STOCK_ITEMS.forEach((k,i)=>{const v=+$('#stk_'+i).value||0;$('#stm_'+i).textContent=(v*0.05).toFixed(2)+' MT';t+=v*0.05});$('#stk_t').textContent=t.toFixed(2)+' MT'}
 function vStock(){const st=DB.stock,canS=!ME.partner,td=dstr(Date.now());
   $('#app').innerHTML=`<h3>📦 Today's Stock</h3>
-  <div class="card">${st?`<b>Stock entered on ${dmy(st.ts)} ${hm(new Date(st.ts))}</b><small>by ${esc(st.by)}</small>${st.day!==td?'<div class="alert" style="margin:8px 0 0;background:#fff1da;border-color:#f0cf93;color:#8a5600">Not updated today</div>':''}
+  <div class="card">${st?`<b>Stock entered on ${dmy(st.ts)} ${hm(new Date(st.ts))}</b><small>entered by <span class="byb">${esc(st.by)}</span></small>${st.day!==td?'<div class="alert" style="margin:8px 0 0;background:#fff1da;border-color:#f0cf93;color:#8a5600">Not updated today</div>':''}
    <table class="act" style="margin-top:8px"><tr><th>Product</th><th>Bags</th><th>MT</th></tr>${STOCK_ITEMS.map(k=>`<tr><td><b>${k}</b></td><td>${+st.items[k]||0}</td><td>${((+st.items[k]||0)*0.05).toFixed(2)}</td></tr>`).join('')}<tr><td><b>TOTAL</b></td><td><b>${STOCK_ITEMS.reduce((a,k)=>a+(+st.items[k]||0),0)}</b></td><td><b>${stockMT().toFixed(2)}</b></td></tr></table>`:'<small>No stock entered yet</small>'}</div>
   ${canS?`<div class="card"><h3>Enter today's stock</h3><small>Number of bags (1 bag = 50 kg). MT is calculated automatically.</small>${STOCK_ITEMS.map((k,i)=>`<div class="row" style="align-items:center;margin-top:8px"><div style="flex:1.2"><b>${k}</b></div><input id="stk_${i}" type="number" inputmode="numeric" min="0" placeholder="BAGS" value="${st&&st.items[k]!=null?st.items[k]:''}" oninput="stkCalc()" style="flex:1"><div id="stm_${i}" style="flex:1;text-align:right;font-weight:700;color:var(--gd)">0.00 MT</div></div>`).join('')}
    <div class="row" style="margin-top:10px"><div><b>TOTAL</b></div><div id="stk_t" style="text-align:right;font-weight:800;color:var(--gd)">0.00 MT</div></div><button class="btn w" onclick="saveStock()">Save stock</button></div>`:''}`;
@@ -434,8 +487,8 @@ function vCodes(){const q=U(CQ).trim();
   const T=ents().filter(e=>e.type==='TST'),L=T.filter(e=>e.code&&(!q||U(e.code+' '+(e.party||'')+' '+(e.veh||'')+' '+(e.mat||'')).includes(q))).sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true})||((a.ts||0)-(b.ts||0)));
   const nc=T.filter(e=>!e.code).length,v=x=>(x===''||x==null)?'-':x;
   $('#app').innerHTML=`<h3>🧪 Sample Code Log</h3><div class="card"><input id="cq" placeholder="Search sample code / party / vehicle" value="${esc(CQ)}" onchange="CQ=this.value;vCodes()">${nc?`<small class="miss">${nc} test entr${nc>1?'ies have':'y has'} no sample code yet</small>`:''}</div>
-  <div class="card" style="overflow-x:auto"><table class="act xl"><tr><th>Code</th><th>Date</th><th>Party</th><th>Vehicle</th><th>Material</th><th>Wt MT</th><th>Zinc</th><th>Copper</th><th>Moist.</th></tr>
-  ${L.map(e=>`<tr onclick="detail('${e.id}')"><td><b>${esc(e.code)}</b></td><td>${dmy(e.ts)}</td><td>${esc(e.party||'-')}</td><td>${esc(e.veh||'-')}</td><td>${esc(e.mat||'')}</td><td>${v(e.wt)}</td><td>${v(e.zinc)}</td><td>${v(e.copper)}</td><td>${v(e.moist)}</td></tr>`).join('')||'<tr><td colspan="9"><small>No entries</small></td></tr>'}</table></div>`}
+  <div class="card" style="overflow-x:auto"><table class="act xl"><tr><th>Code</th><th>Date</th><th>Party</th><th>Vehicle</th><th>Material</th><th>Lab</th><th>Wt MT</th><th>Zinc</th><th>Copper</th><th>Moist.</th></tr>
+  ${L.map(e=>`<tr onclick="detail('${e.id}')"><td><b>${esc(e.code)}</b></td><td>${dmy(e.ts)}</td><td>${esc(e.party||'-')}</td><td>${esc(e.veh||'-')}</td><td>${esc(e.mat||'')}</td><td>${esc(e.lab||'-')}${e.ph&&e.ph.ph_courier?' 📦':''}</td><td>${v(e.wt)}</td><td>${v(e.zinc)}</td><td>${v(e.copper)}</td><td>${v(e.moist)}</td></tr>`).join('')||'<tr><td colspan="10"><small>No entries</small></td></tr>'}</table></div>`}
 /* ===== product-wise IN / OUT ledger ===== */
 let PSEL=new Set(),PFROM='',PTO='',PSORT='asc',PLIST=[];
 const pDir=e=>e.type==='OUT'?'OUT':'IN',pWt=e=>pDir(e)==='IN'&&e.type==='IN'?(e.cwt||e.pwt):e.wt;
@@ -474,33 +527,38 @@ function vUpdate(){
 function vList(){
   const t=ARG,c=CFG[t];let L=ents().filter(e=>e.type===t).sort((a,b)=>(b.inTs||b.ts)-(a.inTs||a.ts));
   const open=L.filter(e=>t==='REP'?!e.retTs:t==='VIS'?!e.outTs:isPending(e)),done=L.filter(e=>!open.includes(e)).slice(0,60);
-  const lbl={REP:'Item OUT (for repair)',VIS:'New Visitor IN',TST:'New test entry'}[t];
+  const lbl={REP:'Item OUT (for repair)',VIS:'New Visitor IN',TRN:'New Transport Entry',TST:'New test entry'}[t];
   const q=(window.TQ||'').toLowerCase();if(q){const f=e=>(title(e)+' '+sub(e)).toLowerCase().includes(q);open.splice(0,open.length,...open.filter(f));done.splice(0,done.length,...done.filter(f))}
   $('#app').innerHTML=`<div class="row" style="margin-bottom:10px"><h3 style="flex:2;align-self:center">${c.ic} ${c.title}</h3>${t==='TST'?'':`<button class="btn" onclick="openForm('${t}')">+ ${lbl}</button>`}</div>
   ${t==='TST'?`<button class="btn s w" style="margin:0 0 10px" onclick="CQ='';go('codes')">🧪 Sample Code wise log ›</button>`:''}<input id="tq" placeholder="Search party / vehicle / material" value="${esc(window.TQ||'')}" onchange="window.TQ=this.value;vList()" style="margin-bottom:10px">
-  <div class="card"><h3>${t==='REP'?'Open (not returned)':t==='VIS'?'Inside':'Reports pending'} (${open.length})</h3>${open.map(rowHtml).join('')||'<small>None</small>'}</div>
-  <div class="card"><h3>${t==='TST'?'Completed':'Closed'} (latest 60)</h3>${done.map(rowHtml).join('')||'<small>None</small>'}</div>`;
+  <div class="card"><h3>${t==='REP'?'Open (not returned)':t==='VIS'?'Inside':t==='TRN'?'Material NOT received yet':'Reports pending'} (${open.length})</h3>${open.map(rowHtml).join('')||'<small>None</small>'}</div>
+  <div class="card"><h3>${t==='TST'?'Completed':t==='TRN'?'Received':'Closed'} (latest 60)</h3>${done.map(rowHtml).join('')||'<small>None</small>'}</div>`;
 }
 /* ===== form ===== */
 function openForm(type,id){
   const c=CFG[type];let e=id?DB.entries.find(x=>x.id===id):null;
-  if(!e){e={id:uid(),type,ph:{},isNew:1};if(type==='TST')e.ts=Date.now();else e.inTs=Date.now();if(type==='ACID')e.mat=ACID_MAT}
+  if(!e){e={id:uid(),type,ph:{},isNew:1};if(type==='TST')e.ts=Date.now();else e.inTs=Date.now();if(type==='ACID')e.mat=ACID_MAT;if(type==='TRN')e.sdate=dstr(Date.now())}
   PH={};TMP=e;
   const mats=dir=>DB.materials.filter(m=>dir==='TEST'?testsOf(m.name).length>0:m.dir===dir).map(m=>m.name).sort((a,b)=>a.localeCompare(b));
   const lk=e.type==='TST'&&e.ref?'disabled':'';
   const h=c.f.map(f=>{const v=e[f.k]??'';const L=`<label>${esc(f.l)}${f.req?' *':''}</label>`;
-   const W=x=>`<div id="w_${f.k}" ${e.type==='TST'&&TLBL[f.k]&&!testsOf(e.mat).includes(f.k)?'style="display:none"':''}>${x}</div>`;
+   const hid=e.type==='TST'&&((tk(f.k)&&!testsOf(e.mat).includes(tk(f.k)))||(f.k==='lab'&&!labsD(e.mat).length)||(f.k==='plab'&&!labsP(e.mat).length))||e.type==='IN'&&f.k==='obill'&&(U(e.mat).trim()==='FIREWOOD'||(e.inTs||0)<OBSTART);
+   const W=x=>`<div id="w_${f.k}" ${hid?'style="display:none"':''}>${x}</div>`;
+   if(f.t==='hdr')return `<div style="font-weight:800;margin-top:16px;padding:6px 10px;background:var(--gl);border-radius:8px;color:var(--gd)">${f.l}</div>`;
+   if(f.t==='lab'){const o=(f.k==='lab'?labsD:labsP)(e.mat);return W(L+`<select id="f_${f.k}">${o.map(n=>`<option ${n===v?'selected':''}>${n}</option>`).join('')}</select>`)}
    if(f.t==='fixed')return L+`<div class="auto">${esc(f.v)}</div>`;
    if(f.t==='mat')return L+`<select id="f_${f.k}" ${lk}><option value="">-- select --</option>${mats(f.dir).map(n=>`<option ${n===U(v)?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
    if(f.t==='photo')return L+`<input type="file" id="f_${f.k}" accept="image/*" capture="${f.user?'user':'environment'}"><img id="pv_${f.k}" class="ph" style="display:none">`;
-   if(f.t==='chk')return `<label style="color:var(--t);font-size:14px;margin-top:14px"><input type="checkbox" id="f_${f.k}" ${v?'checked':''}> ${esc(f.l)} *</label>`;
-   const attr=f.t==='num'?'type="number" inputmode="decimal" step="any"':f.t==='tel'?'type="tel" inputmode="numeric" maxlength="10" data-mob placeholder="10 DIGIT MOBILE"':f.t==='party'?'data-party autocomplete="off" autocapitalize="characters"':f.t==='veh'?'data-veh autocomplete="off" autocapitalize="characters" maxlength="11" inputmode="'+vehMode(U(v))+'" placeholder="GJ05AB1234"':'autocomplete="off" autocapitalize="characters"';
+   if(f.t==='chk')return W(`<label style="color:var(--t);font-size:14px;margin-top:14px"><input type="checkbox" id="f_${f.k}" ${v?'checked':''}> ${esc(f.l)} *</label>`);
+   const attr=f.t==='date'?'type="date" data-raw':f.t==='num'?'type="number" inputmode="decimal" step="any"':f.t==='tel'?'type="tel" inputmode="numeric" maxlength="10" data-mob placeholder="10 DIGIT MOBILE"':f.t==='party'?'data-party autocomplete="off" autocapitalize="characters"':f.t==='veh'?'data-veh autocomplete="off" autocapitalize="characters" maxlength="11" inputmode="'+vehMode(U(v))+'" placeholder="GJ05AB1234"':'autocomplete="off" autocapitalize="characters"';
    return W(L+`<input id="f_${f.k}" ${attr} ${e.type==='TST'&&(f.k==='party'||f.k==='veh')?lk:''} value="${esc(U(v))}">`+(f.t==='party'?`<div class="sg" id="sg_${f.k}"></div>`:''))}).join('');
-  const when=type==='TST'?'':`<div class="auto">${type==='REP'?'OUT':'IN'} time (auto): ${tstr(e.inTs)}</div>`;
+  const when=type==='TST'?'':`<div class="auto">${type==='REP'?'OUT':type==='TRN'?'ENTRY':'IN'} time (auto): ${tstr(e.inTs)}</div>`;
   modal(`<h3>${c.ic} ${e.isNew?'New':'Update'} ${c.title}</h3>${when}${e.type==='TST'&&e.ref?`<div class="auto" style="margin-top:6px">${esc(e.party||'')} · ${esc(e.veh||'')} · ${tstr(e.ts)}</div>`:''}${h}
   <p style="color:var(--m);font-size:12px">You can save with blank fields; the entry will stay in <b>Pending</b> until all * fields and photos are filled.</p>
   <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveForm()">Save</button></div>`);
-  if(type==='TST'){const tg=()=>{const t=testsOf($('#f_mat').value);['zinc','copper','moist'].forEach(k=>{$('#w_'+k).style.display=t.includes(k)?'':'none'})};$('#f_mat').onchange=tg}
+  if(type==='TST'){const tg=()=>{const m=$('#f_mat').value,t=testsOf(m);['zinc','copper','moist'].forEach(k=>{[k,'p'+k].forEach(x=>{$('#w_'+x).style.display=t.includes(k)?'':'none'})});
+    [['lab',labsD],['plab',labsP]].forEach(([k,fn])=>{const o=fn(m);$('#w_'+k).style.display=o.length?'':'none';$('#f_'+k).innerHTML=o.map(n=>`<option>${n}</option>`).join('')})};$('#f_mat').onchange=tg}
+  if(type==='IN'){const og=()=>{const m=$('#f_mat').value;$('#w_obill').style.display=(U(m).trim()==='FIREWOOD'||(e.inTs||0)<OBSTART)?'none':''};$('#f_mat').addEventListener('change',og)}
   c.f.filter(f=>f.t==='photo').forEach(f=>{
     if(e.ph?.[f.k])getPhoto(e.id,f.k).then(p=>{if(p){const i=$('#pv_'+f.k);i.src=p;i.style.display=''}});
     $('#f_'+f.k).onchange=async ev=>{const fl=ev.target.files[0];if(!fl)return;PH[f.k]=await shrink(fl);const i=$('#pv_'+f.k);i.src=PH[f.k];i.style.display=''};
@@ -510,13 +568,15 @@ function shrink(file,mx=900){return new Promise(res=>{const im=new Image();im.on
 async function saveForm(){
   const e=TMP,c=CFG[e.type],before=JSON.stringify(e);
   for(const f of c.f){if(f.t==='tel'){const v=($('#f_'+f.k).value||'').replace(/\D/g,'');if(v&&v.length!==10)return toast('MOBILE MUST BE 10 DIGITS (YOU TYPED '+v.length+')')}}
-  for(const f of c.f){if(f.t==='photo'||f.t==='fixed')continue;const el=$('#f_'+f.k);e[f.k]=f.t==='chk'?el.checked:f.t==='veh'?U(el.value).replace(/\s+/g,''):f.t==='tel'?el.value.replace(/\D/g,''):f.t==='num'?el.value.trim():U(el.value.trim())}
-  if(e.type==='TST'){const t=testsOf(e.mat);['zinc','copper','moist'].forEach(k=>{if(!t.includes(k))e[k]=''})}
-  const key=e.type==='VIS'?'name':e.type==='REP'?'item':e.type==='TST'?'mat':'veh';
+  for(const f of c.f){if(f.t==='photo'||f.t==='fixed'||f.t==='hdr')continue;const el=$('#f_'+f.k);if(!el)continue;e[f.k]=f.t==='chk'?el.checked:f.t==='veh'?U(el.value).replace(/\s+/g,''):f.t==='tel'?el.value.replace(/\D/g,''):f.t==='num'?el.value.trim():U(el.value.trim())}
+  if(e.type==='TST'){const t=testsOf(e.mat);['zinc','copper','moist'].forEach(k=>{if(!t.includes(k)){e[k]='';e['p'+k]=''}});if(!labsD(e.mat).length)e.lab='';if(!labsP(e.mat).length)e.plab=''}
+  if(e.type==='IN'&&(U(e.mat).trim()==='FIREWOOD'))e.obill=false;
+  const key=e.type==='VIS'?'name':e.type==='REP'?'item':e.type==='TST'?'mat':e.type==='TRN'?'party':'veh';
   if(!e[key])return toast('Please fill '+c.f.find(f=>f.k===key).l.split(' – ')[0]);
   for(const k in PH){await kvSet('ph',e.id+':'+k,PH[k]);e.ph[k]=1;mark('p:'+e.id+':'+k)}
-  if(c.f.some(f=>f.k==='party')&&e.party&&!DB.parties.some(p=>p.toLowerCase()===e.party.toLowerCase())){DB.parties.push(e.party);DB.parties.sort((a,b)=>a.localeCompare(b));mChanged()}
+  if(c.f.some(f=>f.k==='party')&&e.party&&!DB.parties.some(p=>p.toLowerCase()===e.party.toLowerCase())){DB.parties.push(e.party);DB.pdel=(DB.pdel||[]).filter(x=>x!==e.party);DB.parties.sort((a,b)=>a.localeCompare(b));mChanged()}
   if(e.isNew){delete e.isNew;e.no=newNo(e);e.by=ME.name;DB.entries.unshift(e);log('ADD',noOf(e),title(e))}else log('EDIT',noOf(e),'before: '+before.slice(0,400));
+  if(e.type==='TRN'&&e.rcv&&!JSON.parse(before).rcv)log('EDIT',noOf(e),'MATERIAL RECEIVED – '+title(e));
   if(VEH.includes(e.type)){
     const has=testsOf(e.mat).length>0,t=e.testId&&DB.entries.find(x=>x.id===e.testId);
     if(has&&!t){const n={id:uid(),type:'TST',ts:e.inTs,mat:e.mat,party:e.party,veh:e.veh,wt:(e.cwt||e.pwt||e.wt||''),code:'',ref:e.id,zinc:'',copper:'',moist:'',ph:{}};n.no=newNo(n);n.by=ME.name;n.u=Date.now();DB.entries.unshift(n);mark('e:'+n.id);e.testId=n.id;log('ADD',noOf(n),'auto test entry')}
@@ -550,19 +610,29 @@ function newNo(e){const d=dstr(e.inTs||e.ts),n=DB.entries.filter(x=>x.type===e.t
 /* ===== detail ===== */
 async function detail(id){
   const e=DB.entries.find(x=>x.id===id),c=CFG[e.type];
-  const rows=FL(e).filter(f=>f.t!=='photo').map(f=>`<tr><th>${esc(f.l.split(' – ')[0])}</th><td>${f.t==='chk'?(e[f.k]?'✔ Yes':'<span class="miss">No</span>'):f.t==='fixed'?esc(f.v):e[f.k]?esc(e[f.k]):'<span class="miss">—</span>'}</td></tr>`).join('');
+  const rows=FL(e).filter(f=>f.t!=='photo'&&f.t!=='hdr').map(f=>`<tr><th>${esc(f.l.split(' – ')[0])}</th><td>${f.t==='chk'?(e[f.k]?'✔ Yes':'<span class="miss">No</span>'):f.t==='fixed'?esc(f.v):e[f.k]?esc(e[f.k]):'<span class="miss">—</span>'}</td></tr>`).join('');
   const phs=await Promise.all(c.f.filter(f=>f.t==='photo').map(async f=>({f,p:e.ph?.[f.k]?await getPhoto(e.id,f.k):null})));
   const outLbl=e.type==='REP'?'Machinery / Item Received':e.type==='VIS'?'Visitor Exit':'Vehicle OUT';
   const done=e.type==='REP'?e.retTs:e.outTs;
+  const pen=ME.role==='admin'?`<button class="pen" onclick="closeM();editTimes('${e.id}')">✏️</button>`:'';
   modal(`<h3>${c.ic} ${noOf(e)}</h3><table>
-   <tr><th>${e.type==='REP'?'Item OUT':'IN'} time</th><td>${tstr(e.inTs||e.ts)}</td></tr>
-   ${e.type==='TST'?'':`<tr><th>${e.type==='REP'?'Received back':e.type==='VIS'?'Exit':'Vehicle OUT'}</th><td>${done?tstr(done):'<span class="miss">not yet</span>'}</td></tr>`}
-   ${rows}<tr><th>Entered by</th><td>${esc(e.by)}</td></tr></table>
+   <tr><th>${e.type==='REP'?'Item OUT':e.type==='TRN'?'Entry':e.type==='TST'?'Entry':'IN'} time</th><td>${tstr(e.inTs||e.ts)}${pen}</td></tr>
+   ${e.type==='TST'||e.type==='TRN'?'':`<tr><th>${e.type==='REP'?'Received back':e.type==='VIS'?'Exit':'Vehicle OUT'}</th><td>${done?tstr(done):'<span class="miss">not yet</span>'}</td></tr>`}
+   ${rows}<tr><th>Entered by</th><td><span class="byb">${esc(e.by)}</span></td></tr></table>
    ${missing(e).length?`<p class="miss">Pending: ${esc(missing(e).join(', '))}</p>`:''}
    ${phs.map(x=>`<label>${esc(x.f.l.split(' – ')[0])}</label>${x.p?`<img class="ph" src="${x.p}">`:'<div class="miss">not uploaded</div>'}`).join('')}
-   ${e.type!=='TST'&&!done?`<button class="btn o w" onclick="markOut('${e.id}')">${outLbl}</button>`:''}
-   <div class="row"><button class="btn s w" onclick="closeM();openForm('${e.type}','${e.id}')">Edit / Fill</button>${can('admin')&&ME.role==='admin'?`<button class="btn d w" onclick="delEntry('${e.id}')">Delete</button>`:''}<button class="btn w" onclick="closeM()">Close</button></div>`);
+   ${e.type!=='TST'&&e.type!=='TRN'&&!done?`<button class="btn o w" onclick="markOut('${e.id}')">${outLbl}</button>`:''}
+   <div class="row"><button class="btn s w" onclick="closeM();openForm('${e.type}','${e.id}')">Edit / Fill</button>${ME.role==='admin'?`<button class="btn d w" onclick="delEntry('${e.id}')">🗑 Delete</button>`:''}<button class="btn w" onclick="closeM()">Close</button></div>`);
 }
+const dtl=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+function editTimes(id){if(ME.role!=='admin')return toast('Only Admin can change date & time');const e=DB.entries.find(x=>x.id===id),k=e.type==='TST'?'ts':'inTs',ok=e.type==='REP'?'retTs':'outTs',two=VEH.includes(e.type)||e.type==='VIS'||e.type==='REP';
+  modal(`<h3>✏️ ${noOf(e)} – Date &amp; Time</h3><label>${e.type==='REP'?'Item OUT':e.type==='TST'||e.type==='TRN'?'Entry':'IN'} date &amp; time</label><input type="datetime-local" id="dt_a" data-raw value="${dtl(e[k]||Date.now())}">
+  ${two?`<label>${e.type==='REP'?'Received back':e.type==='VIS'?'Exit':'OUT'} date &amp; time (leave empty if not yet)</label><input type="datetime-local" id="dt_b" data-raw value="${e[ok]?dtl(e[ok]):''}">`:''}
+  <div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="saveTimes('${id}')">Save</button></div>`)}
+async function saveTimes(id){const e=DB.entries.find(x=>x.id===id),k=e.type==='TST'?'ts':'inTs',ok=e.type==='REP'?'retTs':'outTs',a=$('#dt_a').value,b=$('#dt_b')?$('#dt_b').value:null;
+  if(!a)return toast('ENTER DATE & TIME');const ta=new Date(a).getTime(),tb=b?new Date(b).getTime():null;if(tb&&tb<ta)return toast('OUT CANNOT BE BEFORE IN');
+  const old=tstr(e[k])+(e[ok]?' → '+tstr(e[ok]):'');e[k]=ta;if(b!==null)e[ok]=tb||undefined;if(e.testId){const t=DB.entries.find(x=>x.id===e.testId);if(t){t.ts=ta;t.u=Date.now();mark('e:'+t.id)}}
+  e.u=Date.now();mark('e:'+e.id);log('EDIT',noOf(e),'DATE/TIME CHANGED (was '+old+')');await save();closeM();render();sync();toast('TIME UPDATED ✔')}
 async function markOut(id){
   const e=DB.entries.find(x=>x.id===id);
   if(!confirm(e.type==='REP'?'Mark as received back?':e.type==='VIS'?'Mark visitor exit now?':'Mark vehicle OUT now?'))return;
@@ -572,7 +642,7 @@ async function markOut(id){
 }
 async function delEntry(id){
   if(ME.role!=='admin')return toast('Only Admin can delete');
-  if(!confirm('Delete this entry?'))return;const e=DB.entries.find(x=>x.id===id);log('DELETE',noOf(e),title(e));
+  if(!confirm('⚠ DELETE this entry permanently?\n\n'+noOf(DB.entries.find(x=>x.id===id))+' · '+title(DB.entries.find(x=>x.id===id))+'\n\nThis cannot be undone. Press OK to delete.'))return;const e=DB.entries.find(x=>x.id===id);log('DELETE',noOf(e),title(e));
   e.del=1;e.u=Date.now();mark('e:'+e.id);await save();closeM();render();sync();
 }
 /* ===== masters ===== */
@@ -594,7 +664,10 @@ async function saveMat(id,dir){const n=U($('#m_n').value.trim());if(!n)return to
   const tests=['zinc','copper','moist'].filter(k=>$('#m_t_'+k).checked);
   if(id){const m=DB.materials.find(x=>x.id===id);m.name=n;m.tests=tests;m.test=tests.length>0}else DB.materials.push({id:uid(),name:n,dir,test:tests.length>0,tests});
   log('MATERIAL',n);mChanged();await save();closeM();vMasters();sync()}
-function partyEdit(i){const n=prompt(ME.role==='admin'?'Edit party name (empty = remove from list):':'Edit party name:',DB.parties[i]);if(n===null)return;if(!n.trim()&&ME.role!=='admin')return toast('Only Admin can remove');if(0)prompt('Edit party name (empty = remove from list):',DB.parties[i]);if(n===null)return;if(n.trim())DB.parties[i]=U(n.trim());else DB.parties.splice(i,1);DB.parties.sort((a,b)=>a.localeCompare(b));mChanged();save();sync();vMasters()}
+function partyEdit(i){const p=DB.parties[i];modal(`<h3>🏢 Party / Supplier</h3><label>Name</label><input id="pe_n" value="${esc(p)}"><div class="row"><button class="btn s w" onclick="closeM()">Cancel</button><button class="btn w" onclick="partySave(${i})">Save name</button></div>${ME.role==='admin'?`<button class="btn d w" onclick="partyDel(${i})">🗑 Delete this party</button>`:''}`)}
+async function partySave(i){const n=U($('#pe_n').value.trim());if(!n)return toast('NAME REQUIRED');DB.parties[i]=n;DB.parties=[...new Set(DB.parties)].sort((a,b)=>a.localeCompare(b));mChanged();await save();closeM();vMasters();sync()}
+async function partyDel(i){if(ME.role!=='admin')return toast('Only Admin can delete');const p=DB.parties[i];if(!confirm('⚠ DELETE party '+p+'?\n\nOld entries keep this name. Press OK to delete.'))return;
+  DB.parties.splice(i,1);DB.pdel=[...new Set([...(DB.pdel||[]),p])];log('PARTY DELETE',p);mChanged();await save();closeM();vMasters();sync()}
 function userForm(i){
   const u=i>=0?DB.users[i]:{name:'',role:'guard'};
   modal(`<h3>${i>=0?'Edit user':'Add user'}</h3><label>User name (shown on login)</label><input id="u_n" value="${esc(u.name)}">
@@ -639,7 +712,7 @@ function doExport(){
   else if(ty==='ALL'){H=['Date','Time (AM/PM)','Register','Entry No.','Vehicle / Visitor / Item','Party / Whom to meet','Material','Quantity','Party Weight (MT)','Company Weight (MT)','Dispatch / Acid Weight (MT)','Bill / Invoice / Manifest No.','GPCB Done','Driver Name','Driver Mobile','Visitor Mobile','Purpose','OUT / Exit / Received (Date & Time)','Status','Entered by'];
    R=L.map(e=>{const t=e.type,ts=e.inTs||e.ts,o=t==='REP'?e.retTs:e.outTs;return [dmy(ts),hm(new Date(ts)),CFG[t].title,noOf(e),t==='VIS'?e.name:t==='REP'?e.item:e.veh,t==='VIS'?e.meet:e.party,t==='ACID'?ACID_MAT:e.mat,e.qty,e.pwt,e.cwt,e.wt,e.bill||e.manifest,t==='ACID'?(e.gpcb?'Yes':'No'):'',t==='VIS'?'':e.drv,t==='VIS'?'':e.mob,t==='VIS'?e.mob:'',e.purpose,T2(o),isPending(e)?'Pending':'Complete',e.by]})}
   else if(ty==='PEND'){H=['No','Type','Date','Title','Missing'];R=L.map(e=>[noOf(e),CFG[e.type].title,tstr(e.inTs||e.ts),title(e),missing(e).join('; ')+(e.type==='REP'&&!e.retTs?'; not returned':'')])}
-  else{const fs=CFG[ty].f.filter(x=>x.t!=='photo'&&x.t!=='fixed');const hasMat=CFG[ty].f.some(x=>x.t==='fixed');
+  else{const fs=CFG[ty].f.filter(x=>x.t!=='photo'&&x.t!=='fixed'&&x.t!=='hdr');const hasMat=CFG[ty].f.some(x=>x.t==='fixed');
    H=['No','IN/Date-Time',...(ty==='TST'?[]:[ty==='REP'?'Received back':'OUT/Exit time']),...(hasMat?['Material']:[]),...fs.map(x=>x.l.split(' – ')[0]),'Photos','Status','Entered by'];
    R=L.map(e=>[noOf(e),tstr(e.inTs||e.ts),...(ty==='TST'?[]:[T2(ty==='REP'?e.retTs:e.outTs)]),...(hasMat?[ACID_MAT]:[]),...fs.map(x=>x.t==='chk'?(e[x.k]?'Yes':'No'):e[x.k]),Object.keys(e.ph||{}).length,isPending(e)?'Pending':'Complete',e.by])}
   dl('DVG_'+(ty==='ALL'?'MASTER':ty)+'_'+f+'_to_'+t+'.csv','﻿'+[H,...R].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');log('EXPORT',ty,f+' to '+t);save();
@@ -694,7 +767,7 @@ async function getPhoto(id,k){
   try{const r=await fetch(c.url+'/rest/v1/kv?select=data&key=eq.'+encodeURIComponent('p:'+id+':'+k),{headers:HD(c)});const j=await r.json();p=j[0]?.data?.d;if(p){await kvSet('ph',id+':'+k,p);return p}}catch(e){}
   return null;
 }
-function markAll(){DB.entries.forEach(e=>{if(!e.u)e.u=e.inTs||e.ts||Date.now();mark('e:'+e.id);for(const k in e.ph||{})mark('p:'+e.id+':'+k)});DB.audit.forEach(a=>mark('a:'+a.id));(DB.att||[]).forEach(a=>mark('t:'+a.id));(DB.reqs||[]).forEach(r=>mark('r:'+r.id));if(DB.stock)mark('k:stock');if(DB.mU)mark('m')}
+function markAll(){DB.entries.forEach(e=>{if(!e.u)e.u=e.inTs||e.ts||Date.now();mark('e:'+e.id);for(const k in e.ph||{})mark('p:'+e.id+':'+k)});DB.audit.forEach(a=>mark('a:'+a.id));(DB.att||[]).forEach(a=>mark('t:'+a.id));(DB.reqs||[]).forEach(r=>mark('r:'+r.id));if(DB.stock)mark('k:stock');(DB.x||[]).forEach(x=>mark('x:'+x.id));if(DB.mU)mark('m')}
 async function sync(){
   const c=SC();if(!c||syncing||!ME||!navigator.onLine)return;syncing=true;setSy('☁ syncing…');
   try{
@@ -702,8 +775,9 @@ async function sync(){
     for(const k of keys){
       if(k[0]==='e'){const e=DB.entries.find(x=>'e:'+x.id===k);if(e)rows.push({key:k,data:e,updated_at:e.u||Date.now()})}
       else if(k[0]==='a'){const a=DB.audit.find(x=>'a:'+x.id===k);if(a)rows.push({key:k,data:a,updated_at:a.ts})}
-      else if(k==='m')rows.push({key:'m',data:{materials:DB.materials,parties:DB.parties,users:DB.users,emps:DB.emps,fac:DB.fac,grace:DB.grace},updated_at:DB.mU||Date.now()});
+      else if(k==='m')rows.push({key:'m',data:{materials:DB.materials,parties:DB.parties,users:DB.users,emps:DB.emps,fac:DB.fac,grace:DB.grace,pdel:DB.pdel},updated_at:DB.mU||Date.now()});
       else if(k[0]==='t'){const a=DB.att.find(x=>'t:'+x.id===k);if(a)rows.push({key:k,data:a,updated_at:a.u||Date.now()})}
+      else if(k[0]==='x'){const x=DB.x.find(z=>'x:'+z.id===k);if(x)rows.push({key:k,data:x,updated_at:x.u||Date.now()})}
       else if(k==='k:stock'){if(DB.stock)rows.push({key:k,data:DB.stock,updated_at:DB.stock.u||Date.now()})}
       else if(k[0]==='r'){const r=DB.reqs.find(x=>'r:'+x.id===k);if(r)rows.push({key:k,data:r,updated_at:r.u||Date.now()})}
       else if(k[0]==='p'){const p=await kvGet('ph',k.slice(2));if(p)rows.push({key:k,data:{d:p},updated_at:snap[k]})}
@@ -722,13 +796,14 @@ async function sync(){
         if(row.key[0]==='e'){const i=DB.entries.findIndex(x=>x.id===d.id);if(i<0){DB.entries.push(d);changed=true}else if((d.u||0)>(DB.entries[i].u||0)){DB.entries[i]=d;changed=true}}
         else if(row.key[0]==='a'){if(!DB.audit.some(x=>x.id===d.id)){DB.audit.push(d);NEWA.push(d);changed=true}}
         else if(row.key[0]==='t'){const i=DB.att.findIndex(x=>x.id===d.id);if(i<0){DB.att.push(d);changed=true}else if((d.u||0)>(DB.att[i].u||0)){DB.att[i]=d;changed=true}}
+        else if(row.key[0]==='x'){const i=DB.x.findIndex(z=>z.id===d.id);if(i<0){DB.x.push(d);changed=true}else if((d.u||0)>(DB.x[i].u||0)){DB.x[i]=d;changed=true}}
         else if(row.key==='k:stock'){if(!DB.stock||(d.u||0)>(DB.stock.u||0)){DB.stock=d;changed=true}}
         else if(row.key[0]==='r'){const i=DB.reqs.findIndex(x=>x.id===d.id);if(i<0){DB.reqs.push(d);NEWA.push({id:'rq'+d.id,ts:d.ts,user:d.by,dev:d.dev||'x',action:'REQUEST',ref:d.mat,detail:d.days+' DAY(S) LEFT'});changed=true}else if((d.u||0)>(DB.reqs[i].u||0)){DB.reqs[i]=d;changed=true}}
-        else if(row.key==='m'&&row.updated_at>(DB.mU||0)){DB.materials=d.materials;DB.users=d.users;DB.emps=d.emps||DB.emps||[];DB.fac=d.fac||DB.fac||null;DB.grace=d.grace||DB.grace||null;const u=[...new Set([...d.parties,...DB.parties])].sort((a,b)=>a.localeCompare(b));if(u.length>d.parties.length)mark('m');DB.parties=u;DB.mU=row.updated_at;if(ensureMats())mChanged();changed=true}
+        else if(row.key==='m'&&row.updated_at>(DB.mU||0)){DB.materials=d.materials;DB.users=d.users;DB.emps=d.emps||DB.emps||[];DB.fac=d.fac||DB.fac||null;DB.grace=d.grace||DB.grace||null;DB.pdel=[...new Set([...(d.pdel||[]),...(DB.pdel||[])])];const u=[...new Set([...d.parties,...DB.parties])].filter(x=>!DB.pdel.includes(x)).sort((a,b)=>a.localeCompare(b));if(u.length>d.parties.filter(x=>!DB.pdel.includes(x)).length)mark('m');DB.parties=u;DB.mU=row.updated_at;if(ensureMats())mChanged();changed=true}
       }
       if(L.length<500)break;since=L[L.length-1].updated_at;
     }
-    DB.lastPull=startedAt;
+    DB.lastPull=startedAt;pruneX();
     if(changed){if(ensureMats())mChanged();capAll();DB.entries.sort((a,b)=>(b.inTs||b.ts||0)-(a.inTs||a.ts||0));DB.audit.sort((a,b)=>b.ts-a.ts);DB.audit=DB.audit.slice(0,3000)}
     await save();LASTERR='';setSy('☁ '+pad(new Date().getHours())+':'+pad(new Date().getMinutes()));
     if(changed&&!$('#modal'))render();notifyNew(NEWA);updBell();
